@@ -59,6 +59,20 @@ CREATE TABLE IF NOT EXISTS sim_storage_spoilage(
   storage_cost_per_quintal_day REAL NOT NULL, temperature_sensitivity TEXT NOT NULL,
   suitable_storage_conditions TEXT, source TEXT NOT NULL, record_status TEXT NOT NULL);
 
+CREATE TABLE IF NOT EXISTS market_crop_availability(
+  id TEXT PRIMARY KEY,
+  market_id TEXT NOT NULL REFERENCES sim_markets(market_id),
+  crop_id TEXT NOT NULL REFERENCES crops_master(crop_id),
+  variety_id TEXT REFERENCES crop_varieties(variety_id),
+  availability_status TEXT NOT NULL DEFAULT 'available',
+  source TEXT NOT NULL,
+  last_updated_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_mca_market ON market_crop_availability(market_id);
+CREATE INDEX IF NOT EXISTS idx_mca_crop ON market_crop_availability(crop_id);
+CREATE INDEX IF NOT EXISTS idx_mca_market_crop ON market_crop_availability(market_id, crop_id);
+
 CREATE TABLE IF NOT EXISTS sim_crop_prices(
   price_id TEXT PRIMARY KEY, crop_id TEXT NOT NULL REFERENCES crops_master(crop_id),
   variety TEXT NOT NULL, grade TEXT NOT NULL,
@@ -200,17 +214,15 @@ def seed_multicrop(quiet: bool = False) -> dict:
         # 3. Seed 42 markets
         for m in SIM_MARKETS_SEED:
             c.execute(
-                "INSERT OR REPLACE INTO sim_markets VALUES (?,?,'',?,?,?,?,?,?,?,?,?)",
-                (m[0], m[1], "Telangana", m[3], m[4], m[5], m[6], m[7], m[8], SIM_SOURCE, SIM_STATUS),
-            ) if False else c.execute(
                 "INSERT OR REPLACE INTO sim_markets VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (m[0], m[1], m[2], "Telangana", m[3], m[4], m[5], m[6], m[7], m[8], SIM_SOURCE, SIM_STATUS),
             )
 
-        # 4. Seed internally consistent prices, arrivals, and demand across ALL 60 crops
-        # Core Hyderabad/pilot corridor markets always carry all 60 crops; outer markets carry 18-28 crops each
+        # 4. Seed internally consistent prices, availability, arrivals, and demand across ALL 60 crops
+        # Core Hyderabad/pilot corridor markets carry all 60 crops; outer markets carry broad multi-crop sets
         core_ids = {m[0] for m in SIM_MARKETS_SEED[:15]}
         price_rows = []
+        avail_rows = []
         arr_rows = []
         dem_rows = []
 
@@ -249,6 +261,12 @@ def seed_multicrop(quiet: bool = False) -> dict:
                         "Rs/Quintal", dt, ts, "simulation", SIM_SOURCE, 1, SIM_STATUS,
                     ))
 
+                # Explicit flexible M:N market-crop availability relationship
+                avail_rows.append((
+                    f"mca__{mid}__{cp['crop_id']}", mid, cp["crop_id"],
+                    f"{cp['crop_id']}_v1", "available", SIM_SOURCE, ts,
+                ))
+
                 # Arrivals (only latest day for speed & cleanliness)
                 base_arr = rng.uniform(40, 420) if is_grain else rng.uniform(12, 160)
                 if cp["perishability"] == "very_high":
@@ -271,6 +289,10 @@ def seed_multicrop(quiet: bool = False) -> dict:
                 ))
 
         c.executemany(
+            "INSERT OR REPLACE INTO market_crop_availability VALUES (?,?,?,?,?,?,?)",
+            avail_rows,
+        )
+        c.executemany(
             "INSERT OR REPLACE INTO sim_crop_prices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             price_rows,
         )
@@ -287,6 +309,7 @@ def seed_multicrop(quiet: bool = False) -> dict:
             "crops_master": c.execute("SELECT COUNT(*) FROM crops_master").fetchone()[0],
             "crop_varieties": c.execute("SELECT COUNT(*) FROM crop_varieties").fetchone()[0],
             "sim_markets": c.execute("SELECT COUNT(*) FROM sim_markets").fetchone()[0],
+            "market_crop_availability": c.execute("SELECT COUNT(*) FROM market_crop_availability").fetchone()[0],
             "sim_transport_vehicles": c.execute("SELECT COUNT(*) FROM sim_transport_vehicles").fetchone()[0],
             "sim_storage_spoilage": c.execute("SELECT COUNT(*) FROM sim_storage_spoilage").fetchone()[0],
             "sim_crop_prices": c.execute("SELECT COUNT(*) FROM sim_crop_prices").fetchone()[0],

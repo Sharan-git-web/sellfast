@@ -5,7 +5,7 @@ Future price deltas are explicitly labelled `SCENARIO_ASSUMPTION` (never predict
 """
 from __future__ import annotations
 from ...db import db
-from ..profit.engine import VehicleSpec, DetailedCostInput, calculate_detailed
+from ..profit.engine import VehicleSpec, DetailedCostInput, calculate_detailed, to_kg
 
 
 def compare_vehicles_for_shipment(
@@ -20,7 +20,7 @@ def compare_vehicles_for_shipment(
     other_cost: float = 0.0,
 ) -> dict:
     """Evaluate every vehicle tier in `sim_transport_vehicles` and identify the profit-optimal one."""
-    qty_kg = quantity * 100.0 if unit.lower().startswith("q") else quantity
+    qty_kg = float(to_kg(quantity, unit))
     with db() as c:
         vehs = [dict(r) for r in c.execute("SELECT * FROM sim_transport_vehicles ORDER BY capacity_kg ASC")]
 
@@ -105,7 +105,7 @@ def run_what_if_scenario(
     shelf_days = max(1, int(crop.get("shelf_life_days", 7)))
 
     def _calc(q, u, price_v, v_row, wait_d, transport_mult):
-        qkg = q * 100.0 if u.lower().startswith("q") else q
+        qkg = float(to_kg(q, u))
         # Extra waiting days add incremental perishability spoilage capped strictly below 0.90
         extra_spoil = (wait_d / float(shelf_days)) * 0.25 if wait_d > 0 else 0.0
         eff_spoil = min(0.90, base_spoil + extra_spoil)

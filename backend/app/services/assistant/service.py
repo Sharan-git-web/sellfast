@@ -41,7 +41,7 @@ QUALITY_PATTERNS = [
 ]
 
 QTY_UNIT_PAT = re.compile(
-    r"(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilograms?|quintals?|qtl|q|కిలోలు|కిలోల|కిలో|కేజీలు|కేజీల|కేజీ|క్వింటాళ్లు|క్వింటాళ్ల|క్వింటాల్|క్వింటా)",
+    r"(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilograms?|quintals?|qtl|tonnes?|tons?|mt|q|కిలోలు|కిలోల|కిలో|కేజీలు|కేజీల|కేజీ|క్వింటాళ్లు|క్వింటాళ్ల|క్వింటాల్|క్వింటా|టన్నులు|టన్నుల|టన్ను)",
     re.I,
 )
 
@@ -66,6 +66,8 @@ VEHICLE_PAT = [
 
 def _normalize_unit(raw: str) -> str:
     r = raw.lower()
+    if any(k in r for k in ("ton", "mt", "టన్ను")):
+        return "tonne"
     if any(k in r for k in ("q", "క్వింటా")):
         return "quintal"
     return "kg"
@@ -81,17 +83,22 @@ def extract_entities(text: str, context: dict | None = None) -> dict:
     ctx = dict(context or {})
     t = (text or "").strip()
 
-    crop = ctx.get("crop")
+    prev_crop = ctx.get("crop")
+    crop = prev_crop
     crop_display = ctx.get("crop_display")
     crop_telugu = ctx.get("crop_telugu")
     unsupported_crop = None
     matched_crop = match_crop_in_text(t)
+    crop_changed = False
     if matched_crop:
+        if prev_crop and matched_crop["crop_id"] != prev_crop:
+            crop_changed = True
         crop = matched_crop["crop_id"]
         crop_display = matched_crop["english_name"]
         crop_telugu = matched_crop["telugu_name"]
 
-    variety = ctx.get("variety")
+    # Clear stale variety when switching to a different crop
+    variety = None if crop_changed else ctx.get("variety")
     for name, pat in VARIETY_PATTERNS:
         if pat.search(t):
             variety = name
@@ -350,7 +357,7 @@ def handle_chat(
             "recommendation": mc,
         }
 
-    qty_kg = ext["quantity"] * 100 if ext["unit"] == "quintal" else ext["quantity"]
+    qty_kg = ext["quantity"] * 1000 if ext["unit"] == "tonne" else (ext["quantity"] * 100 if ext["unit"] == "quintal" else ext["quantity"])
     if not ext.get("vehicle_id"):
         ext["vehicle_id"] = pick_best_vehicle_for_quantity(qty_kg)
 

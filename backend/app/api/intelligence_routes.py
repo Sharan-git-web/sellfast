@@ -34,16 +34,27 @@ from ..services.intelligence.orchestrator import (
 router = APIRouter(prefix="/api/intelligence", tags=["autonomous-intelligence"])
 
 
+class LocationObj(BaseModel):
+    district: Optional[str] = None
+    mandal: Optional[str] = None
+    village: Optional[str] = None
+    query: Optional[str] = None
+    latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+    longitude: Optional[float] = Field(default=None, ge=-180, le=180)
+
+
 class AnalyzeReq(BaseModel):
     crop_id: str = Field(min_length=1, max_length=100)
     quantity: float = Field(gt=0, le=1_000_000)
-    unit: Literal["kg", "quintal"] = "kg"
+    unit: Literal["kg", "quintal", "tonne"] = "kg"
     location_query: Optional[str] = None
     origin_lat: Optional[float] = Field(default=None, ge=-90, le=90)
     origin_lng: Optional[float] = Field(default=None, ge=-180, le=180)
     district: Optional[str] = None
     mandal: Optional[str] = None
+    location: Optional[LocationObj] = None
     vehicle_id: Optional[str] = None
+    vehicle_type: Optional[str] = None
     waiting_days: int = Field(default=0, ge=0, le=60)
     max_distance_km: float = Field(default=150.0, gt=0, le=600)
     price_change_pct: float = Field(default=0.0, ge=-80, le=200)
@@ -65,7 +76,7 @@ class QueryReq(BaseModel):
 class WhatIfReq(BaseModel):
     crop_id: str
     quantity: float = Field(gt=0, le=1_000_000)
-    unit: Literal["kg", "quintal"] = "kg"
+    unit: Literal["kg", "quintal", "tonne"] = "kg"
     location_query: Optional[str] = None
     origin_lat: Optional[float] = Field(default=None, ge=-90, le=90)
     origin_lng: Optional[float] = Field(default=None, ge=-180, le=180)
@@ -75,7 +86,7 @@ class WhatIfReq(BaseModel):
     price_change_pct: float = Field(default=0.0, ge=-80, le=200)
     transport_change_pct: float = Field(default=0.0, ge=-80, le=300)
     new_quantity: Optional[float] = Field(default=None, gt=0, le=1_000_000)
-    new_unit: Optional[Literal["kg", "quintal"]] = None
+    new_unit: Optional[Literal["kg", "quintal", "tonne"]] = None
     new_vehicle_id: Optional[str] = None
     other_cost: float = Field(default=0.0, ge=0, le=10_000_000)
 
@@ -83,7 +94,7 @@ class WhatIfReq(BaseModel):
 class VehicleOptReq(BaseModel):
     crop_id: str
     quantity: float = Field(gt=0, le=1_000_000)
-    unit: Literal["kg", "quintal"] = "kg"
+    unit: Literal["kg", "quintal", "tonne"] = "kg"
     modal_price: float = Field(gt=0)
     price_unit: str = "Rs/Quintal"
     distance_km: float = Field(gt=0, le=1000)
@@ -116,7 +127,18 @@ class PrefsReq(BaseModel):
 
 @router.post("/analyze")
 def analyze_endpoint(body: AnalyzeReq):
-    res = run_autonomous_analysis(**body.model_dump())
+    d = body.model_dump()
+    loc = d.pop("location", None)
+    vt = d.pop("vehicle_type", None)
+    if loc:
+        if d["origin_lat"] is None: d["origin_lat"] = loc.get("latitude")
+        if d["origin_lng"] is None: d["origin_lng"] = loc.get("longitude")
+        if not d["location_query"]: d["location_query"] = loc.get("village") or loc.get("query") or loc.get("mandal") or loc.get("district")
+        if not d["district"]: d["district"] = loc.get("district")
+        if not d["mandal"]: d["mandal"] = loc.get("mandal")
+    if not d["vehicle_id"] and vt:
+        d["vehicle_id"] = vt
+    res = run_autonomous_analysis(**d)
     if res["status"] == "unsupported_crop":
         raise HTTPException(404, res["error"])
     if res["status"] == "location_error":

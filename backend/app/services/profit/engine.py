@@ -16,11 +16,13 @@ def money(x: Decimal) -> float:
 
 
 def to_kg(quantity, unit: str) -> Decimal:
-    u = unit.lower()
-    if u in ("kg", "kgs", "kilogram"):
+    u = unit.lower().strip()
+    if u in ("kg", "kgs", "kilogram", "kilograms"):
         return D(quantity)
-    if u in ("quintal", "quintals", "q"):
+    if u in ("quintal", "quintals", "q", "qtl"):
         return D(quantity) * KG_PER_QUINTAL
+    if u in ("tonne", "tonnes", "ton", "tons", "metric_ton", "mt"):
+        return D(quantity) * Decimal(1000)
     raise ValueError(f"unsupported unit: {unit}")
 
 

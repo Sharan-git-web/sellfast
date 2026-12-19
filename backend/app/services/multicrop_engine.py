@@ -19,7 +19,21 @@ import httpx
 from .. import config
 from ..db import db
 from .geocoding.nominatim import resolve as nominatim_resolve
-from .profit.engine import VehicleSpec, DetailedCostInput, calculate_detailed, rank_detailed
+from .profit.engine import VehicleSpec, DetailedCostInput, calculate_detailed, rank_detailed, to_kg
+
+VEHICLE_TYPE_ALIASES = {
+    "three_wheeler": "VC01",
+    "three_wheeler_cargo": "VC01",
+    "auto": "VC01",
+    "mini_truck": "VC02",
+    "pickup": "VC03",
+    "pickup_truck": "VC03",
+    "small_commercial": "VC04",
+    "small_commercial_vehicle": "VC04",
+    "large_truck": "VC05",
+    "larger_commercial_vehicle": "VC05",
+    "medium_truck": "VC05",
+}
 
 DYNAMIC_SOURCE = "SELLSMART_DYNAMIC_SIMULATION_V1"
 DYNAMIC_STATUS = "SYNTHETIC_SIMULATION"
@@ -617,7 +631,12 @@ def select_best_vehicle(qty_kg: float, crop: dict, vehicle_id: str | None = None
     with db() as c:
         vehs = [dict(r) for r in c.execute("SELECT * FROM sim_transport_vehicles ORDER BY capacity_kg ASC")]
     if vehicle_id:
-        match = next((v for v in vehs if v["vehicle_id"].lower() == vehicle_id.lower() or v["vehicle_category"].lower() == vehicle_id.lower()), None)
+        vk = vehicle_id.strip().lower().replace("-", "_").replace(" ", "_")
+        mapped_id = VEHICLE_TYPE_ALIASES.get(vk, vehicle_id)
+        match = next(
+            (v for v in vehs if v["vehicle_id"].lower() == mapped_id.lower() or v["vehicle_category"].lower() == vehicle_id.lower()),
+            None,
+        )
         if match:
             return match
     allowed = set(crop.get("suitable_vehicles") or [])
@@ -701,7 +720,7 @@ def find_nearest_rythu_bazar(
                     if pr:
                         pr_dict = dict(pr)
             if pr_dict:
-                qty_kg = quantity * 100.0 if unit.lower().startswith("q") else quantity
+                qty_kg = float(to_kg(quantity, unit))
                 veh = select_best_vehicle(qty_kg, crop, vehicle_id)
                 vspec = VehicleSpec(
                     veh["vehicle_id"], veh["vehicle_category"], veh["capacity_kg"],
@@ -760,7 +779,7 @@ def recommend_multicrop(
         return {"status": "location_error", "error": origin.get("error", "Location could not be resolved.")}
 
     o_lat, o_lng = origin["latitude"], origin["longitude"]
-    qty_kg = quantity * 100.0 if unit.lower().startswith("q") else quantity
+    qty_kg = float(to_kg(quantity, unit))
     veh = select_best_vehicle(qty_kg, crop, vehicle_id)
     vspec = VehicleSpec(
         veh["vehicle_id"], veh["vehicle_category"], veh["capacity_kg"],
@@ -781,9 +800,7 @@ def recommend_multicrop(
         assumption_label="SIMULATED_ESTIMATE",
     )
 
-    # Dynamically discover markets near ANY origin in India (Telangana uses seeded sim_markets;
-    # other regions like Kolkata/Mumbai/Bengaluru discover OSM marketplaces + cached dynamic markets).
-    mkts = ensure_markets_near_origin(origin, max_distance_km=max_distance_km, min_markets=5)
+    # Dynamically discover markets near ANY origin in India (with automatic radius expansion if no priced markets fit)
     with db() as c:
         latest_prices = {
             r["market_id"]: dict(r)
@@ -804,42 +821,65 @@ def recommend_multicrop(
             for r in c.execute("SELECT * FROM sim_market_demand WHERE crop_id=?", (crop["crop_id"],))
         }
 
-    calc_rows = []
-    items = []
-    excluded = []
-    for m in mkts:
-        mid = m["market_id"]
-        rt = estimate_road_route(o_lat, o_lng, m["latitude"], m["longitude"])
-        if rt["distance_km"] > max_distance_km:
-            excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "too_far", "distance_km": rt["distance_km"]})
-            continue
-        if m.get("_table") == "dynamic_markets":
-            pr = _get_or_create_dynamic_price(m, crop)
+    in_ts = is_in_telangana(o_lat, o_lng)
+    radii = [max_distance_km] + [r for r in (250.0, 400.0) if r > max_distance_km]
+    effective_radius = max_distance_km
+    calc_rows: list[dict] = []
+    items: list[dict] = []
+    excluded: list[dict] = []
+
+    for r_idx, rad in enumerate(radii):
+        effective_radius = rad
+        # Inside Telangana, search existing seeded/cached markets across expanded radii first
+        # before creating dynamic fallback markets. Outside Telangana (e.g. Kolkata), discover dynamically immediately.
+        if in_ts and r_idx < len(radii) - 1:
+            _ensure_dynamic_tables()
+            with db() as c:
+                srows = [dict(r) for r in c.execute("SELECT * FROM sim_markets")]
+                for x in srows: x["_table"] = "sim_markets"
+                drows = [dict(r) for r in c.execute("SELECT * FROM dynamic_markets")]
+                for x in drows: x["_table"] = "dynamic_markets"
+            mkts = [m for m in srows + drows if haversine_km(o_lat, o_lng, m["latitude"], m["longitude"]) * ROAD_WINDING_FACTOR <= rad]
         else:
-            pr = latest_prices.get(mid)
-        if not pr:
-            excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "no_price_record", "distance_km": rt["distance_km"]})
-            continue
-        calc = calculate_detailed(quantity, unit, pr["modal_price"], pr["price_unit"], rt["distance_km"], vspec, costs, mid)
-        if calc["status"] == "COMPLETE" and (calc["net_return"] or 0) <= 0:
-            excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "no_positive_proceeds", "distance_km": rt["distance_km"]})
-            continue
-        calc_rows.append(calc)
-        items.append({
-            "market_id": mid,
-            "market_name": m["market_name"],
-            "market_type": m["market_type"],
-            "district_name": m["district_name"],
-            "mandal_name": m["mandal_name"],
-            "is_rythu_bazar": bool(m["is_rythu_bazar"]),
-            "latitude": m["latitude"],
-            "longitude": m["longitude"],
-            "route": rt,
-            "price": pr,
-            "arrival": arrivals.get(mid),
-            "demand": demands.get(mid),
-            "calculation": calc,
-        })
+            mkts = ensure_markets_near_origin(origin, max_distance_km=rad, min_markets=5)
+        calc_rows = []
+        items = []
+        excluded = []
+        for m in mkts:
+            mid = m["market_id"]
+            rt = estimate_road_route(o_lat, o_lng, m["latitude"], m["longitude"])
+            if rt["distance_km"] > rad:
+                excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "too_far", "distance_km": rt["distance_km"]})
+                continue
+            if m.get("_table") == "dynamic_markets":
+                pr = _get_or_create_dynamic_price(m, crop)
+            else:
+                pr = latest_prices.get(mid)
+            if not pr:
+                excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "no_price_record", "distance_km": rt["distance_km"]})
+                continue
+            calc = calculate_detailed(quantity, unit, pr["modal_price"], pr["price_unit"], rt["distance_km"], vspec, costs, mid)
+            if calc["status"] == "COMPLETE" and (calc["net_return"] or 0) <= 0:
+                excluded.append({"market_id": mid, "market_name": m["market_name"], "reason_code": "no_positive_proceeds", "distance_km": rt["distance_km"]})
+                continue
+            calc_rows.append(calc)
+            items.append({
+                "market_id": mid,
+                "market_name": m["market_name"],
+                "market_type": m["market_type"],
+                "district_name": m["district_name"],
+                "mandal_name": m["mandal_name"],
+                "is_rythu_bazar": bool(m["is_rythu_bazar"]),
+                "latitude": m["latitude"],
+                "longitude": m["longitude"],
+                "route": rt,
+                "price": pr,
+                "arrival": arrivals.get(mid),
+                "demand": demands.get(mid),
+                "calculation": calc,
+            })
+        if items:
+            break
 
     ranked, unranked = rank_detailed(calc_rows, near_tie_pct=1.0)
     rmap = {x["market_id"]: x for x in ranked + unranked}
@@ -878,6 +918,8 @@ def recommend_multicrop(
         "quantity_kg": qty_kg,
         "vehicle": veh,
         "max_distance_km": max_distance_km,
+        "effective_max_distance_km": effective_radius,
+        "radius_expanded": effective_radius > max_distance_km,
         "best_market_id": best["market_id"] if best else None,
         "runner_up_market_id": runner["market_id"] if runner else None,
         "difference": runner["gap_to_best"] if runner else None,

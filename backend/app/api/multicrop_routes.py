@@ -43,6 +43,15 @@ class NearbyReq(BaseModel):
     limit: int = Field(default=15, ge=1, le=50)
 
 
+class LocationObj(BaseModel):
+    district: Optional[str] = None
+    mandal: Optional[str] = None
+    village: Optional[str] = None
+    query: Optional[str] = None
+    latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+    longitude: Optional[float] = Field(default=None, ge=-180, le=180)
+
+
 class NearestRBZReq(BaseModel):
     origin_lat: Optional[float] = Field(default=None, ge=-90, le=90)
     origin_lng: Optional[float] = Field(default=None, ge=-180, le=180)
@@ -51,20 +60,22 @@ class NearestRBZReq(BaseModel):
     mandal: Optional[str] = None
     crop_id: Optional[str] = None
     quantity: float = Field(default=500.0, gt=0, le=1_000_000)
-    unit: Literal["kg", "quintal"] = "kg"
+    unit: Literal["kg", "quintal", "tonne"] = "kg"
     vehicle_id: Optional[str] = None
 
 
 class MultiCropRecReq(BaseModel):
     crop_id: str = Field(min_length=1, max_length=100)
     quantity: float = Field(gt=0, le=1_000_000)
-    unit: Literal["kg", "quintal"] = "kg"
+    unit: Literal["kg", "quintal", "tonne"] = "kg"
     origin_lat: Optional[float] = Field(default=None, ge=-90, le=90)
     origin_lng: Optional[float] = Field(default=None, ge=-180, le=180)
     location_query: Optional[str] = None
     district: Optional[str] = None
     mandal: Optional[str] = None
+    location: Optional[LocationObj] = None
     vehicle_id: Optional[str] = None
+    vehicle_type: Optional[str] = None
     waiting_days: int = Field(default=0, ge=0, le=60)
     max_distance_km: float = Field(default=150.0, gt=0, le=600)
     spoilage_rate: Optional[float] = Field(default=None, ge=0, lt=1)
@@ -302,16 +313,23 @@ def list_demand(
 
 @router.post("/api/multicrop/recommendations")
 def multicrop_recommendations(body: MultiCropRecReq):
+    loc = body.location
+    o_lat = body.origin_lat if body.origin_lat is not None else (loc.latitude if loc else None)
+    o_lng = body.origin_lng if body.origin_lng is not None else (loc.longitude if loc else None)
+    l_query = body.location_query or (loc.village or loc.query or loc.mandal or loc.district if loc else None)
+    dist = body.district or (loc.district if loc else None)
+    mand = body.mandal or (loc.mandal if loc else None)
+    veh = body.vehicle_id or body.vehicle_type
     res = recommend_multicrop(
         crop_id=body.crop_id,
         quantity=body.quantity,
         unit=body.unit,
-        origin_lat=body.origin_lat,
-        origin_lng=body.origin_lng,
-        location_query=body.location_query,
-        district=body.district,
-        mandal=body.mandal,
-        vehicle_id=body.vehicle_id,
+        origin_lat=o_lat,
+        origin_lng=o_lng,
+        location_query=l_query,
+        district=dist,
+        mandal=mand,
+        vehicle_id=veh,
         waiting_days=body.waiting_days,
         max_distance_km=body.max_distance_km,
         spoilage_override=body.spoilage_rate,
@@ -325,13 +343,57 @@ def multicrop_recommendations(body: MultiCropRecReq):
     return res
 
 
+@router.get("/api/markets/{market_id}/crops")
+def market_crops_endpoint(market_id: str):
+    with db() as c:
+        mkt = c.execute("SELECT * FROM sim_markets WHERE market_id=?", (market_id,)).fetchone()
+        if not mkt:
+            raise HTTPException(404, f"Market '{market_id}' not found")
+        rows = [
+            dict(r)
+            for r in c.execute(
+                """SELECT a.crop_id, cm.english_name, cm.telugu_name, cm.category,
+                          a.variety_id, a.availability_status, a.last_updated_at
+                   FROM market_crop_availability a
+                   JOIN crops_master cm ON cm.crop_id = a.crop_id
+                   WHERE a.market_id=? ORDER BY cm.category, cm.english_name""",
+                (market_id,),
+            )
+        ]
+    return {"market_id": market_id, "market_name": mkt["market_name"], "count": len(rows), "crops": rows}
+
+
+@router.get("/api/crops/{crop_id}/markets")
+def crop_markets_endpoint(crop_id: str):
+    rec = get_crop_record(crop_id)
+    if not rec:
+        raise HTTPException(404, f"Crop '{crop_id}' not found")
+    with db() as c:
+        rows = [
+            dict(r)
+            for r in c.execute(
+                """SELECT a.market_id, m.market_name, m.market_type, m.district_name,
+                          m.latitude, m.longitude, a.availability_status, a.last_updated_at
+                   FROM market_crop_availability a
+                   JOIN sim_markets m ON m.market_id = a.market_id
+                   WHERE a.crop_id=? ORDER BY m.district_name, m.market_name""",
+                (rec["crop_id"],),
+            )
+        ]
+    return {"crop_id": rec["crop_id"], "english_name": rec["english_name"], "count": len(rows), "markets": rows}
+
+
 @router.get("/api/multicrop/summary")
 def multicrop_summary():
     with db() as c:
+        mca = c.execute("SELECT COUNT(*) FROM market_crop_availability").fetchone()[0] if c.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='market_crop_availability'"
+        ).fetchone() else 0
         return {
             "crops_master": c.execute("SELECT COUNT(*) FROM crops_master").fetchone()[0],
             "crop_varieties": c.execute("SELECT COUNT(*) FROM crop_varieties").fetchone()[0],
             "sim_markets": c.execute("SELECT COUNT(*) FROM sim_markets").fetchone()[0],
+            "market_crop_availability": mca,
             "rythu_bazars": c.execute("SELECT COUNT(*) FROM sim_markets WHERE is_rythu_bazar=1").fetchone()[0],
             "sim_transport_vehicles": c.execute("SELECT COUNT(*) FROM sim_transport_vehicles").fetchone()[0],
             "sim_storage_spoilage": c.execute("SELECT COUNT(*) FROM sim_storage_spoilage").fetchone()[0],
