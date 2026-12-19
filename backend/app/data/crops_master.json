@@ -1,0 +1,2527 @@
+[
+  {
+    "crop_id": "tomato",
+    "english_name": "Tomato",
+    "telugu_name": "టమాటా",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Local",
+      "Deshi",
+      "Hybrid",
+      "Arka Rakshak"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 25.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Cool ventilated crates (12-15°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1200,
+    "price_band_max": 2600,
+    "aliases": [
+      "tomato",
+      "tomatoes",
+      "tamatar",
+      "టమాట",
+      "టొమాట",
+      "టమాటాలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "onion",
+    "english_name": "Onion",
+    "telugu_name": "ఉల్లిపాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Bellary Red",
+      "Nasik Red",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 30,
+    "shelf_life_category": "long",
+    "perishability": "low",
+    "default_spoilage_rate": 0.015,
+    "storage_cost_per_quintal_day": 2.0,
+    "packaging_cost_per_quintal": 15.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated gunny bags",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1600,
+    "price_band_max": 3400,
+    "aliases": [
+      "onion",
+      "onions",
+      "pyaz",
+      "ఉల్లి",
+      "ఉల్లిపాయ",
+      "ఉల్లిపాయలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "potato",
+    "english_name": "Potato",
+    "telugu_name": "బంగాళాదుంప",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Kufri Jyoti",
+      "Kufri Pukhraj",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 25,
+    "shelf_life_category": "long",
+    "perishability": "low",
+    "default_spoilage_rate": 0.02,
+    "storage_cost_per_quintal_day": 2.5,
+    "packaging_cost_per_quintal": 15.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Cool dark dry storage (4-10°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1400,
+    "price_band_max": 2800,
+    "aliases": [
+      "potato",
+      "potatoes",
+      "aloo",
+      "బంగాళాదుంప",
+      "ఆలూ",
+      "ఆలుగడ్డ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "brinjal",
+    "english_name": "Brinjal",
+    "telugu_name": "వంకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Bhagyamathi",
+      "Purple Round",
+      "Local Green"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.04,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 20.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Shaded perforated crates",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1500,
+    "price_band_max": 3200,
+    "aliases": [
+      "brinjal",
+      "eggplant",
+      "aubergine",
+      "వంకాయ",
+      "వంకాయలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "green_chilli",
+    "english_name": "Green Chilli",
+    "telugu_name": "పచ్చిమిర్చి",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Guntur Sannam",
+      "Teja",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.04,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 7.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Mesh bags, cool shaded transit",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2800,
+    "price_band_max": 5600,
+    "aliases": [
+      "green chilli",
+      "green chili",
+      "chilli",
+      "mirchi",
+      "పచ్చిమిర్చి",
+      "మిర్చి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "red_chilli",
+    "english_name": "Red Chilli",
+    "telugu_name": "ఎండుమిర్చి",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Teja",
+      "Byadagi",
+      "Guntur 334"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 180,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.005,
+    "storage_cost_per_quintal_day": 1.5,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry sealed jute bags / cold store",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 12000,
+    "price_band_max": 19500,
+    "aliases": [
+      "red chilli",
+      "dry chilli",
+      "ఎండుమిర్చి",
+      "ఎర్ర మిర్చి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "cabbage",
+    "english_name": "Cabbage",
+    "telugu_name": "క్యాబేజీ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Golden Acre",
+      "Green Express",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 7,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.03,
+    "storage_cost_per_quintal_day": 5.0,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Cool ventilated sacks",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 900,
+    "price_band_max": 2100,
+    "aliases": [
+      "cabbage",
+      "క్యాబేజీ",
+      "గోబీ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "cauliflower",
+    "english_name": "Cauliflower",
+    "telugu_name": "కాలిఫ్లవర్",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Snowball",
+      "Pusa Katki",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.045,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Leaf-wrapped crates, cool storage",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1300,
+    "price_band_max": 2900,
+    "aliases": [
+      "cauliflower",
+      "కాలిఫ్లవర్",
+      "పువ్వు గోబీ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "carrot",
+    "english_name": "Carrot",
+    "telugu_name": "క్యారెట్",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Ooty",
+      "Nantes",
+      "Local Red"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 10,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.025,
+    "storage_cost_per_quintal_day": 4.5,
+    "packaging_cost_per_quintal": 16.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Cool damp-free crates",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2000,
+    "price_band_max": 4200,
+    "aliases": [
+      "carrot",
+      "carrots",
+      "క్యారెట్"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "radish",
+    "english_name": "Radish",
+    "telugu_name": "ముల్లంగి",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Pusa Chetki",
+      "Japanese White",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.04,
+    "storage_cost_per_quintal_day": 6.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Shaded cool sacks",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1000,
+    "price_band_max": 2400,
+    "aliases": [
+      "radish",
+      "mooli",
+      "ముల్లంగి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "bhendi",
+    "english_name": "Bhendi (Okra)",
+    "telugu_name": "బెండకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Arka Anamika",
+      "Parbhani Kranti",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 3,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.06,
+    "storage_cost_per_quintal_day": 9.0,
+    "packaging_cost_per_quintal": 20.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Ventilated baskets, quick morning sale",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1800,
+    "price_band_max": 3800,
+    "aliases": [
+      "bhendi",
+      "bhindi",
+      "okra",
+      "ladies finger",
+      "బెండ",
+      "బెండకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "bitter_gourd",
+    "english_name": "Bitter Gourd",
+    "telugu_name": "కాకరకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Coimbatore Long",
+      "Hybrid Green",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.045,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Cool shaded crates",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2200,
+    "price_band_max": 4400,
+    "aliases": [
+      "bitter gourd",
+      "karela",
+      "కాకర",
+      "కాకరకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "bottle_gourd",
+    "english_name": "Bottle Gourd",
+    "telugu_name": "సొరకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Pusa Naveen",
+      "Warangal Local",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 7,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.03,
+    "storage_cost_per_quintal_day": 4.0,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Shaded stacking with padding",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 900,
+    "price_band_max": 2200,
+    "aliases": [
+      "bottle gourd",
+      "lauki",
+      "sorakaya",
+      "సొరకాయ",
+      "ఆనపకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "ridge_gourd",
+    "english_name": "Ridge Gourd",
+    "telugu_name": "బీరకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Pusa Nasdar",
+      "Arka Sumeet",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Soft-lined crates, avoid bruising",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1800,
+    "price_band_max": 3800,
+    "aliases": [
+      "ridge gourd",
+      "beerakaya",
+      "బీరకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "snake_gourd",
+    "english_name": "Snake Gourd",
+    "telugu_name": "పొట్లకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "CO-2",
+      "Local Long",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.045,
+    "storage_cost_per_quintal_day": 6.5,
+    "packaging_cost_per_quintal": 16.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Shaded trays, same/next-day sale",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1600,
+    "price_band_max": 3400,
+    "aliases": [
+      "snake gourd",
+      "potlakaya",
+      "పొట్లకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "pumpkin",
+    "english_name": "Pumpkin",
+    "telugu_name": "గుమ్మడికాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Arka Suryamukhi",
+      "Local Orange",
+      "Ash"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 30,
+    "shelf_life_category": "long",
+    "perishability": "low",
+    "default_spoilage_rate": 0.015,
+    "storage_cost_per_quintal_day": 2.0,
+    "packaging_cost_per_quintal": 8.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry floor stacking, shaded",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 800,
+    "price_band_max": 1800,
+    "aliases": [
+      "pumpkin",
+      "gummadikaya",
+      "గుమ్మడి",
+      "గుమ్మడికాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "cucumber",
+    "english_name": "Cucumber",
+    "telugu_name": "దోసకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Yellow Dosakaya",
+      "Green Salad",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.04,
+    "storage_cost_per_quintal_day": 6.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Cool shaded crates",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1200,
+    "price_band_max": 2800,
+    "aliases": [
+      "cucumber",
+      "dosakaya",
+      "దోసకాయ",
+      "కీర"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "beans",
+    "english_name": "Beans",
+    "telugu_name": "బీన్స్",
+    "category": "Vegetables",
+    "common_varieties": [
+      "French Beans",
+      "Broad Beans",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 20.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Breathable bags, cool storage",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2600,
+    "price_band_max": 5200,
+    "aliases": [
+      "beans",
+      "french beans",
+      "బీన్స్",
+      "చిక్కుడు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "drumstick",
+    "english_name": "Drumstick",
+    "telugu_name": "మునగకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "PKM-1",
+      "PKM-2",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 6,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.035,
+    "storage_cost_per_quintal_day": 5.5,
+    "packaging_cost_per_quintal": 15.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Bundled moist jute wrap",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2500,
+    "price_band_max": 5500,
+    "aliases": [
+      "drumstick",
+      "moringa",
+      "munagakaya",
+      "మునగ",
+      "మునగకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "spinach",
+    "english_name": "Spinach",
+    "telugu_name": "పాలకూర",
+    "category": "Vegetables",
+    "common_varieties": [
+      "All Green",
+      "Palak Local",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 2,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.09,
+    "storage_cost_per_quintal_day": 12.0,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 8.0,
+    "temperature_sensitivity": "very_high",
+    "storage_requirements": "Moist shade, immediate morning sale",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1000,
+    "price_band_max": 2600,
+    "aliases": [
+      "spinach",
+      "palak",
+      "palakura",
+      "పాలకూర"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "amaranthus",
+    "english_name": "Amaranthus",
+    "telugu_name": "తోటకూర",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Red Thotakura",
+      "Green Thotakura",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 2,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.09,
+    "storage_cost_per_quintal_day": 12.0,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 8.0,
+    "temperature_sensitivity": "very_high",
+    "storage_requirements": "Cool misted bundles, same-day sale",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 900,
+    "price_band_max": 2400,
+    "aliases": [
+      "amaranthus",
+      "thotakura",
+      "తోటకూర"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "coriander_leaves",
+    "english_name": "Coriander Leaves",
+    "telugu_name": "కొత్తిమీర",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Local Aromatic",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 2,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.1,
+    "storage_cost_per_quintal_day": 14.0,
+    "packaging_cost_per_quintal": 25.0,
+    "handling_cost_per_quintal": 9.0,
+    "temperature_sensitivity": "very_high",
+    "storage_requirements": "Chilled damp cloth wraps, same-day",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1500,
+    "price_band_max": 4200,
+    "aliases": [
+      "coriander",
+      "coriander leaves",
+      "cilantro",
+      "dhaniya",
+      "కొత్తిమీర"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "capsicum",
+    "english_name": "Capsicum",
+    "telugu_name": "క్యాప్సికమ్",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Green Bell",
+      "Red Bell",
+      "Yellow Bell"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 6,
+    "shelf_life_category": "medium",
+    "perishability": "high",
+    "default_spoilage_rate": 0.04,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 24.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Corrugated cartons (7-10°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2800,
+    "price_band_max": 6000,
+    "aliases": [
+      "capsicum",
+      "bell pepper",
+      "shimla mirch",
+      "క్యాప్సికమ్"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "beetroot",
+    "english_name": "Beetroot",
+    "telugu_name": "బీట్‌రూట్",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Detroit Dark Red",
+      "Ruby Queen",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 14,
+    "shelf_life_category": "medium",
+    "perishability": "low",
+    "default_spoilage_rate": 0.02,
+    "storage_cost_per_quintal_day": 3.5,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated sacks",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1600,
+    "price_band_max": 3200,
+    "aliases": [
+      "beetroot",
+      "beet",
+      "బీట్‌రూట్",
+      "బీట్రూట్"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sweet_potato",
+    "english_name": "Sweet Potato",
+    "telugu_name": "చిలగడదుంప",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Pusa Safed",
+      "Local Red",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 20,
+    "shelf_life_category": "long",
+    "perishability": "low",
+    "default_spoilage_rate": 0.02,
+    "storage_cost_per_quintal_day": 2.5,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry cool ventilated store",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1500,
+    "price_band_max": 3000,
+    "aliases": [
+      "sweet potato",
+      "chilagadadumpa",
+      "చిలగడదుంప",
+      "గెనుసు గడ్డ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "garlic",
+    "english_name": "Garlic",
+    "telugu_name": "వెల్లుల్లి",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Yamuna Safed",
+      "Ooty",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 120,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.01,
+    "storage_cost_per_quintal_day": 2.0,
+    "packaging_cost_per_quintal": 16.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Mesh bags, dry airy warehouse",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 6500,
+    "price_band_max": 13000,
+    "aliases": [
+      "garlic",
+      "lahsun",
+      "vellulli",
+      "వెల్లుల్లి",
+      "తెల్ల ఉల్లి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "ginger",
+    "english_name": "Ginger",
+    "telugu_name": "అల్లం",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Nadia",
+      "Maran",
+      "Local Fresh"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 45,
+    "shelf_life_category": "long",
+    "perishability": "low",
+    "default_spoilage_rate": 0.015,
+    "storage_cost_per_quintal_day": 3.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry shaded crates / cool store",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 5500,
+    "price_band_max": 11000,
+    "aliases": [
+      "ginger",
+      "adrak",
+      "allam",
+      "అల్లం"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "green_peas",
+    "english_name": "Green Peas",
+    "telugu_name": "పచ్చి బఠానీ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Arkel",
+      "Azad P-1",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 8.5,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Cool breathable bags",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 3200,
+    "price_band_max": 6500,
+    "aliases": [
+      "green peas",
+      "peas",
+      "matar",
+      "బఠానీ",
+      "పచ్చి బఠానీ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "cluster_beans",
+    "english_name": "Cluster Beans",
+    "telugu_name": "గోరుచిక్కుడు",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Pusa Navbahar",
+      "Local",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.045,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Shaded perforated sacks",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 2000,
+    "price_band_max": 4200,
+    "aliases": [
+      "cluster beans",
+      "guar",
+      "goruchikkudu",
+      "గోరుచిక్కుడు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "ivy_gourd",
+    "english_name": "Ivy Gourd",
+    "telugu_name": "దొండకాయ",
+    "category": "Vegetables",
+    "common_varieties": [
+      "Indira Kundru",
+      "Local",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.045,
+    "storage_cost_per_quintal_day": 6.5,
+    "packaging_cost_per_quintal": 16.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Ventilated baskets, cool transit",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "FAQ",
+      "Local"
+    ],
+    "price_band_min": 1800,
+    "price_band_max": 3800,
+    "aliases": [
+      "ivy gourd",
+      "tindora",
+      "dondakaya",
+      "దొండ",
+      "దొండకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "mango",
+    "english_name": "Mango",
+    "telugu_name": "మామిడి",
+    "category": "Fruits",
+    "common_varieties": [
+      "Banganapalli",
+      "Totapuri",
+      "Dasheri",
+      "Himayat"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 7,
+    "shelf_life_category": "medium",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 10.0,
+    "packaging_cost_per_quintal": 35.0,
+    "handling_cost_per_quintal": 8.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Cushioned cardboard cartons (13°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 3500,
+    "price_band_max": 8500,
+    "aliases": [
+      "mango",
+      "mangoes",
+      "mamidi",
+      "మామిడి",
+      "మామిడికాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "banana",
+    "english_name": "Banana",
+    "telugu_name": "అరటి",
+    "category": "Fruits",
+    "common_varieties": [
+      "Grand Naine",
+      "Robusta",
+      "Karpura Chakkarakeli"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.06,
+    "storage_cost_per_quintal_day": 9.0,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 7.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Padded crates, avoid heat buildup",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 1400,
+    "price_band_max": 3200,
+    "aliases": [
+      "banana",
+      "bananas",
+      "arati",
+      "అరటి",
+      "అరటిపండు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "papaya",
+    "english_name": "Papaya",
+    "telugu_name": "బొప్పాయి",
+    "category": "Fruits",
+    "common_varieties": [
+      "Red Lady",
+      "Taiwan 786",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.065,
+    "storage_cost_per_quintal_day": 10.0,
+    "packaging_cost_per_quintal": 30.0,
+    "handling_cost_per_quintal": 7.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Foam-sleeved cartons",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 1200,
+    "price_band_max": 2800,
+    "aliases": [
+      "papaya",
+      "boppayi",
+      "బొప్పాయి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "watermelon",
+    "english_name": "Watermelon",
+    "telugu_name": "పుచ్చకాయ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Sugar Baby",
+      "Kiran",
+      "Namdhari"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 12,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.03,
+    "storage_cost_per_quintal_day": 3.0,
+    "packaging_cost_per_quintal": 10.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Straw-lined truck floor, shaded",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 700,
+    "price_band_max": 1800,
+    "aliases": [
+      "watermelon",
+      "puchakaya",
+      "పుచ్చ",
+      "పుచ్చకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "muskmelon",
+    "english_name": "Muskmelon",
+    "telugu_name": "కర్బూజా",
+    "category": "Fruits",
+    "common_varieties": [
+      "Hara Madhu",
+      "Kundan",
+      "Hybrid"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 6,
+    "shelf_life_category": "medium",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 7.0,
+    "packaging_cost_per_quintal": 22.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Cushioned crates, cool shade",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 1400,
+    "price_band_max": 3200,
+    "aliases": [
+      "muskmelon",
+      "cantaloupe",
+      "kharbuja",
+      "కర్బూజా"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "guava",
+    "english_name": "Guava",
+    "telugu_name": "జామ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Allahabad Safeda",
+      "Taiwan Pink",
+      "L-49"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.05,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 25.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Paper-lined baskets",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 2200,
+    "price_band_max": 4800,
+    "aliases": [
+      "guava",
+      "jama",
+      "జామ",
+      "జామకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "pomegranate",
+    "english_name": "Pomegranate",
+    "telugu_name": "దానిమ్మ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Bhagwa",
+      "Ganesh",
+      "Arakta"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 14,
+    "shelf_life_category": "medium",
+    "perishability": "low",
+    "default_spoilage_rate": 0.025,
+    "storage_cost_per_quintal_day": 6.0,
+    "packaging_cost_per_quintal": 35.0,
+    "handling_cost_per_quintal": 7.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Ventilated cartons (5-7°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 6500,
+    "price_band_max": 12500,
+    "aliases": [
+      "pomegranate",
+      "anar",
+      "danima",
+      "దానిమ్మ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sweet_lime",
+    "english_name": "Sweet Lime",
+    "telugu_name": "బత్తాయి",
+    "category": "Fruits",
+    "common_varieties": [
+      "Sathgudi",
+      "Mosambi",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 15,
+    "shelf_life_category": "medium",
+    "perishability": "low",
+    "default_spoilage_rate": 0.02,
+    "storage_cost_per_quintal_day": 4.0,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated crates / bags",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 2400,
+    "price_band_max": 4800,
+    "aliases": [
+      "sweet lime",
+      "mosambi",
+      "sathgudi",
+      "bathayi",
+      "బత్తాయి",
+      "మొసంబి"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "orange",
+    "english_name": "Orange",
+    "telugu_name": "నారింజ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Nagpur",
+      "Kinnow",
+      "Coorg"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 12,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.025,
+    "storage_cost_per_quintal_day": 5.0,
+    "packaging_cost_per_quintal": 24.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Ventilated crates (4-8°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 2800,
+    "price_band_max": 5600,
+    "aliases": [
+      "orange",
+      "oranges",
+      "narinja",
+      "నారింజ",
+      "సంత్రా"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "grapes",
+    "english_name": "Grapes",
+    "telugu_name": "ద్రాక్ష",
+    "category": "Fruits",
+    "common_varieties": [
+      "Thompson Seedless",
+      "Sharad",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.06,
+    "storage_cost_per_quintal_day": 12.0,
+    "packaging_cost_per_quintal": 40.0,
+    "handling_cost_per_quintal": 8.0,
+    "temperature_sensitivity": "very_high",
+    "storage_requirements": "Cold chain / cushioned boxes (0-2°C)",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 4200,
+    "price_band_max": 9200,
+    "aliases": [
+      "grapes",
+      "grape",
+      "draksha",
+      "ద్రాక్ష"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sapota",
+    "english_name": "Sapota",
+    "telugu_name": "సపోటా",
+    "category": "Fruits",
+    "common_varieties": [
+      "Cricket Ball",
+      "Kalipatti",
+      "PKM-1"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 5,
+    "shelf_life_category": "short",
+    "perishability": "high",
+    "default_spoilage_rate": 0.055,
+    "storage_cost_per_quintal_day": 8.0,
+    "packaging_cost_per_quintal": 24.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Cushioned cartons, avoid crushing",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 2200,
+    "price_band_max": 4600,
+    "aliases": [
+      "sapota",
+      "chikoo",
+      "chiku",
+      "సపోటా"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "pineapple",
+    "english_name": "Pineapple",
+    "telugu_name": "అనాస",
+    "category": "Fruits",
+    "common_varieties": [
+      "Kew",
+      "Queen",
+      "Mauritius"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 10,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.03,
+    "storage_cost_per_quintal_day": 5.0,
+    "packaging_cost_per_quintal": 20.0,
+    "handling_cost_per_quintal": 6.0,
+    "temperature_sensitivity": "medium",
+    "storage_requirements": "Upright ventilated stacking",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 2400,
+    "price_band_max": 4800,
+    "aliases": [
+      "pineapple",
+      "ananas",
+      "అనాస",
+      "అనాసపండు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "custard_apple",
+    "english_name": "Custard Apple",
+    "telugu_name": "సీతాఫలం",
+    "category": "Fruits",
+    "common_varieties": [
+      "Balanagar",
+      "NMK-1",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 4,
+    "shelf_life_category": "short",
+    "perishability": "very_high",
+    "default_spoilage_rate": 0.07,
+    "storage_cost_per_quintal_day": 10.0,
+    "packaging_cost_per_quintal": 32.0,
+    "handling_cost_per_quintal": 8.0,
+    "temperature_sensitivity": "high",
+    "storage_requirements": "Single-layer cushioned trays",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 3500,
+    "price_band_max": 7500,
+    "aliases": [
+      "custard apple",
+      "sitaphal",
+      "seethaphalam",
+      "సీతాఫలం"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "lemon",
+    "english_name": "Lemon",
+    "telugu_name": "నిమ్మకాయ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Balaji",
+      "Kagzi",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 18,
+    "shelf_life_category": "medium",
+    "perishability": "low",
+    "default_spoilage_rate": 0.02,
+    "storage_cost_per_quintal_day": 3.5,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated gunny bags",
+    "suitable_vehicles": [
+      "VC01",
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 3000,
+    "price_band_max": 6800,
+    "aliases": [
+      "lemon",
+      "lime",
+      "nimbu",
+      "nimmakaya",
+      "నిమ్మ",
+      "నిమ్మకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "jackfruit",
+    "english_name": "Jackfruit",
+    "telugu_name": "పనసకాయ",
+    "category": "Fruits",
+    "common_varieties": [
+      "Local Tender",
+      "Ripe Varikka",
+      "Koozha"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 7,
+    "shelf_life_category": "medium",
+    "perishability": "medium",
+    "default_spoilage_rate": 0.03,
+    "storage_cost_per_quintal_day": 4.0,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 7.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Shaded open-floor loading",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "Grade A",
+      "Grade B",
+      "FAQ"
+    ],
+    "price_band_min": 1200,
+    "price_band_max": 2800,
+    "aliases": [
+      "jackfruit",
+      "panasakaya",
+      "పనస",
+      "పనసకాయ"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "paddy",
+    "english_name": "Paddy",
+    "telugu_name": "వరి / ధాన్యం",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "BPT 5204",
+      "RNR 15048",
+      "MTU 1010",
+      "Sona Masoori"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.005,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry gunny bags, moisture <14%",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 2100,
+    "price_band_max": 2650,
+    "aliases": [
+      "paddy",
+      "rice",
+      "dhan",
+      "vari",
+      "వరి",
+      "ధాన్యం"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "maize",
+    "english_name": "Maize",
+    "telugu_name": "మొక్కజొన్న",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "DHM 117",
+      "Pioneer Hybrid",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 270,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.006,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated godown bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 1900,
+    "price_band_max": 2450,
+    "aliases": [
+      "maize",
+      "corn",
+      "makka",
+      "మొక్కజొన్న"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "jowar",
+    "english_name": "Jowar",
+    "telugu_name": "జొన్నలు",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "Maldandi",
+      "CSH 16",
+      "Local White"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 300,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.005,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Moisture-proof dry bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 2900,
+    "price_band_max": 3900,
+    "aliases": [
+      "jowar",
+      "jonnalu",
+      "జొన్న",
+      "జొన్నలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "bajra",
+    "english_name": "Bajra",
+    "telugu_name": "సజ్జలు",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "ICTP 8203",
+      "Hybrid",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 240,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.006,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry sealed jute bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 2200,
+    "price_band_max": 2900,
+    "aliases": [
+      "bajra",
+      "pearl millet",
+      "sajjalu",
+      "సజ్జ",
+      "సజ్జలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "ragi",
+    "english_name": "Ragi",
+    "telugu_name": "రాగులు",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "GPU 28",
+      "VR 847",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 0.7,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry cool godown storage",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 3600,
+    "price_band_max": 4600,
+    "aliases": [
+      "ragi",
+      "finger millet",
+      "ragulu",
+      "రాగి",
+      "రాగులు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "wheat",
+    "english_name": "Wheat",
+    "telugu_name": "గోధుమలు",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "HD 2967",
+      "Lokwan",
+      "Sharbati"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.005,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry pest-free godown bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 2275,
+    "price_band_max": 2950,
+    "aliases": [
+      "wheat",
+      "gehu",
+      "godhumalu",
+      "గోధుమ",
+      "గోధుమలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sorghum",
+    "english_name": "Sorghum",
+    "telugu_name": "మల్టీ-గ్రెయిన్ జొన్న",
+    "category": "Grains and Cereals",
+    "common_varieties": [
+      "CSV 20",
+      "Red Sorghum",
+      "Yellow Sorghum"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 300,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.005,
+    "storage_cost_per_quintal_day": 0.8,
+    "packaging_cost_per_quintal": 12.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated gunny bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 2800,
+    "price_band_max": 3700,
+    "aliases": [
+      "sorghum",
+      "sweet sorghum",
+      "ఎర్ర జొన్న"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "red_gram",
+    "english_name": "Red Gram (Tur Dal)",
+    "telugu_name": "కందులు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "PRG 176",
+      "Asha",
+      "TS3R"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 1.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry sealed jute/PP bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 6800,
+    "price_band_max": 8800,
+    "aliases": [
+      "red gram",
+      "tur dal",
+      "toor",
+      "pigeon pea",
+      "kandulu",
+      "కందులు",
+      "కందిపప్పు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "green_gram",
+    "english_name": "Green Gram",
+    "telugu_name": "పెసలు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "WGG 42",
+      "MGG 295",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 1.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry moisture-free bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 7400,
+    "price_band_max": 9200,
+    "aliases": [
+      "green gram",
+      "moong",
+      "pesalu",
+      "పెసలు",
+      "పెసరపప్పు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "black_gram",
+    "english_name": "Black Gram",
+    "telugu_name": "మినుములు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "PU 31",
+      "LBG 752",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 1.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry pest-free godown bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 6900,
+    "price_band_max": 8900,
+    "aliases": [
+      "black gram",
+      "urad",
+      "minumulu",
+      "మినుములు",
+      "మినపప్పు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "bengal_gram",
+    "english_name": "Bengal Gram",
+    "telugu_name": "శనగలు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "JG 11",
+      "NBeG 3",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 1.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry aerated jute bags",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 5200,
+    "price_band_max": 6800,
+    "aliases": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "sanagalu",
+      "శనగ",
+      "శనగలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "groundnut",
+    "english_name": "Groundnut",
+    "telugu_name": "వేరుశనగ",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "K-6",
+      "TAG-24",
+      "Dharani"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 240,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.008,
+    "storage_cost_per_quintal_day": 1.2,
+    "packaging_cost_per_quintal": 15.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry ventilated pods storage",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 5800,
+    "price_band_max": 7400,
+    "aliases": [
+      "groundnut",
+      "peanut",
+      "verusanaga",
+      "వేరుశనగ",
+      "పల్లీలు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "soybean",
+    "english_name": "Soybean",
+    "telugu_name": "సోయాబీన్",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "JS 335",
+      "NRC 86",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 270,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.006,
+    "storage_cost_per_quintal_day": 1.0,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry moisture-controlled bags (<10%)",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 4200,
+    "price_band_max": 5400,
+    "aliases": [
+      "soybean",
+      "soya",
+      "soyabean",
+      "సోయా",
+      "సోయాబీన్"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sesame",
+    "english_name": "Sesame",
+    "telugu_name": "నువ్వులు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "Swetha Til",
+      "YLM-66",
+      "Black Til"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 365,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.004,
+    "storage_cost_per_quintal_day": 1.2,
+    "packaging_cost_per_quintal": 18.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Airtight dry gunny/PP bags",
+    "suitable_vehicles": [
+      "VC02",
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 11500,
+    "price_band_max": 15800,
+    "aliases": [
+      "sesame",
+      "til",
+      "nuvvulu",
+      "నువ్వులు"
+    ],
+    "is_active": true
+  },
+  {
+    "crop_id": "sunflower",
+    "english_name": "Sunflower",
+    "telugu_name": "పొద్దుతిరుగుడు",
+    "category": "Pulses and Oilseeds",
+    "common_varieties": [
+      "KBSH-44",
+      "Hybrid",
+      "Local"
+    ],
+    "standard_unit": "Rs/Quintal",
+    "kg_per_unit": 100.0,
+    "shelf_life_days": 240,
+    "shelf_life_category": "long",
+    "perishability": "very_low",
+    "default_spoilage_rate": 0.006,
+    "storage_cost_per_quintal_day": 1.1,
+    "packaging_cost_per_quintal": 14.0,
+    "handling_cost_per_quintal": 5.0,
+    "temperature_sensitivity": "low",
+    "storage_requirements": "Dry ventilated seed storage",
+    "suitable_vehicles": [
+      "VC03",
+      "VC04",
+      "VC05"
+    ],
+    "quality_grades": [
+      "FAQ",
+      "Grade A",
+      "Common"
+    ],
+    "price_band_min": 5600,
+    "price_band_max": 7100,
+    "aliases": [
+      "sunflower",
+      "poddutirugudu",
+      "పొద్దుతిరుగుడు"
+    ],
+    "is_active": true
+  }
+]
