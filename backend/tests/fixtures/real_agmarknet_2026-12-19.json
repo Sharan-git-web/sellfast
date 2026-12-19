@@ -1,0 +1,209 @@
+{
+ "_provenance": "RECORDED responses from the real data.gov.in API (resource 9ef84268-d588-465a-a308-a864a43d0070), captured 2026-12-19 with a valid key. This is a recorded sample for regression tests - it is NOT a live call and must not be presented as current prices. No key is stored here.",
+ "telangana_tomato": [
+  {
+   "state": "Telangana",
+   "district": "Ranga Reddy",
+   "market": "Vanasthalipuram,RBZ",
+   "commodity": "Tomato",
+   "variety": "Other",
+   "grade": "Grade A",
+   "arrival_date": "19/12/2026",
+   "min_price": 1300,
+   "max_price": 1300,
+   "modal_price": 1300
+  },
+  {
+   "state": "Telangana",
+   "district": "Khammam",
+   "market": "Pavilion Ground,Khammam,RBZ",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "FAQ",
+   "arrival_date": "19/12/2026",
+   "min_price": 2600,
+   "max_price": 2600,
+   "modal_price": 2600
+  },
+  {
+   "state": "Telangana",
+   "district": "Ranga Reddy",
+   "market": "Shankarapally APMC",
+   "commodity": "Tomato",
+   "variety": "Local",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 1100,
+   "max_price": 1500,
+   "modal_price": 1250
+  },
+  {
+   "state": "Telangana",
+   "district": "Khammam",
+   "market": "Sattupalli (Ramalayam),RBZ",
+   "commodity": "Tomato",
+   "variety": "Tomato",
+   "grade": "FAQ",
+   "arrival_date": "19/12/2026",
+   "min_price": 2600,
+   "max_price": 2600,
+   "modal_price": 2600
+  }
+ ],
+ "tamil_nadu_deshi_local_sample": [
+  {
+   "state": "Tamil Nadu",
+   "district": "Kallakurichi",
+   "market": "Sankarapuram(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 2600,
+   "max_price": 2600,
+   "modal_price": 2600
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Madurai",
+   "market": "Anna nagar(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 2200,
+   "max_price": 2600,
+   "modal_price": 2400
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Perambalur",
+   "market": "Perambalur(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 2500,
+   "max_price": 3000,
+   "modal_price": 2750
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Thanjavur",
+   "market": "Thanjavur(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 2600,
+   "max_price": 2600,
+   "modal_price": 2600
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "market": "Krishnagiri(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 1600,
+   "max_price": 2000,
+   "modal_price": 1800
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Virudhunagar",
+   "market": "Aruppukottai(Uzhavar Sandhai )",
+   "commodity": "Tomato",
+   "variety": "Deshi",
+   "grade": "Local",
+   "arrival_date": "19/12/2026",
+   "min_price": 2500,
+   "max_price": 3000,
+   "modal_price": 2750
+  }
+ ],
+ "metadata_fields": [
+  {
+   "name": "State",
+   "id": "state",
+   "type": "keyword"
+  },
+  {
+   "name": "District",
+   "id": "district",
+   "type": "keyword"
+  },
+  {
+   "name": "Market",
+   "id": "market",
+   "type": "keyword"
+  },
+  {
+   "name": "Commodity",
+   "id": "commodity",
+   "type": "keyword"
+  },
+  {
+   "name": "Variety",
+   "id": "variety",
+   "type": "keyword"
+  },
+  {
+   "name": "Grade",
+   "id": "grade",
+   "type": "keyword"
+  },
+  {
+   "name": "Arrival_Date",
+   "id": "arrival_date",
+   "type": "date"
+  },
+  {
+   "name": "Min_x0020_Price",
+   "id": "min_price",
+   "type": "double"
+  },
+  {
+   "name": "Max_x0020_Price",
+   "id": "max_price",
+   "type": "double"
+  },
+  {
+   "name": "Modal_x0020_Price",
+   "id": "modal_price",
+   "type": "double"
+  }
+ ],
+ "error_bodies": {
+  "invalid_key": {
+   "http": 403,
+   "body": {
+    "error": "Key not authorised"
+   }
+  },
+  "missing_key": {
+   "http": 400,
+   "body": {
+    "error": "Authorization field missing"
+   }
+  },
+  "bad_limit": {
+   "http": 200,
+   "body": {
+    "message": "{\"error\":{\"root_cause\":[{\"type\":\"query_phase_execution_exception\",\"reason\":\"Result window is too large\"}]}}",
+    "status": "error"
+   }
+  }
+ },
+ "empty_result": {
+  "http": 200,
+  "body": {
+   "status": "ok",
+   "total": 0,
+   "count": 0,
+   "records": []
+  }
+ }
+}

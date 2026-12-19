@@ -1,0 +1,30 @@
+# Render Blueprint for the Sell Smart AI BACKEND (docs/RENDER_DEPLOYMENT.md). NOT deployed; hosting actions need owner approval.
+# Defaults are the FREE plan: no cost, but the filesystem is EPHEMERAL (SQLite data resets on every deploy/restart, instance
+# sleeps when idle). A persistent disk needs a paid plan - see the commented block. Nothing here creates a paid resource.
+services:
+  - type: web
+    name: sell-smart-ai-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    autoDeploy: false            # deploy only when you trigger it
+    healthCheckPath: /health     # liveness. /health/ready (DB + configured integrations) is for manual checks / monitors
+    envVars:
+      - key: APP_ENV
+        value: production        # strict CORS, API docs disabled
+      - key: CORS_ORIGINS
+        sync: false              # SET IN DASHBOARD to your exact Vercel origin, e.g. https://your-app.vercel.app (https, no path, no *)
+      - key: DATA_GOV_IN_API_KEY
+        sync: false              # SET IN DASHBOARD. Leave empty => labelled DEMO prices only
+      - key: DEMO_ALLOW_UNVERIFIED
+        value: "false"           # "true" ONLY for a clearly-labelled demo with simulated data
+      - key: MAX_TRAVEL_KM
+        value: "100"
+      - key: SARVAM_API_KEY
+        sync: false              # optional server-side Telugu voice
+      # PORT is injected by Render; the container binds to it.
+    # --- Paid option (needs your approval): persistent disk so SQLite survives restarts. Single instance only. ---
+    # plan: starter
+    # disk: {name: data, mountPath: /var/data, sizeGB: 1}
+    # (and add envVar SQLITE_PATH=/var/data/sellsmart.db)

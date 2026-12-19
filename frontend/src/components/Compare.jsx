@@ -1,0 +1,92 @@
+import { useState } from 'react'
+import { Badge } from './Bits'
+import { FRESH, inr, mins } from '../lib/format'
+
+const EX = { handling: ['హ్యాండ్లింగ్', 'handling'], storage: ['నిల్వ', 'storage'], spoilage: ['పాడవడం', 'spoilage'], other: ['ఇతర', 'other'] }
+
+export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNext, onBack, error }) {
+  const [draft, setDraft] = useState(costs)
+  const f = (k) => (e) => setDraft({ ...draft, [k]: e.target.value })
+  const num = (v) => (v === '' || v == null ? null : Number(v))
+  const apply = () => {
+    const c = { transport_rate_per_km: num(draft.transport_rate_per_km), round_trip: draft.round_trip,
+      handling_cost_per_quintal: num(draft.handling_cost_per_quintal) || 0, storage_cost_per_quintal_day: num(draft.storage_cost_per_quintal_day) || 0,
+      spoilage_rate_percent: num(draft.spoilage_rate_percent) || 0, other_known_costs: num(draft.other_known_costs) || 0,
+      max_distance_km: num(draft.max_distance_km) || null }
+    setCosts(c); onCalc(c)
+  }
+  const sim = result.data_mode === 'simulated'
+  const rateMissing = result.needs_transport_rate
+  return (
+    <section className="compare">
+      <h2>{L('మార్కెట్ల పోలిక', 'Market comparison')}</h2>
+      {sim && <div className="note warn">⚠️ {L('ఇవి డెమో (నమూనా) ధరలు — నిజమైనవి కావు. అధికారిక డేటా కోసం API కీ అవసరం.', 'DEMO (simulated) prices — not real. An official data API key is needed for real prices.')}</div>}
+      {result.data_notice_text && result.data_notice !== 'no_api_key' && <div className="note bad">⚠️ {L(result.data_notice_text.te, result.data_notice_text.en)} <small>({result.data_notice})</small></div>}
+      {sim && !result.policy.verified_markets_required && <div className="note warn">🧪 {L('డెమో మోడ్: ధృవీకరించని మార్కెట్లు చూపిస్తున్నాము. నిజమైన వినియోగానికి కాదు.', 'DEMO MODE: unverified markets are shown. Not for real use.')}</div>}
+      {result.policy.verified_markets_required && <div className="note">🔒 {L('ధృవీకరించిన మార్కెట్లు మాత్రమే సిఫార్సు చేయబడతాయి.', 'Only verified markets can be recommended.')}</div>}
+      {result.data_unavailable && <div className="note bad nomarket" role="alert"><b>{L(result.data_unavailable_te, result.data_unavailable_en)}</b></div>}
+      <div className="costs card">
+        <h3>{L('మీ ఖర్చుల వివరాలు', 'Your cost inputs')}</h3>
+        <label>{L('రవాణా ఖర్చు (₹ ప్రతి కి.మీ) — తప్పనిసరి', 'Transport rate (₹ per km) — required')}
+          <input inputMode="decimal" value={draft.transport_rate_per_km ?? ''} onChange={f('transport_rate_per_km')} placeholder={L('వాహనం రేటు నమోదు చేయండి', 'Enter your vehicle rate')} /></label>
+        <button type="button" className="link" onClick={() => setDraft({ ...draft, transport_rate_per_km: 20 })}>{L('డెమో కోసం నమూనా ₹20/కి.మీ ఉపయోగించండి (అంచనా మాత్రమే)', 'Use sample ₹20/km for demo (assumption only)')}</button>
+        <label>{L('గరిష్ట ప్రయాణ దూరం (కి.మీ, ఒక వైపు)', 'Max travel distance (km, one way)')}
+          <input inputMode="decimal" value={draft.max_distance_km ?? ''} onChange={f('max_distance_km')} placeholder={String(result.max_distance_km)} /></label>
+        <label className="check"><input type="checkbox" checked={draft.round_trip} onChange={(e) => setDraft({ ...draft, round_trip: e.target.checked })} />{L('రానూపోనూ (రెండు వైపులా)', 'Round trip (both ways)')}</label>
+        <details><summary>{L('ఇతర ఖర్చులు (తెలిస్తే)', 'Other costs (if known)')}</summary>
+          <label>{L('హ్యాండ్లింగ్ ₹/క్వింటాల్', 'Handling ₹/quintal')}<input inputMode="decimal" value={draft.handling_cost_per_quintal ?? ''} onChange={f('handling_cost_per_quintal')} /></label>
+          <label>{L('నిల్వ ₹/క్వింటాల్/రోజు', 'Storage ₹/quintal/day')}<input inputMode="decimal" value={draft.storage_cost_per_quintal_day ?? ''} onChange={f('storage_cost_per_quintal_day')} /></label>
+          <label>{L('పాడయ్యే శాతం %', 'Expected spoilage %')}<input inputMode="decimal" value={draft.spoilage_rate_percent ?? ''} onChange={f('spoilage_rate_percent')} /></label>
+          <label>{L('ఇతర ఖర్చులు ₹ (మొత్తం)', 'Other known costs ₹ (total)')}<input inputMode="decimal" value={draft.other_known_costs ?? ''} onChange={f('other_known_costs')} /></label>
+          <p className="note">{L('ఖాళీగా ఉంటే ఆ ఖర్చు లెక్కలో చేర్చబడదు.', 'Blank = not included in the calculation.')}</p>
+        </details>
+        <button className="primary wide" onClick={apply} disabled={busy || draft.transport_rate_per_km === '' || draft.transport_rate_per_km == null}>
+          {busy ? '…' : L('లెక్కించండి', 'Calculate')}</button>
+        {error && <p className="note bad">{error}</p>}
+      </div>
+      {result.no_suitable_market && (
+        <div className="note bad nomarket" role="alert">
+          <b>{L(result.no_suitable_market_te, result.no_suitable_market_en)}</b>
+          <div>{L(`గరిష్ట దూరం ${result.max_distance_km} కి.మీ. దాటిన లేదా లాభం లేని మార్కెట్లను సిఫార్సు చేయము.`, `Markets beyond ${result.max_distance_km} km, without a route, or without positive proceeds are never recommended.`)}</div>
+        </div>)}
+      {rateMissing && <div className="note">{L('రవాణా రేటు ఇస్తే నికర మొత్తం లెక్కిస్తాము. కింద ధరలు, దూరం చూడండి.', 'Enter a transport rate to see net proceeds. Prices and distances are below.')}</div>}
+      {result.markets.map((m, i) => {
+        const fr = FRESH[m.freshness.label]
+        const isBest = m.market_id === result.best_market_id
+        return (
+          <article key={m.market_id} className={`card market ${isBest ? 'best' : ''} ${m.eligible ? '' : 'inelig'}`}>
+            <header><h3>{m.market_name}</h3>{isBest && <Badge cls="ok">★ {L('ఉత్తమం', 'Best')}</Badge>}{m.market_id === result.runner_up_market_id && <Badge>{L('రెండవ', 'Runner-up')}</Badge>}</header>
+            <div className="badges">
+              {m.price.is_simulated ? <Badge cls="warn">{L('డెమో డేటా', 'DEMO DATA')}</Badge> : <Badge cls="ok">{m.price.source}</Badge>}
+              {!m.price.is_simulated && <Badge cls={fr.cls}>{L(fr.te, fr.en)}</Badge>}
+              {m.verified ? <Badge cls="ok">✔ {L('ధృవీకరించబడింది', 'Verified')}</Badge> : <Badge cls="warn">{L('ధృవీకరించలేదు', 'Unverified')}</Badge>}
+              {!m.verification.location_verified && <Badge cls="warn">{L('స్థానం ధృవీకరించలేదు', 'Location unverified')}</Badge>}
+              {!m.verification.price_link_verified && <Badge cls="warn">{L('ధర రికార్డ్ లింక్ ధృవీకరించలేదు', 'Price-record link unverified')}</Badge>}
+              {!m.eligible && <Badge cls="bad">{L(m.ineligible_te, m.ineligible_en)}</Badge>}
+            </div>
+            <dl>
+              <dt>{L('మోడల్ ధర', 'Modal price')}</dt><dd>{inr(m.price.modal_price)}/{L('క్వింటాల్', 'quintal')} <small>({inr(m.price.min_price)}–{inr(m.price.max_price)})</small></dd>
+              <dt>{L('ధర తేదీ', 'Price date')}</dt><dd>{m.price.reported_date} <small>· {m.price.is_simulated ? L('నమూనా', 'simulated') : `${m.freshness.age_hours}h`}</small></dd>
+              <dt>{L('రోడ్డు దూరం', 'Road distance')}</dt><dd>{m.route.distance_km != null ? `${m.route.distance_km} km` : L('అందుబాటులో లేదు', 'Unavailable')}</dd>
+              <dt>{L('ప్రయాణ సమయం', 'Travel time')}</dt><dd>{mins(m.route.duration_minutes)}</dd>
+              <dt>{L('రవాణా ఖర్చు', 'Transport cost')}</dt><dd>{m.net.transport_cost != null ? inr(m.net.transport_cost) : L('రేటు ఇవ్వలేదు', 'Rate needed')}</dd>
+              <dt>{L('ఇతర ఖర్చులు', 'Other costs')}</dt><dd>{inr(m.net.handling_cost + m.net.storage_cost + m.net.other_known_costs)}{m.net.costs_excluded_as_zero.length > 0 && <small> · {L('చేర్చనివి', 'excluded')}: {m.net.costs_excluded_as_zero.map((k) => L(EX[k][0], EX[k][1])).join(', ')}</small>}</dd>
+              <dt className="strong">{L('అంచనా నికర మొత్తం', 'Est. net proceeds')}</dt><dd className="strong">{inr(m.net.net_proceeds)}</dd>
+            </dl>
+            {m.price.arrival_note && <p className="note">{m.price.arrival_note}</p>}
+            {!m.verified && m.verification.note && <p className="note warn">{m.verification.note}</p>}
+            {m.route.status !== 'ok' && <p className="note bad">{L('రూట్ సేవ అందుబాటులో లేదు — ఈ మార్కెట్‌ను ర్యాంక్ చేయలేము.', 'Routing unavailable — this market cannot be ranked.')}</p>}
+          </article>)
+      })}
+      {result.excluded.length > 0 && (
+        <div className="card excluded">
+          <h3>{L('పోల్చని మార్కెట్లు మరియు కారణాలు', 'Markets not compared, and why')}</h3>
+          <ul>{result.excluded.map((e, i) => <li key={e.market_id + i}><b>{e.market_name}</b>: {L(e.reason_te, e.reason_en)}</li>)}</ul>
+        </div>)}
+      <div className="row">
+        <button className="secondary" onClick={onBack}>← {L('వెనుకకు', 'Back')}</button>
+        <button className="primary" onClick={onNext} disabled={!result.best_market_id}>{L('సిఫార్సు చూడండి', 'See recommendation')} →</button>
+      </div>
+    </section>
+  )
+}

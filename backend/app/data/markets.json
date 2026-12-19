@@ -1,0 +1,89 @@
+[
+  {
+    "market_id": "gudimalkapur",
+    "market_name": "Gudimalkapur Vegetable Market",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "address": "Gudi Malkapur Road, Gudimalkapur, Hyderabad",
+    "location": {
+      "latitude": 17.3833521,
+      "longitude": 78.4361497,
+      "source": "CANDIDATE from OpenStreetMap way/357756368 (building named 'Gudimalkapur Vegetable Market'; polygon centre). Not verified.",
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "OSM building polygon centre, not a surveyed yard entrance. A second OSM hit (node/8315262230, a supermarket) was rejected.",
+      "candidate_url": "https://www.openstreetmap.org/way/357756368"
+    },
+    "agmarknet_link": {
+      "market_name": "Gudimalkapur",
+      "market_code": null,
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "NOT found in the live data.gov.in Telangana feed on 2026-12-19 under any commodity (19 Telangana markets reported, none in Hyderabad district). The assumed name 'Gudimalkapur' is unconfirmed; the feed may use another name/ID or the market may not report daily."
+    }
+  },
+  {
+    "market_id": "bowenpally",
+    "market_name": "Bowenpally Market",
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "address": "Bowenpally, Secunderabad (yard address not confirmed)",
+    "location": {
+      "latitude": null,
+      "longitude": null,
+      "source": "No yard feature found in OpenStreetMap (2026-12-19). A locality point (Bowenpally Post Office, 17.4661, 78.4727) was REMOVED because a locality is not a market yard.",
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "Exact yard location unknown. Needs a human to locate the yard and record coordinates + evidence.",
+      "candidate_url": null
+    },
+    "agmarknet_link": {
+      "market_name": "Bowenpally",
+      "market_code": null,
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "NOT found in the live data.gov.in Telangana feed on 2026-12-19 under any commodity (19 Telangana markets reported, none in Hyderabad district). The assumed name 'Bowenpally' is unconfirmed."
+    }
+  },
+  {
+    "market_id": "vantimamidi",
+    "market_name": "Vantimamidi Vegetable Market",
+    "state": "Telangana",
+    "district": "Siddipet",
+    "address": "SH1, Chinna Thimmapur, Vantimamidi, Mulug mandal, Siddipet",
+    "location": {
+      "latitude": 17.7099889,
+      "longitude": 78.6132768,
+      "source": "CANDIDATE from OpenStreetMap way/539777686 (amenity=marketplace polygon; polygon centre). Not verified.",
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "OSM marketplace polygon centre, not a surveyed yard entrance. Confirm this is the AGMARKNET-reporting yard.",
+      "candidate_url": "https://www.openstreetmap.org/way/539777686"
+    },
+    "agmarknet_link": {
+      "market_name": "Vantamamidi APMC",
+      "market_code": null,
+      "verified": false,
+      "evidence_url": null,
+      "evidence_note": null,
+      "verified_by": null,
+      "verified_at": null,
+      "note": "Feed string OBSERVED in live data.gov.in on 2026-12-19: district Siddipet, market 'Vantamamidi APMC' (13 rows, other commodities; NO tomato row that day). Our earlier assumed spelling 'Vantimamidi' did not exist in the feed. That this APMC is the same yard as the OSM polygon is NOT verified; no AGMARKNET code available."
+    }
+  }
+]
