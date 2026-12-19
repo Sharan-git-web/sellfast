@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-19T06:56:41.851870+00:00",
+  "sources": [
+    {
+      "name": "TGRAC Master_Administrative_Boundary MapServer",
+      "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Master_Administrative_Folder/Master_Administrative_Boundary/MapServer",
+      "status": "VERIFIED_GOVERNMENT"
+    },
+    {
+      "name": "AGMARKNET via data.gov.in",
+      "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+      "status": "VERIFIED_PRICE_FEED"
+    },
+    {
+      "name": "OpenStreetMap Nominatim (market locality points)",
+      "url": "https://nominatim.openstreetmap.org",
+      "status": "SECONDARY_APPROXIMATE"
+    }
+  ],
+  "counts": {
+    "states": 1,
+    "districts_verified": 33,
+    "districts_with_telugu": 33,
+    "districts_with_coords": 33,
+    "mandals_verified": 621,
+    "mandals_with_telugu": 621,
+    "mandals_with_coords": 621,
+    "villages_verified": 10731,
+    "villages_with_telugu": 10416,
+    "villages_with_lgd_code": 10416,
+    "official_markets_observed_today": 35,
+    "official_markets_with_coords": 9,
+    "orphan_mandals": 0,
+    "orphan_villages": 192,
+    "duplicate_village_codes_disambiguated": 0
+  },
+  "missing_data_notes": [
+    "Sub-village hamlets/settlements are not included in TGRAC Layer 5 (revenue villages only). Zero settlement names were fabricated.",
+    "192 village records could not be automatically linked to a parent mandal (saved in missing_data_report.json for manual review).",
+    "26 of 35 AGMARKNET markets await coordinate geocoding (kept null rather than fabricated).",
+    "Village coordinates currently use parent mandal polygon bbox centroids (labelled APPROX_MANDAL_CENTROID) because Layer 5 polygon download exceeds single-request payload limits."
+  ]
+}

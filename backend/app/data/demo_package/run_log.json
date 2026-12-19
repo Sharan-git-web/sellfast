@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-19T06:09:56Z",
+  "stages": {
+    "prices": {
+      "status": "UNAVAILABLE",
+      "detail": "DATA_GOV_API_KEY not set"
+    },
+    "origin_osm": {
+      "status": "UNAVAILABLE",
+      "detail": "ConnectionError"
+    },
+    "origin": {
+      "status": "UNVERIFIED",
+      "detail": "0 source point(s) found; default kept"
+    },
+    "markets": {
+      "status": "UNAVAILABLE",
+      "detail": "0 markets in feed, 0 located, 0 selected (no price feed)"
+    },
+    "routes": {
+      "status": "UNAVAILABLE",
+      "detail": "0/0 routed"
+    }
+  },
+  "raw_unique_records": 0,
+  "finished_utc": "2026-12-19T06:09:57Z"
+}

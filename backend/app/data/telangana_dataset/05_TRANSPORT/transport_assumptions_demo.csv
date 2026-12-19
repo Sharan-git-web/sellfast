@@ -1,0 +1,6 @@
+vehicle_type,capacity_kg,base_trip_fee_rs_demo,per_km_rate_rs_demo,return_trip_factor_demo,record_status,source
+Mini pickup,500,1355,14.39,2,SYNTHETIC_DEMO_ASSUMPTION,Configurable illustrative rates; obtain local transporter quotations before real use.
+Pickup,1000,1462,23.64,2,SYNTHETIC_DEMO_ASSUMPTION,Configurable illustrative rates; obtain local transporter quotations before real use.
+Small truck,2500,1040,18.77,2,SYNTHETIC_DEMO_ASSUMPTION,Configurable illustrative rates; obtain local transporter quotations before real use.
+Medium truck,5000,1294,16.61,2,SYNTHETIC_DEMO_ASSUMPTION,Configurable illustrative rates; obtain local transporter quotations before real use.
+Large truck,10000,808,13.95,2,SYNTHETIC_DEMO_ASSUMPTION,Configurable illustrative rates; obtain local transporter quotations before real use.

@@ -1,0 +1,19 @@
+assumption_id,vehicle_id,parameter,value,unit,label,notes
+SAMPLE_VC01_rate_per_km,VC01,rate_per_km,14,INR/km,SAMPLE - NOT REAL DATA,placeholder for UI demo only; replace with a transporter quote
+SAMPLE_VC02_rate_per_km,VC02,rate_per_km,18,INR/km,SAMPLE - NOT REAL DATA,placeholder for UI demo only; replace with a transporter quote
+SAMPLE_VC03_rate_per_km,VC03,rate_per_km,24,INR/km,SAMPLE - NOT REAL DATA,placeholder for UI demo only; replace with a transporter quote
+SAMPLE_VC04_rate_per_km,VC04,rate_per_km,32,INR/km,SAMPLE - NOT REAL DATA,placeholder for UI demo only; replace with a transporter quote
+SAMPLE_VC05_rate_per_km,VC05,rate_per_km,45,INR/km,SAMPLE - NOT REAL DATA,placeholder for UI demo only; replace with a transporter quote
+SAMPLE_VC01_min_charge,VC01,min_charge,300,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_VC02_min_charge,VC02,min_charge,400,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_VC03_min_charge,VC03,min_charge,600,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_VC04_min_charge,VC04,min_charge,900,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_VC05_min_charge,VC05,min_charge,1400,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_fixed_trip_charge,,fixed_trip_charge,0,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_return_trip_charged,,return_trip_charged,true,boolean,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_loading_charge,,loading_charge,3,INR/quintal,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_unloading_charge,,unloading_charge,3,INR/quintal,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_market_fee_commission,,market_fee_commission,1,percent of revenue,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_storage_cost,,storage_cost,0,INR/trip,SAMPLE - NOT REAL DATA,placeholder (sold on arrival)
+SAMPLE_GLOBAL_other_cost,,other_cost,0,INR/trip,SAMPLE - NOT REAL DATA,placeholder
+SAMPLE_GLOBAL_spoilage_rate_tomato_transit,,spoilage_rate_tomato_transit,0.05,fraction,SAMPLE - NOT REAL DATA,placeholder

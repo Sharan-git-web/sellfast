@@ -1,0 +1,2 @@
+IMPORTANT: THIS IS A SYNTHETIC HACKATHON DEMONSTRATION DATASET.
+Only district names are included as administrative name references, and Ghatkesar is a pilot place-name reference. Most mandal/village/settlement names, all coordinates, farm observations, agricultural statistics, market records, prices, arrivals, routes and transport assumptions are synthetic. Do not represent these as verified government data or use them for real farmer recommendations. Keep demo data visibly labelled in the application.

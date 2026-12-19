@@ -1,0 +1,2 @@
+id,country,state_code,name,name_telugu,source,verification_status,last_verified_at
+IN-TG,India,36,Telangana,తెలంగాణ,TGRAC Master_Administrative_Boundary MapServer (tgrac.telangana.gov.in),VERIFIED_GOVERNMENT,2026-12-19T06:56:41.851870+00:00

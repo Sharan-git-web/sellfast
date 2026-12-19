@@ -1,0 +1,1 @@
+record_hash,market_id,market_name,variety,grade,arrival_date,min_price_per_quintal,max_price_per_quintal,modal_price_per_quintal,modal_price_per_kg,freshness_status,validation_flags,source,resource_id,retrieved_at_utc,record_status
