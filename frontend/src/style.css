@@ -44,3 +44,13 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--g);font-weight:700}
 .card.inelig{opacity:.8;border-style:dashed}
 .nomarket{font-size:19px}
 .excluded ul{margin:6px 0 0;padding-left:20px}.excluded li{margin:6px 0;font-size:16px}
+
+/* Phase 6: voice status bar */
+.voicebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
+.voicebar.play,.voicebar.listen{border-color:#7fc08a}.voicebar.bad{border-color:#f1b5ae}.voicebar.ok{opacity:.85}
+.voicebar .vbtns{display:flex;gap:6px}.voicebar .verr{flex-basis:100%;color:#8a2c20;word-break:break-word}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:4px}
+.eq b{display:block;width:3px;height:6px;background:#2f8f46;border-radius:2px;animation:eqb .9s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:.2s}.eq b:nth-child(3){animation-delay:.4s}
+@keyframes eqb{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.eq b{animation:none;height:10px}}

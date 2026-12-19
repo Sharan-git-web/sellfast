@@ -41,7 +41,9 @@ describe('state machine', () => {
     expect(r.state.step).toBe('ASK_QUANTITY')
     s = run(r.state, 'కిలోలు')
     expect(s.step).toBe('CONFIRM_QUANTITY')
-    s = run(s, 'అవును', 'మంచి')
+    s = run(s, 'అవును')
+    expect(s.step).toBe('ASK_VARIETY')            // Phase 6: variety is now asked
+    s = run(s, 'దేశీ', 'మంచి')
     expect(s.step).toBe('ASK_LOCATION')
     r = step(s, 'ఘట్కేసర్')
     expect(r.effect.type).toBe('geocode')
@@ -51,19 +53,21 @@ describe('state machine', () => {
     expect(s.step).toBe('ASK_WAITING_DAYS')
     expect(s.data.lat).toBe(17.45)
     s = run(s, '2')
+    expect(s.step).toBe('ASK_TRANSPORT')          // Phase 6: transport cost per km is now asked
+    s = run(s, '25')
     expect(s.step).toBe('REVIEW_DETAILS')
     expect(step(s, 'అవును').effect.type).toBe('fetch')
   })
   it('geocode failures stay in ask state', () => {
-    let s = run(start().state, 'టమాటా', 'అవును', '10 క్వింటాళ్లు', 'అవును', 'మంచి')
+    let s = run(start().state, 'టమాటా', 'అవును', '10 క్వింటాళ్లు', 'అవును', 'దేశీ', 'మంచి')
     const r = step(s, 'xyz')
     expect(geocodeDone(r.state, { status: 'not_found', candidates: [] }).state.step).toBe('ASK_LOCATION')
     expect(geocodeDone(r.state, { status: 'unavailable', candidates: [] }).state.step).toBe('ASK_LOCATION')
   })
   it('edit returns to review', () => {
-    let s = run(start().state, 'టమాటా', 'అవును', '10 క్వింటాళ్లు', 'అవును', 'మంచి')
+    let s = run(start().state, 'టమాటా', 'అవును', '10 క్వింటాళ్లు', 'అవును', 'దేశీ', 'మంచి')
     s.data.village = 'X'; s.data.lat = 1; s.data.lng = 1
-    s = run({ ...s, step: 'ASK_WAITING_DAYS' }, '1')
+    s = run({ ...s, step: 'ASK_WAITING_DAYS' }, '1', '25')
     expect(s.step).toBe('REVIEW_DETAILS')
     s = edit(s, 'quantity').state
     s = run(s, '20 క్వింటాళ్లు', 'అవును')

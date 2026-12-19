@@ -18,7 +18,8 @@ services:
       - key: DATA_GOV_IN_API_KEY
         sync: false              # SET IN DASHBOARD. Leave empty => labelled DEMO prices only
       - key: DEMO_ALLOW_UNVERIFIED
-        value: "false"           # "true" ONLY for a clearly-labelled demo with simulated data
+        value: "true"            # DEMO profile: simulated prices only, always labelled DEMO. Live (official) data is
+                                 # ALWAYS blocked for unverified markets regardless of this flag (tested).
       - key: MAX_TRAVEL_KM
         value: "100"
       - key: SARVAM_API_KEY

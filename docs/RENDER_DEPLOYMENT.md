@@ -43,3 +43,5 @@ Production defaults already in code: API docs disabled, `uvicorn --no-server-hea
 - `--forwarded-allow-ips='*'` is acceptable on Render (all traffic arrives via its proxy); do not expose the container directly to the internet with this flag.
 - In-memory rate limits are per process.
 - Public Nominatim/OSRM servers are for light use; heavy traffic needs a proper provider.
+
+> Phase 5: see `docs/DEMO_DEPLOYMENT_CHECKLIST.md` for the demo-profile checklist and `docs/PHASE5_MARKET_SELECTION.md` for pilot market findings.

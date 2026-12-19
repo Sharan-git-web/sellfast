@@ -1,19 +1,26 @@
-# Voice test checklist (manual, needs a human speaking Telugu)
+# Telugu voice test guide (Phase 6)
 
-Status as of Phase 2: **NOT VERIFIED.** Code paths exist and the browser reports microphone permission granted and
-`SpeechRecognition` present, but no real Telugu utterance has been recognised in testing yet. Do not call speech input
-"tested" until the steps below pass.
+## One-time setup (backend only — the key never goes in the frontend)
+1. Get a Sarvam API key that includes **Text-to-Speech** (a key does not automatically include it).
+2. Put it in `backend/.env` (git-ignored): `SARVAM_API_KEY=...`
+   Optional: `SARVAM_TTS_MODEL=bulbul:v4-flash`, `SARVAM_TTS_SPEAKER=kavitha_te_conversation` (Telugu voice named in Sarvam's docs; names are model-specific — for `bulbul:v3` use e.g. `kavitha`).
+3. Check the provider for real (prints no secret):
+   `cd backend && .venv/bin/python -m app.tools.tts_check out.wav`
+   Expect `OK mime=audio/wav bytes=… duration=…s`. **Open `out.wav` and listen — you must hear Telugu.** Failures print a reason: `key_rejected_or_no_tts_access` (403), `no_credits` (402), `bad_request` (400, often speaker/model mismatch), `rate_limited` (429).
+4. Restart the backend; `GET /api/tts/status` should say `"available": true`.
 
-## Speech input (te-IN)
-Chrome (desktop or Android), internet on, mic allowed. Open the app, press 🎤 and say each phrase; the farmer bubble must show the correct Telugu text.
-- [ ] "టమాటా"  - [ ] "అవును"  - [ ] "వెయ్యి కిలోలు" / "1000 కిలోలు"  - [ ] "మంచి"  - [ ] a village name  - [ ] "రెండు"
-- [ ] Block the mic in site settings → a clear message + 🔄 Try again + typing still works.
-- [ ] Stay silent ~12 s → listening stops with "I did not hear anything".
-- [ ] Unplug/disable mic → "No microphone found".
-Record: browser + version, device, result, mis-recognised words.
+## Desktop Chrome test
+1. Start backend (`uvicorn app.main:app --host 127.0.0.1 --port 8000`) and frontend (`npm run dev`).
+2. Open the app, tap **Start Voice / వాయిస్ ప్రారంభించండి**. Allow the microphone.
+3. You should **hear** the Telugu greeting; the bar shows *Preparing voice → Speaking → Completed*.
+4. After the greeting the mic opens (*Listening*). Say "టమాటా" in Telugu. The text appears; you hear the next question.
+5. Press **Replay Audio** (hear it again), **Stop Speaking** (stops at once), and answer by typing (text fallback works throughout).
+6. Failure check: stop the backend and press Replay. Expect "Audio failed — read the text above" and the reason; text stays visible.
 
-## Speech output
-Browser voice: Chrome lists voices via `speechSynthesis.getVoices()`. This Mac (checked 2026-12-19): 210 voices, **none Telugu**
-(`say -v '?'` also has none). Fix for a demo: macOS System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Telugu, then restart Chrome.
-Server voice: set `SARVAM_API_KEY` (see `.env.example`); `GET /api/tts/status` must say `available: true`. The Sarvam request shape follows public docs but is unverified live (the language-field name differs between doc pages, and Telugu support must be confirmed for your model/speaker).
-- [ ] Telugu reply is audibly spoken  - [ ] 🔊 replays  - [ ] with no voice, banner says text-only (never a wrong-language voice)
+## Android phone test (Chrome)
+1. Phone and computer on the same Wi-Fi. Run the frontend with `npm run dev -- --host` and the backend with `--host 0.0.0.0`; set `VITE_API_BASE=http://<computer-ip>:8000` and add the page origin to `CORS_ORIGINS`. (Microphone needs HTTPS or localhost: use an `adb reverse tcp:5174 tcp:5174` + `tcp:8000 tcp:8000` USB tunnel and open `http://localhost:5174` on the phone.)
+2. Raise media volume. Tap **Start Voice**, allow the mic, and repeat the steps above.
+3. Note whether the greeting is audible, understandable Telugu, and whether the mic hears you after it ends (speaker echo can disturb recognition — try earphones).
+
+## What cannot be tested by Claude
+Hearing sound, voice quality/pronunciation, and Android behaviour need a human. See `PHASE6_VOICE_REPORT.md`.

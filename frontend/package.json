@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev:android": "vite --host 0.0.0.0 --mode android"
   },
   "dependencies": {
     "react": "^18.3.1",

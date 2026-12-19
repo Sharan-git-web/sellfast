@@ -1,19 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { E, ERR, INSECURE } from '../lib/speechErrors'
 import { createBrowserProvider, createServerProvider, speakWithFallback, activeProviderId } from '../lib/voice'
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
 const LISTEN_TIMEOUT_MS = 12000
-
-const E = (te, en, retryable = true) => ({ te, en, retryable })
-const ERR = {
-  'not-allowed': E('మైక్రోఫోన్ అనుమతి లేదు. బ్రౌజర్ అడ్రస్ బార్‌లోని 🔒 గుర్తు నొక్కి మైక్రోఫోన్ అనుమతించండి, లేదా టైప్ చేయండి.', 'Microphone is blocked. Click the 🔒 icon in the address bar, allow the microphone, then try again — or type your answer.'),
-  'service-not-allowed': E('ఈ బ్రౌజర్ వాయిస్ సేవను అనుమతించడం లేదు. టైప్ చేయండి.', 'The browser does not allow its speech service. Please type.', false),
-  'no-speech': E('ఏమీ వినిపించలేదు. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.', 'I did not hear anything. Try again, or type your answer.'),
-  'audio-capture': E('మైక్రోఫోన్ దొరకలేదు. మైక్ కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.', 'No microphone found. Connect one and retry, or type.'),
-  network: E('వాయిస్ గుర్తింపుకు ఇంటర్నెట్ అవసరం. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.', 'Speech recognition needs an internet connection. Check it and retry, or type.'),
-  'language-not-supported': E('ఈ పరికరంలో తెలుగు వాయిస్ ఇన్‌పుట్ లేదు. టైప్ చేయండి.', 'Telugu voice input is not supported here. Please type.', false),
-  aborted: null,
-}
 
 export function useSpeech() {
   const [listening, setListening] = useState(false)
@@ -22,21 +12,27 @@ export function useSpeech() {
   const [permission, setPermission] = useState('unknown') // granted | denied | prompt | unknown
   const [speaking, setSpeaking] = useState(false)
   const [ttsError, setTtsError] = useState(null)
+  const [voiceState, setVoiceState] = useState('idle') // idle | generating | playing | completed | failed
+  const [lastProvider, setLastProvider] = useState(null)
+  const seq = useRef(0)
+  const lastText = useRef('')
   const [tick, setTick] = useState(0) // re-evaluate provider availability (voices / server status)
   const rec = useRef(null)
   const timer = useRef(null)
   const supported = !!SR
 
-  const providers = useMemo(() => [createBrowserProvider(), createServerProvider()], [])
+  // Priority (Phase 6): 1) Sarvam Telugu TTS via backend, 2) browser voice only if it is genuinely Telugu, 3) text only.
+  const providers = useMemo(() => [createServerProvider(), createBrowserProvider()], [])
+  const server = providers[0]
 
   useEffect(() => {
-    providers[1].refresh().then(() => setTick((t) => t + 1))
+    server.refresh().then(() => setTick((t) => t + 1))
     if (!('speechSynthesis' in window)) return
     const bump = () => setTick((t) => t + 1)
     window.speechSynthesis.getVoices()
     window.speechSynthesis.addEventListener?.('voiceschanged', bump)
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', bump)
-  }, [providers])
+  }, [providers, server])
 
   useEffect(() => {
     let status
@@ -54,9 +50,10 @@ export function useSpeech() {
 
   const listen = useCallback((onFinal) => {
     setError(null)
+    if (typeof window !== 'undefined' && window.isSecureContext === false) { setError(INSECURE); return }
     if (!SR) { setError(E('ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ లేదు (Chrome వాడండి). టైప్ చేయండి.', 'Voice input is not supported in this browser (use Chrome). Please type.', false)); return }
     if (permission === 'denied') { setError(ERR['not-allowed']); return }
-    providers.forEach((p) => p.cancel())
+    seq.current++; providers.forEach((p) => p.cancel()); setSpeaking(false) // never listen while the assistant is still talking
     const r = new SR()
     r.lang = 'te-IN'; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1
     let finalText = '', errored = false
@@ -87,19 +84,32 @@ export function useSpeech() {
     try { r.start() } catch { setError(E('మైక్రోఫోన్ ప్రారంభం కాలేదు. మళ్లీ ప్రయత్నించండి.', 'Could not start the microphone. Try again.')) }
   }, [permission, providers])
 
-  // Speaks via the first provider that really works. Returns true only when audio actually played.
-  const speak = useCallback(async (text) => {
+  useEffect(() => { server.setOnState((st) => setVoiceState(st === 'loading' ? 'generating' : 'playing')) }, [server])
+
+  // Speaks via the first provider that really works. Returns true only when audio actually played to the end.
+  // `onDone` runs when THIS utterance finished or failed, but never if a newer utterance / Stop superseded it.
+  const speak = useCallback(async (text, onDone) => {
     if (!text) return false
+    const mine = ++seq.current
+    lastText.current = text
     setTtsError(null)
     setSpeaking(true)
+    setVoiceState(ttsMode === 'browser' ? 'playing' : 'generating')
     const res = await speakWithFallback(providers, text)
+    if (mine !== seq.current) return false // superseded: do not touch state or report success
     setSpeaking(false)
+    setLastProvider(res.provider)
+    setVoiceState(res.ok ? 'completed' : 'failed')
     if (!res.ok) setTtsError(res.errors.join(' · '))
+    onDone?.(res.ok)
     return res.ok
-  }, [providers])
+  }, [providers, ttsMode])
 
-  const silence = useCallback(() => { providers.forEach((p) => p.cancel()); setSpeaking(false) }, [providers])
+  const silence = useCallback(() => { seq.current++; providers.forEach((p) => p.cancel()); setSpeaking(false); setVoiceState('idle') }, [providers])
+  const replay = useCallback(() => (lastText.current ? speak(lastText.current) : Promise.resolve(false)), [speak])
+  /** Call from inside a tap/click so later programmatic playback is allowed by the browser. */
+  const unlock = useCallback(() => server.unlock(), [server])
   useEffect(() => () => { rec.current?.abort?.(); providers.forEach((p) => p.cancel()) }, [providers])
 
-  return { supported, permission, canSpeak, ttsMode, ttsError, listening, interim, error, speaking, listen, stop, speak, silence }
+  return { supported, permission, canSpeak, ttsMode, ttsError, voiceState, lastProvider, hasLast: !!lastText.current, listening, interim, error, speaking, listen, stop, speak, silence, replay, unlock }
 }

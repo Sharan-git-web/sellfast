@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000'
+// VITE_API_BASE="" means same-origin (used with the Vite dev proxy for phone/tunnel testing); unset => local default.
+const BASE = import.meta.env.VITE_API_BASE ?? 'http://localhost:8000'
 
 async function call(path, opts) {
   let res

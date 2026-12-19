@@ -44,8 +44,15 @@ MAX_TRAVEL_KM_CEILING = 500.0  # a request may lower/raise the limit but never b
 # Optional server-side Telugu TTS (Sarvam). Empty key => provider reported as unavailable.
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "").strip()
 SARVAM_TTS_URL = os.getenv("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech")
-SARVAM_TTS_MODEL = os.getenv("SARVAM_TTS_MODEL", "bulbul:v3")
-SARVAM_TTS_SPEAKER = os.getenv("SARVAM_TTS_SPEAKER", "").strip()  # leave empty to use the API default
+SARVAM_TTS_MODEL = os.getenv("SARVAM_TTS_MODEL", "bulbul:v4-flash")  # docs: bulbul:v4-flash | bulbul:v3
+# Speaker names are model-specific (a mismatch gives HTTP 400). Telugu persona documented for bulbul:v4-flash:
+# kavitha_te_conversation (also kavitha_te_narration, pooja_te_conversation, tarun_te_narration). For bulbul:v3 use e.g. "kavitha".
+SARVAM_TTS_SPEAKER = os.getenv("SARVAM_TTS_SPEAKER", "tarun_te_narration").strip()
+# Output codec: "mp3" (default, broadest Android Chrome support) or "wav". Anything else falls back to mp3.
+SARVAM_TTS_CODEC = os.getenv("SARVAM_TTS_CODEC", "mp3").strip().lower()
+if SARVAM_TTS_CODEC not in ("mp3", "wav"):
+    SARVAM_TTS_CODEC = "mp3"
+SARVAM_TTS_PACE = float(os.getenv("SARVAM_TTS_PACE", "1.15"))
 
 # --- Phase 3 ---
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()  # "production" enables strict startup checks

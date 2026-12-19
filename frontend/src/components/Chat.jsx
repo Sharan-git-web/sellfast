@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Progress } from './Bits'
+import VoiceBar from './VoiceBar'
 import { PROGRESS, QUALITY } from '../lib/conversation'
 
-export default function Chat({ L, lang, messages, conv, busy, speech, onSubmit, onEdit, onGps, onPick, onReplay }) {
+export default function Chat({ L, lang, messages, conv, busy, speech, onSubmit, onEdit, onGps, onPick, onReplay, onStopVoice }) {
   const [txt, setTxt] = useState('')
   const end = useRef(null)
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages, busy])
   const done = PROGRESS.findIndex((g) => g.includes(conv.step))
-  const progress = conv.step === 'REVIEW_DETAILS' ? 5 : Math.max(done, 0)
+  const progress = conv.step === 'REVIEW_DETAILS' ? PROGRESS.length - 1 : Math.max(done, 0)
   const last = messages[messages.length - 1]
   const quick = last?.from === 'ai' ? last.quick : null
   const send = (v) => { const t = (v ?? txt).trim(); setTxt(''); onSubmit(t) }
   const show = (m) => (lang === 'te' ? m.te : m.en)
   return (
     <section className="chat">
-      <Progress done={progress} total={6} />
+      <Progress done={progress} total={PROGRESS.length} />
       <div className="msgs" aria-live="polite">
         {messages.map((m, i) => (
           <div key={i} className={`bubble ${m.from}`}>
@@ -32,12 +33,10 @@ export default function Chat({ L, lang, messages, conv, busy, speech, onSubmit, 
           {speech.error.retryable && <div><button type="button" className="chip" onClick={() => speech.listen((t) => send(t))}>🔄 {L('మళ్లీ ప్రయత్నించండి', 'Try again')}</button></div>}
         </div>)}
       {speech.permission === 'denied' && !speech.error && <div className="note warn">🎙️ {L('మైక్రోఫోన్ బ్లాక్ చేయబడింది. టైప్ చేయండి, లేదా బ్రౌజర్‌లో అనుమతించండి.', 'Microphone is blocked in this browser. Type your answer, or allow it in browser settings.')}</div>}
-      {!speech.canSpeak
-        ? <div className="note">🔇 {L('ఈ పరికరంలో తెలుగు వాయిస్ లేదు — సందేశాలు టెక్స్ట్‌గా మాత్రమే చూపిస్తాము.', 'No Telugu voice available (device or server) — replies are shown as text only.')}</div>
-        : speech.ttsError && <div className="note warn">🔇 {L('వాయిస్ ప్లే కాలేదు — 🔊 నొక్కి మళ్లీ వినండి.', 'Audio could not play — tap 🔊 to hear it again.')} <small>{speech.ttsError}</small></div>}
+      <VoiceBar L={L} lang={lang} speech={speech} onReplay={onReplay} onStop={onStopVoice} />
       {conv.step === 'REVIEW_DETAILS' && !busy && (
         <div className="chips">
-          {[['quantity', 'పరిమాణం', 'Quantity'], ['quality', 'నాణ్యత', 'Quality'], ['location', 'గ్రామం', 'Village'], ['days', 'రోజులు', 'Days']].map(([f, te, en]) => (
+          {[['quantity', 'పరిమాణం', 'Quantity'], ['variety', 'రకం', 'Variety'], ['transport', 'రవాణా', 'Transport'], ['quality', 'నాణ్యత', 'Quality'], ['location', 'గ్రామం', 'Village'], ['days', 'రోజులు', 'Days']].map(([f, te, en]) => (
             <button key={f} className="chip" onClick={() => onEdit(f)}>✏️ {L(te, en)}</button>))}
         </div>)}
       {conv.step === 'CONFIRM_LOCATION' && conv.candidates.length > 1 && (

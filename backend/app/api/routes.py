@@ -2,8 +2,7 @@ import json
 import uuid
 from datetime import datetime, timezone
 from typing import Literal, Optional
-import base64
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 from ..db import db, all_markets
 from ..services.speech.tts import get_provider, TTSError
@@ -78,6 +77,7 @@ def ready():
     body = {"ok": db_ok, "env": config.APP_ENV, "db": db_ok,
             "official_prices_configured": bool(config.DATA_GOV_IN_API_KEY),
             "simulated_fallback_allowed": config.ALLOW_SIMULATED_FALLBACK,
+            "demo_allow_unverified": config.DEMO_ALLOW_UNVERIFIED,
             "tts_server_configured": bool(config.SARVAM_API_KEY)}
     if not db_ok:
         raise HTTPException(503, body)
@@ -119,19 +119,21 @@ def markets():
 @router.get("/api/tts/status")
 def tts_status():
     p = get_provider()
-    return {"available": p.available(), "provider": p.name if p.available() else None}
+    return {"available": p.available(), "provider": p.name if p.available() else None,
+            "language": "te-IN", "model": config.SARVAM_TTS_MODEL if p.available() else None}
 
 
 @router.post("/api/tts", dependencies=[rl_tts])
 def tts(body: TTSIn):
+    """Returns RAW audio bytes with a real audio/* content type (not JSON/base64)."""
     p = get_provider()
     if not p.available():
-        raise HTTPException(501, "no server-side TTS provider configured")
+        raise HTTPException(501, "not_configured: no server-side TTS provider configured")
     try:
         audio, mime = p.synthesize(body.text, body.language)
     except TTSError as e:
         raise HTTPException(502, f"TTS provider failed: {e}")
-    return {"provider": p.name, "mime": mime, "audio_base64": base64.b64encode(audio).decode()}
+    return Response(content=audio, media_type=mime, headers={"Cache-Control": "no-store", "X-TTS-Provider": p.name})
 
 
 @router.get("/api/prices")

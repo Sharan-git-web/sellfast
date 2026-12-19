@@ -52,8 +52,15 @@ export function parseDays(text) {
   return n
 }
 
+/** "I don't know" in Telugu/English: lets the farmer skip optional answers (variety, transport rate) honestly. */
+export function isUnknown(text) {
+  return /తెలియ|తెలీ|don'?t know|do not know|not sure|unknown|no idea/i.test(text)
+}
+
 export function parseField(text) {
   const t = text.toLowerCase()
+  if (/రవాణా|transport|కిలోమీటర్|per km|\brate\b|ఖర్చు|వాహన/.test(t)) return 'transport'
+  if (/రకం|వెరైటీ|variety|type/.test(t)) return 'variety'
   if (/పరిమాణ|ఎంత|quantity|amount|kg|కిలో|క్వింటా/.test(t)) return 'quantity'
   if (/నాణ్యత|quality|grade/.test(t)) return 'quality'
   if (/గ్రామ|ఊరు|village|location|ప్రదేశ/.test(t)) return 'location'

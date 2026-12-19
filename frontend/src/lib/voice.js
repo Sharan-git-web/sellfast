@@ -1,7 +1,8 @@
-// Voice output providers. Order matters: browser first, then optional server-side (Sarvam/BHASHINI via backend).
+// Voice output providers. Order (set in useSpeech): server-side Sarvam Telugu TTS first, then browser speech ONLY if a genuine Telugu voice exists.
 // Provider contract: { id, isAvailable(): boolean, speak(text): Promise<void> (rejects on failure), cancel(): void }
 // Nothing here ever reports success unless the provider's promise actually resolved.
-const BASE = import.meta.env?.VITE_API_BASE || 'http://localhost:8000'
+// VITE_API_BASE="" means same-origin (used with the Vite dev proxy for phone/tunnel testing); unset => local default.
+const BASE = import.meta.env?.VITE_API_BASE ?? 'http://localhost:8000'
 
 export function findTeluguVoice() {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
@@ -28,12 +29,32 @@ export function createBrowserProvider() {
   }
 }
 
-export function createServerProvider(fetchImpl = fetch, base = BASE) {
+// 1 sample of silence: played inside a user tap to satisfy the browser autoplay policy for later programmatic playback.
+const SILENT_WAV = 'data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=='
+
+export class VoiceError extends Error {
+  constructor(code, message) { super(message); this.code = code }
+}
+
+/** Server (Sarvam) provider: POST /api/tts -> raw audio bytes -> Blob -> <audio>. Resolves only when playback ENDS;
+ *  rejects (never silently) on HTTP error, wrong content-type, empty audio, blocked autoplay or decode failure.
+ *  `onState('loading'|'playing')` lets the UI show real progress. */
+export function createServerProvider(fetchImpl = fetch, base = BASE, env = {}) {
+  const AudioCtor = env.Audio || (typeof Audio !== 'undefined' ? Audio : null)
+  const urlApi = env.URL || (typeof URL !== 'undefined' ? URL : null)
   let available = false
   let audio = null
+  let objectUrl = null
+  let settle = null // resolves the in-flight speak() when cancelled
+  let onState = () => {}
+
+  const release = () => { if (objectUrl) { urlApi.revokeObjectURL(objectUrl); objectUrl = null } }
+  const getAudio = () => { if (!audio) audio = new AudioCtor(); return audio }
+
   const p = {
     id: 'server',
     isAvailable: () => available,
+    setOnState(fn) { onState = fn || (() => {}) },
     async refresh() {
       try {
         const r = await fetchImpl(`${base}/api/tts/status`)
@@ -41,16 +62,47 @@ export function createServerProvider(fetchImpl = fetch, base = BASE) {
       } catch { available = false }
       return available
     },
-    async speak(text) {
-      const r = await fetchImpl(`${base}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, language: 'te-IN' }) })
-      if (!r.ok) throw new Error(`server TTS failed (${r.status})`)
-      const j = await r.json()
-      audio?.pause()
-      audio = new Audio(`data:${j.mime};base64,${j.audio_base64}`)
-      await audio.play() // may reject (autoplay policy) -> surfaced as failure, never hidden
-      await new Promise((res) => { audio.onended = res; audio.onerror = res })
+    /** Call inside a click/tap handler. Returns true if the browser let us play (audio is unlocked). */
+    async unlock() {
+      if (!AudioCtor) return false
+      try { const a = getAudio(); a.src = SILENT_WAV; await a.play(); a.pause(); return true } catch { return false }
     },
-    cancel() { audio?.pause() },
+    async speak(text) {
+      p.cancel()
+      onState('loading')
+      let r
+      try {
+        r = await fetchImpl(`${base}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, language: 'te-IN' }) })
+      } catch (e) { throw new VoiceError('network', `network error: ${e.message}`) }
+      if (!r.ok) {
+        let d = ''
+        try { d = (await r.json()).detail || '' } catch { /* body not JSON */ }
+        throw new VoiceError('http', `server TTS failed (${r.status})${d ? ': ' + d : ''}`)
+      }
+      const type = (r.headers?.get?.('content-type') || '').toLowerCase()
+      if (!type.startsWith('audio/')) throw new VoiceError('content-type', `server returned "${type || 'no content-type'}", not audio`)
+      const blob = await r.blob()
+      if (!blob || blob.size === 0) throw new VoiceError('empty', 'server returned empty audio')
+      release()
+      objectUrl = urlApi.createObjectURL(blob)
+      const a = getAudio()
+      a.src = objectUrl
+      await new Promise((resolve, reject) => {
+        let done = false
+        const finish = (fn, v) => { if (done) return; done = true; settle = null; a.onended = a.onerror = null; release(); fn(v) }
+        settle = () => finish(resolve)               // cancelled by a newer utterance / Stop
+        a.onended = () => finish(resolve)
+        a.onerror = () => finish(reject, new VoiceError('decode', 'audio could not be decoded/played (unsupported format)'))
+        a.play().then(() => onState('playing')).catch((e) => finish(reject, e?.name === 'NotAllowedError'
+          ? new VoiceError('autoplay', 'browser blocked audio until you tap the screen — tap Start Voice or 🔊')
+          : new VoiceError('play', `playback failed: ${e?.message || e}`)))
+      })
+    },
+    cancel() {
+      if (audio) { try { audio.pause() } catch { /* ignore */ } }
+      if (settle) settle()
+      release()
+    },
   }
   return p
 }

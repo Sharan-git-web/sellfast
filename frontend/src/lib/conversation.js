@@ -1,14 +1,14 @@
 // Conversation state machine. Pure functions: (state, input) -> { state, say[], effect? }.
 // Required fields can never be skipped: every ask-state only advances when its parser succeeds.
-import { parseCrop, parseNumber, parseUnit, parseYesNo, parseQuality, parseDays, parseField } from './parse'
+import { parseCrop, parseNumber, parseUnit, parseYesNo, parseQuality, parseDays, parseField, isUnknown } from './parse'
 
-export const STEPS = ['GREETING', 'ASK_CROP', 'CONFIRM_CROP', 'ASK_QUANTITY', 'CONFIRM_QUANTITY', 'ASK_QUALITY',
-  'ASK_LOCATION', 'CONFIRM_LOCATION', 'ASK_WAITING_DAYS', 'REVIEW_DETAILS', 'FETCH_MARKETS', 'CALCULATE',
+export const STEPS = ['GREETING', 'ASK_CROP', 'CONFIRM_CROP', 'ASK_QUANTITY', 'CONFIRM_QUANTITY', 'ASK_VARIETY', 'ASK_QUALITY',
+  'ASK_LOCATION', 'CONFIRM_LOCATION', 'ASK_WAITING_DAYS', 'ASK_TRANSPORT', 'REVIEW_DETAILS', 'FETCH_MARKETS', 'CALCULATE',
   'PRESENT_RECOMMENDATION', 'FOLLOW_UP']
 
 // progress bar groups
-export const PROGRESS = [['ASK_CROP', 'CONFIRM_CROP'], ['ASK_QUANTITY', 'CONFIRM_QUANTITY'], ['ASK_QUALITY'],
-  ['ASK_LOCATION', 'CONFIRM_LOCATION'], ['ASK_WAITING_DAYS'], ['REVIEW_DETAILS']]
+export const PROGRESS = [['ASK_CROP', 'CONFIRM_CROP'], ['ASK_QUANTITY', 'CONFIRM_QUANTITY'], ['ASK_VARIETY'], ['ASK_QUALITY'],
+  ['ASK_LOCATION', 'CONFIRM_LOCATION'], ['ASK_WAITING_DAYS'], ['ASK_TRANSPORT'], ['REVIEW_DETAILS']]
 
 export const UNIT_TE = { kg: 'కిలోలు', quintal: 'క్వింటాళ్లు' }
 export const UNIT_EN = { kg: 'kg', quintal: 'quintals' }
@@ -23,12 +23,14 @@ const EMPTY = M('మీరు ఏమీ చెప్పలేదు. దయచ�
 const ASK = {
   ASK_CROP: M('మీ దగ్గర ఏ పంట ఉంది?', 'Which crop do you have?'),
   ASK_QUANTITY: M('ఎంత పంట అమ్మాలి? కిలోలు లేదా క్వింటాళ్లలో చెప్పండి. ఉదాహరణ: 1000 కిలోలు.', 'How much do you want to sell? Say kg or quintals, e.g. 1000 kg.'),
+  ASK_VARIETY: M('మీ పంట రకం లేదా వెరైటీ ఏమిటి? తెలియకపోతే "తెలియదు" అనండి.', 'What is the variety of your crop? Say "don\'t know" if you are not sure.'),
   ASK_QUALITY: M('మీ పంట నాణ్యత ఎలా ఉంది? మంచిదా, సాధారణమా, లేదా తక్కువా?', 'How is the crop quality? Good, average or poor?', { quick: 'quality' }),
   ASK_LOCATION: M('మీ గ్రామం లేదా మండలం పేరు చెప్పండి.', 'Tell me your village or mandal name.', { quick: 'location' }),
+  ASK_TRANSPORT: M('రవాణా ఖర్చు కిలోమీటరుకు ఎంత అవుతుంది? సంఖ్య చెప్పండి. తెలియకపోతే "తెలియదు" అనండి.', 'What does transport cost per kilometre (₹)? Say a number, or "don\'t know".'),
   ASK_WAITING_DAYS: M('అమ్మే ముందు ఈ పంటను ఎన్ని రోజులు ఆపగలరు? ఈరోజే అమ్మాలంటే 0 అని చెప్పండి.', 'How many days can the crop wait before selling? Say 0 to sell today.', { quick: 'days' }),
 }
 
-export const initialData = { crop: null, quantity: null, unit: null, quality: null, village: null, lat: null, lng: null, waitingDays: null }
+export const initialData = { crop: null, quantity: null, unit: null, variety: null, quality: null, village: null, lat: null, lng: null, waitingDays: null, transportRate: null }
 
 export function start() {
   return {
@@ -44,8 +46,8 @@ export function start() {
 export function reviewMessage(d) {
   const q = QUALITY[d.quality]
   return M(
-    `మీ వివరాలు: పంట టమాటా, ${d.quantity} ${UNIT_TE[d.unit]}, ${q.te}, గ్రామం ${d.village}, ${d.waitingDays} రోజులు ఆగగలరు. ఇవి సరైనవేనా?`,
-    `Your details: tomato, ${d.quantity} ${UNIT_EN[d.unit]}, ${q.en} quality, village ${d.village}, can wait ${d.waitingDays} day(s). Correct?`,
+    `మీ వివరాలు: పంట టమాటా, రకం ${d.variety || 'తెలియదు'}, ${d.quantity} ${UNIT_TE[d.unit]}, ${q.te}, గ్రామం ${d.village}, ${d.waitingDays} రోజులు ఆగగలరు, రవాణా ${d.transportRate ? `కిలోమీటరుకు ₹${d.transportRate}` : 'ఖర్చు తెలియదు'}. ఇవి సరైనవేనా?`,
+    `Your details: tomato, variety ${d.variety || 'unknown'}, ${d.quantity} ${UNIT_EN[d.unit]}, ${q.en} quality, village ${d.village}, can wait ${d.waitingDays} day(s), transport ${d.transportRate ? `₹${d.transportRate}/km` : 'cost unknown'}. Correct?`,
     { review: true })
 }
 
@@ -56,7 +58,7 @@ const afterField = (s, next) => {
 }
 
 export function edit(state, field) {
-  const map = { crop: 'ASK_CROP', quantity: 'ASK_QUANTITY', quality: 'ASK_QUALITY', location: 'ASK_LOCATION', days: 'ASK_WAITING_DAYS' }
+  const map = { crop: 'ASK_CROP', quantity: 'ASK_QUANTITY', variety: 'ASK_VARIETY', transport: 'ASK_TRANSPORT', quality: 'ASK_QUALITY', location: 'ASK_LOCATION', days: 'ASK_WAITING_DAYS' }
   const step = map[field]
   return { state: { ...state, step, returnToReview: true, pending: {}, candidates: [] }, say: [ASK[step]] }
 }
@@ -91,9 +93,16 @@ export function step(state, raw) {
     }
     case 'CONFIRM_QUANTITY': {
       const yn = parseYesNo(text)
-      if (yn === 'yes') { s.data.quantity = s.pending.quantity; s.data.unit = s.pending.unit; s.pending = {}; return afterField(s, 'ASK_QUALITY') }
+      if (yn === 'yes') { s.data.quantity = s.pending.quantity; s.data.unit = s.pending.unit; s.pending = {}; return afterField(s, 'ASK_VARIETY') }
       if (yn === 'no') return { state: { ...s, step: 'ASK_QUANTITY', pending: {} }, say: [ASK.ASK_QUANTITY] }
       return same(UNCLEAR)
+    }
+    case 'ASK_VARIETY': {
+      // Free text. Never invented: "don't know" is stored as null and shown as unknown.
+      if (isUnknown(text)) s.data.variety = null
+      else if (text.length < 2 || parseNumber(text) !== null && text.replace(/[\d\s.,]/g, '') === '') return same(UNCLEAR)
+      else s.data.variety = text
+      return afterField(s, 'ASK_QUALITY')
     }
     case 'ASK_QUALITY': {
       const q = parseQuality(text)
@@ -118,7 +127,14 @@ export function step(state, raw) {
       const d = parseDays(text)
       if (d === null) return same(UNCLEAR)
       s.data.waitingDays = d
-      return { state: { ...s, step: 'REVIEW_DETAILS', returnToReview: false }, say: [reviewMessage(s.data)] }
+      return afterField(s, 'ASK_TRANSPORT')
+    }
+    case 'ASK_TRANSPORT': {
+      if (isUnknown(text)) { s.data.transportRate = null; return afterField(s, 'REVIEW_DETAILS') }
+      const n = parseNumber(text)
+      if (n === null || n <= 0 || n > 1000) return same(UNCLEAR)
+      s.data.transportRate = n
+      return afterField(s, 'REVIEW_DETAILS')
     }
     case 'REVIEW_DETAILS': {
       const yn = parseYesNo(text)
@@ -128,7 +144,7 @@ export function step(state, raw) {
       const f = parseField(text)
       if (f) return edit(s, f)
       if (yn === 'no' || /మార్చ|change/.test(text)) {
-        return same(M('ఏది మార్చాలి? పరిమాణం, నాణ్యత, గ్రామం, లేదా రోజులు — కింద బటన్ నొక్కండి.', 'What should change? Quantity, quality, village or days — tap a button below.', { review: true }))
+        return same(M('ఏది మార్చాలి? పరిమాణం, రకం, నాణ్యత, గ్రామం, రోజులు, లేదా రవాణా ఖర్చు — కింద బటన్ నొక్కండి.', 'What should change? Quantity, variety, quality, village, days or transport cost — tap a button below.', { review: true }))
       }
       return same(UNCLEAR)
     }

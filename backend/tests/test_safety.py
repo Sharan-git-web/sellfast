@@ -173,7 +173,8 @@ def test_markets_endpoint_exposes_evidence_fields():
 # ---------- TTS provider interface ----------
 def test_tts_unconfigured_is_honest(monkeypatch):
     monkeypatch.setattr(config, "SARVAM_API_KEY", "")
-    assert client.get("/api/tts/status").json() == {"available": False, "provider": None}
+    st = client.get("/api/tts/status").json()
+    assert st["available"] is False and st["provider"] is None
     assert client.post("/api/tts", json={"text": "నమస్కారం"}).status_code == 501
 
 
@@ -185,13 +186,24 @@ class _Resp:
         return self._p
 
 
+def _wav(n=2000):
+    """A structurally valid WAV (the provider validates RIFF/WAVE + non-trivial size)."""
+    import io, wave
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x01" * n)
+    return b.getvalue()
+
+
 def test_tts_success_and_failures(monkeypatch):
+    monkeypatch.setattr(config, "SARVAM_TTS_CODEC", "wav")
     monkeypatch.setattr(config, "SARVAM_API_KEY", "test-key-not-real")
-    assert client.get("/api/tts/status").json() == {"available": True, "provider": "sarvam"}
-    wav = b"RIFFfake"
+    st = client.get("/api/tts/status").json()
+    assert st["available"] is True and st["provider"] == "sarvam"
+    wav = _wav()
     monkeypatch.setattr(tts_mod.httpx, "post", lambda *a, **k: _Resp(200, {"audios": [base64.b64encode(wav).decode()]}))
     r = client.post("/api/tts", json={"text": "నమస్కారం"})
-    assert r.status_code == 200 and base64.b64decode(r.json()["audio_base64"]) == wav
+    assert r.status_code == 200 and r.content == wav and r.headers["content-type"] == "audio/wav"
     monkeypatch.setattr(tts_mod.httpx, "post", lambda *a, **k: _Resp(401, {"error": "x"}))
     assert client.post("/api/tts", json={"text": "a"}).status_code == 502
     monkeypatch.setattr(tts_mod.httpx, "post", lambda *a, **k: _Resp(200, {"nope": 1}))
@@ -204,12 +216,13 @@ def test_tts_success_and_failures(monkeypatch):
 
 
 def test_tts_validation_and_key_never_leaks(monkeypatch):
+    monkeypatch.setattr(config, "SARVAM_TTS_CODEC", "wav")
     monkeypatch.setattr(config, "SARVAM_API_KEY", "test-key-not-real")
     assert client.post("/api/tts", json={"text": ""}).status_code == 422
     assert client.post("/api/tts", json={"text": "a", "language": "en-US"}).status_code == 422
     sent = {}
     def spy(url, json=None, headers=None, timeout=None):
-        sent.update(headers=headers, body=json); return _Resp(200, {"audios": ["QQ=="]})
+        sent.update(headers=headers, body=json); return _Resp(200, {"audios": [base64.b64encode(_wav()).decode()]})
     monkeypatch.setattr(tts_mod.httpx, "post", spy)
     out = client.post("/api/tts", json={"text": "a"}).text
     assert "test-key-not-real" not in out and sent["headers"]["api-subscription-key"] == "test-key-not-real"
