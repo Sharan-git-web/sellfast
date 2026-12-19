@@ -235,10 +235,12 @@ def init_db():
     from .tools.import_telangana_dataset import import_telangana_dataset
     from .tools.import_official_geography import import_official_geography
     from .tools.seed_multicrop import seed_multicrop
+    from .services.intelligence.sources import seed_source_registry
     import_all(quiet=True)
     import_telangana_dataset(quiet=True)
     import_official_geography(quiet=True)
     seed_multicrop(quiet=True)
+    seed_source_registry()
 
 
 def all_markets() -> list[dict]:
