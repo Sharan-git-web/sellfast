@@ -9,6 +9,7 @@ import re
 from ..platform_data import compare_markets_detailed, pick_best_vehicle_for_quantity, save_recommendation_record
 from ..multicrop_engine import (
     KNOWN_PLACES as MC_KNOWN_PLACES,
+    is_in_telangana,
     match_crop_in_text,
     recommend_multicrop,
     resolve_location_dynamic,
@@ -232,14 +233,14 @@ def handle_chat(
     if missing:
         asks_en, asks_te = [], []
         if "crop" in missing:
-            asks_en.append("which crop (60 crops supported, e.g. Tomato, Onion, Potato, Paddy, Mango)")
-            asks_te.append("ఏ పంట (60 పంటలు అందుబాటులో ఉన్నాయి, ఉదా: టమాటా, ఉల్లిపాయ, వరి, మామిడి)")
+            asks_en.append("which crop you want to sell (e.g. Tomato, Onion, Potato, Paddy, Mango)")
+            asks_te.append("ఏ పంట అమ్మాలనుకుంటున్నారు (ఉదా: టమాటా, ఉల్లిపాయ, వరి, మామిడి)")
         if "quantity" in missing:
             asks_en.append("quantity in kg or quintals")
             asks_te.append("పరిమాణం (కిలోలు లేదా క్వింటాళ్లలో)")
         if "location" in missing:
-            asks_en.append("your village, mandal, or district (e.g., Ghatkesar, Uppal, Bibinagar)")
-            asks_te.append("మీ గ్రామం, మండలం లేదా జిల్లా (ఉదా: ఘట్కేసర్, ఉప్పల్, బీబీనగర్)")
+            asks_en.append("your village, city, mandal, or district (e.g., Ghatkesar, Kolkata, Uppal)")
+            asks_te.append("మీ గ్రామం, నగరం, మండలం లేదా జిల్లా (ఉదా: ఘట్కేసర్, కోల్‌కతా, ఉప్పల్)")
         return {
             "status": "needs_info",
             "language": lang,
@@ -256,8 +257,10 @@ def handle_chat(
             "recommendation": None,
         }
 
-    # Non-tomato crops route through the 60-crop dynamic simulation engine
-    if ext["crop"] != "tomato":
+    # Route non-tomato crops OR any crop outside Telangana (e.g. Kolkata, Mumbai, Bengaluru)
+    # through the dynamic location-aware recommendation engine.
+    in_ts = is_in_telangana(ext["lat"], ext["lng"])
+    if ext["crop"] != "tomato" or not in_ts:
         mc = recommend_multicrop(
             crop_id=ext["crop"],
             quantity=ext["quantity"],
@@ -316,15 +319,17 @@ def handle_chat(
         ]
         if nrbz.get("status") == "ok":
             nd = nrbz["route"]["distance_km"]
+            lbl_en = "Nearest Rythu Bazar" if in_ts else "Nearest farmers market"
+            lbl_te = "సమీప రైతు బజార్" if in_ts else "సమీప రైతు మార్కెట్"
             if mc.get("nearest_is_most_profitable"):
-                en_parts.append(f"Nearest Rythu Bazar: {nrbz['market_name']} ({nd} km) — it is also your highest-return option.")
-                te_parts.append(f"సమీప రైతు బజార్: {nrbz['market_name']} ({nd} కి.మీ) — ఇదే అత్యధిక లాభదాయక మార్కెట్ కూడా.")
+                en_parts.append(f"{lbl_en}: {nrbz['market_name']} ({nd} km) — it is also your highest-return option.")
+                te_parts.append(f"{lbl_te}: {nrbz['market_name']} ({nd} కి.మీ) — ఇదే అత్యధిక లాభదాయక మార్కెట్ కూడా.")
             elif nrbz.get("price_available") and nrbz.get("calculation"):
-                en_parts.append(f"Nearest Rythu Bazar: {nrbz['market_name']} ({nd} km, modal {_inr(nrbz['price']['modal_price'])}, est. net {_inr(nrbz['calculation']['net_return'])}).")
-                te_parts.append(f"సమీప రైతు బజార్: {nrbz['market_name']} ({nd} కి.మీ, అంచనా నికర ఆదాయం {_inr(nrbz['calculation']['net_return'])}).")
+                en_parts.append(f"{lbl_en}: {nrbz['market_name']} ({nd} km, modal {_inr(nrbz['price']['modal_price'])}, est. net {_inr(nrbz['calculation']['net_return'])}).")
+                te_parts.append(f"{lbl_te}: {nrbz['market_name']} ({nd} కి.మీ, అంచనా నికర ఆదాయం {_inr(nrbz['calculation']['net_return'])}).")
             else:
-                en_parts.append(f"Nearest Rythu Bazar: {nrbz['market_name']} ({nd} km) — no price record available for {crop_en} there.")
-                te_parts.append(f"సమీప రైతు బజార్: {nrbz['market_name']} ({nd} కి.మీ) — అక్కడ {crop_te} ధర వివరాలు అందుబాటులో లేవు.")
+                en_parts.append(f"{lbl_en}: {nrbz['market_name']} ({nd} km) — no price record available for {crop_en} there.")
+                te_parts.append(f"{lbl_te}: {nrbz['market_name']} ({nd} కి.మీ) — అక్కడ {crop_te} ధర వివరాలు అందుబాటులో లేవు.")
         if runner:
             en_parts.append(f"Runner-up: {runner['market_name']} ({_inr(runner['calculation']['net_return'])}, {_inr(mc['difference'])} lower).")
             te_parts.append(f"రెండవ ఎంపిక: {runner['market_name']} ({_inr(runner['calculation']['net_return'])}, తేడా {_inr(mc['difference'])}).")

@@ -213,7 +213,7 @@ def test_missing_price_handled_honestly_no_fabrication():
 
 
 def test_invalid_or_missing_location_never_defaults_to_ghatkesar():
-    with patch("app.services.multicrop_engine.nominatim_resolve", return_value={"status": "ok", "candidates": []}):
+    with patch("app.services.multicrop_engine._nominatim_resolve_india", return_value={"status": "not_found", "candidates": []}):
         r_bad = client.post("/api/locations/resolve", json={"query": "AtlantisNonexistentVillage999"})
         assert r_bad.status_code == 404
         assert "ghatkesar" not in r_bad.text.lower()
@@ -279,3 +279,118 @@ def test_arrivals_demand_and_location_search_apis():
     assert nb.status_code == 200
     assert nb.json()["origin"]["name"] == "Bibinagar"
     assert nb.json()["count"] >= 1
+
+
+def _fake_nominatim_india(query, limit=3):
+    ql = query.lower()
+    if "kolkata" in ql:
+        return {
+            "status": "ok",
+            "candidates": [{
+                "display_name": "Kolkata, West Bengal, India",
+                "name": "Kolkata",
+                "state": "West Bengal",
+                "district": "Kolkata",
+                "latitude": 22.5726,
+                "longitude": 88.3639,
+                "type": "city",
+            }],
+        }
+    if "bengaluru" in ql or "bangalore" in ql:
+        return {
+            "status": "ok",
+            "candidates": [{
+                "display_name": "Bengaluru, Karnataka, India",
+                "name": "Bengaluru",
+                "state": "Karnataka",
+                "district": "Bengaluru Urban",
+                "latitude": 12.9716,
+                "longitude": 77.5946,
+                "type": "city",
+            }],
+        }
+    return {"status": "not_found", "candidates": []}
+
+
+def _fake_pois(lat, lng, radius_deg=0.25):
+    if abs(lat - 22.5726) < 0.5:
+        return [{
+            "market_name": "Burrabazar Wholesale Market",
+            "market_type": "Wholesale Market",
+            "state": "West Bengal",
+            "district_name": "Kolkata",
+            "mandal_name": "Kolkata",
+            "latitude": 22.5820,
+            "longitude": 88.3542,
+            "is_rythu_bazar": 0,
+            "is_real_reference": 1,
+            "source": "OSM_NOMINATIM_MARKET_POI",
+            "record_status": "OSM_REFERENCE",
+        }]
+    return []
+
+
+def test_dynamic_all_india_kolkata_all_60_crops():
+    with (
+        patch("app.services.multicrop_engine._nominatim_resolve_india", side_effect=_fake_nominatim_india),
+        patch("app.services.multicrop_engine._discover_nominatim_markets", side_effect=_fake_pois),
+    ):
+        crops = client.get("/api/crops").json()["records"]
+        assert len(crops) == 60
+        for cp in crops:
+            r = client.post(
+                "/api/multicrop/recommendations",
+                json={"crop_id": cp["crop_id"], "quantity": 500, "unit": "kg", "location_query": "Kolkata"},
+            )
+            assert r.status_code == 200, f"Kolkata failed for {cp['crop_id']}: {r.text}"
+            body = r.json()
+            assert body["status"] == "ok"
+            assert body["origin"]["name"] == "Kolkata"
+            assert body["origin"]["state"] == "West Bengal"
+            assert len(body["markets"]) >= 5
+            assert all(m["route"]["distance_km"] < 60 for m in body["markets"])
+            assert body["nearest_rythu_bazar"]["status"] == "ok"
+
+        # Verify repeatability (same market & net return on repeat query)
+        r1 = client.post("/api/multicrop/recommendations", json={"crop_id": "onion", "quantity": 500, "unit": "kg", "location_query": "Kolkata"}).json()
+        r2 = client.post("/api/multicrop/recommendations", json={"crop_id": "onion", "quantity": 500, "unit": "kg", "location_query": "Kolkata"}).json()
+        assert r1["best_market_id"] == r2["best_market_id"]
+        assert r1["markets"][0]["calculation"]["net_return"] == r2["markets"][0]["calculation"]["net_return"]
+
+
+def test_assistant_chat_kolkata_tomato_and_onion_and_clean_prompt():
+    with (
+        patch("app.services.multicrop_engine._nominatim_resolve_india", side_effect=_fake_nominatim_india),
+        patch("app.services.multicrop_engine._discover_nominatim_markets", side_effect=_fake_pois),
+    ):
+        # Missing crop prompt must NOT awkwardly announce "60 crops supported"
+        ask = client.post("/api/assistant/chat", json={"message": "I have 500 kg from Kolkata"}).json()
+        assert ask["status"] == "needs_info"
+        assert "60 crops" not in ask["reply_en"].lower()
+
+        for msg, exp_crop in (
+            ("I have 500 kg of tomatoes. I am from Kolkata. Which market should I sell them in?", "tomato"),
+            ("I have 500 kg of onions. I am from Kolkata. Where should I sell them?", "onion"),
+        ):
+            r = client.post("/api/assistant/chat", json={"message": msg})
+            assert r.status_code == 200
+            body = r.json()
+            assert body["status"] == "recommended", body
+            assert body["extracted"]["crop"] == exp_crop
+            assert body["extracted"]["village"] == "Kolkata"
+            assert body["recommendation"]["origin"]["name"] == "Kolkata"
+            assert all(m["route"]["distance_km"] < 60 for m in body["recommendation"]["markets"])
+
+
+def test_dynamic_city_switching_kolkata_to_bengaluru():
+    with (
+        patch("app.services.multicrop_engine._nominatim_resolve_india", side_effect=_fake_nominatim_india),
+        patch("app.services.multicrop_engine._discover_nominatim_markets", side_effect=_fake_pois),
+    ):
+        kol = client.post("/api/multicrop/recommendations", json={"crop_id": "mango", "quantity": 300, "unit": "kg", "location_query": "Kolkata"}).json()
+        blr = client.post("/api/multicrop/recommendations", json={"crop_id": "mango", "quantity": 300, "unit": "kg", "location_query": "Bengaluru"}).json()
+        assert kol["origin"]["name"] == "Kolkata"
+        assert blr["origin"]["name"] == "Bengaluru"
+        kol_ids = {m["market_id"] for m in kol["markets"]}
+        blr_ids = {m["market_id"] for m in blr["markets"]}
+        assert kol_ids.isdisjoint(blr_ids)
