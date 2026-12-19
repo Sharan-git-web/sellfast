@@ -9,9 +9,10 @@ from ..services.speech.tts import get_provider, TTSError
 from ..services.speech.stt import get_stt_provider, STTError
 from ..ratelimit import rate_limit
 from .. import config
-from ..services.geocoding.nominatim import resolve
+from ..services.geocoding.nominatim import resolve, reverse
 from ..services.market_data.adapter import get_prices
 from ..services.recommendation.service import compute
+from ..services.recommendation.estimate import estimate_ranking
 
 router = APIRouter()
 rl_api = Depends(rate_limit("api", lambda: config.RATE_LIMIT_PER_MIN))
@@ -36,6 +37,12 @@ class DetailsIn(BaseModel):
 
 class LocationIn(BaseModel):
     query: str = Field(min_length=2, max_length=200)
+
+
+class ReverseIn(BaseModel):
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    language: Literal["te", "hi", "en"] = "en"
 
 
 class RecommendIn(BaseModel):
@@ -179,6 +186,11 @@ def location(body: LocationIn):
     return resolve(body.query)
 
 
+@router.post("/api/location/reverse", dependencies=[rl_api])
+def location_reverse(body: ReverseIn):
+    return reverse(body.latitude, body.longitude, body.language)
+
+
 @router.post("/api/recommendations", dependencies=[rl_api])
 def recommend(body: RecommendIn):
     result = compute(body.model_dump())
@@ -190,4 +202,8 @@ def recommend(body: RecommendIn):
                        a["storage_cost_per_quintal_day"], a["spoilage_rate_percent"] / 100, a["other_known_costs"], now()))
             c.execute("INSERT INTO recommendations(session_id,payload,created_at) VALUES(?,?,?)",
                       (body.session_id, json.dumps(result), now()))
+    # Owner's decision: when nothing is VERIFIED enough to recommend, still rank the officially-priced markets, clearly
+    # labelled as an estimate. Never mixed with demo data; best_market_id stays empty.
+    if result["data_mode"] != "simulated" and not result.get("best_market_id"):
+        result["estimate"] = estimate_ranking(body.model_dump())
     return result

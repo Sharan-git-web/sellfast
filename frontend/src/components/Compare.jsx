@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Badge } from './Bits'
+import LivePrices from './LivePrices'
+import Ranking from './Ranking'
 import { FRESH, inr, mins } from '../lib/format'
 
 const EX = {
@@ -26,7 +28,10 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
     setCosts(c); onCalc(c)
   }
   const sim = result.data_mode === 'simulated'
+  const est = result.estimate?.ranked?.length ? result.estimate : null   // estimated ranking replaces the 'no data' banners
   const rateMissing = result.needs_transport_rate
+  // Markets with no price record have nothing to compare or explain, so they are not listed.
+  const excluded = result.excluded.filter((e) => e.reason_code !== 'no_price_record')
   return (
     <section className="compare">
       <h2>{L('మార్కెట్ల పోలిక', 'मंडियों की तुलना', 'Market comparison')}</h2>
@@ -39,7 +44,7 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
           )}
         </div>
       )}
-      {result.data_notice_text && result.data_notice !== 'no_api_key' && (
+      {!est && result.data_notice_text && result.data_notice !== 'no_api_key' && (
         <div className="note bad">
           ⚠️ {L(result.data_notice_text.te, result.data_notice_text.hi || result.data_notice_text.en, result.data_notice_text.en)} <small>({result.data_notice})</small>
         </div>
@@ -53,16 +58,18 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
           )}
         </div>
       )}
-      {result.policy.verified_markets_required && (
+      {!est && result.policy.verified_markets_required && (
         <div className="note">
           🔒 {L('ధృవీకరించిన మార్కెట్లు మాత్రమే సిఫార్సు చేయబడతాయి.', 'केवल सत्यापित मंडियों की ही अनुशंसा की जाती है।', 'Only verified markets can be recommended.')}
         </div>
       )}
-      {result.data_unavailable && (
+      {!est && result.data_unavailable && (
         <div className="note bad nomarket" role="alert">
           <b>{L(result.data_unavailable_te, result.data_unavailable_hi || result.data_unavailable_en, result.data_unavailable_en)}</b>
         </div>
       )}
+
+      {est && <Ranking L={L} estimate={est} />}
 
       <div className="costs card">
         <h3>{L('మీ ఖర్చుల వివరాలు', 'आपका खर्च विवरण', 'Your cost inputs')}</h3>
@@ -95,7 +102,7 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
         {error && <p className="note bad">{error}</p>}
       </div>
 
-      {result.no_suitable_market && (
+      {!est && result.no_suitable_market && (
         <div className="note bad nomarket" role="alert">
           <b>{L(result.no_suitable_market_te, result.no_suitable_market_hi || result.no_suitable_market_en, result.no_suitable_market_en)}</b>
           <div>
@@ -168,11 +175,13 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
         )
       })}
 
-      {result.excluded.length > 0 && (
+      {!est && (result.data_unavailable || result.no_suitable_market) && !sim && <LivePrices L={L} />}
+
+      {!est && excluded.length > 0 && (
         <div className="card excluded">
           <h3>{L('పోల్చని మార్కెట్లు మరియు కారణాలు', 'तुलना में शामिल नहीं मंडियाँ और कारण', 'Markets not compared, and why')}</h3>
           <ul>
-            {result.excluded.map((e, i) => (
+            {excluded.map((e, i) => (
               <li key={e.market_id + i}><b>{e.market_name}</b>: {L(e.reason_te, e.reason_hi || e.reason_en, e.reason_en)}</li>
             ))}
           </ul>
@@ -181,7 +190,7 @@ export default function Compare({ L, result, costs, setCosts, busy, onCalc, onNe
 
       <div className="row">
         <button className="secondary" onClick={onBack}>← {L('వెనుకకు', 'पीछे', 'Back')}</button>
-        <button className="primary" onClick={onNext} disabled={!result.best_market_id}>{L('సిఫార్సు చూడండి', 'सुझाव देखें', 'See recommendation')} →</button>
+        <button className="primary" hidden={!!est} onClick={onNext} disabled={!result.best_market_id}>{L('సిఫార్సు చూడండి', 'सुझाव देखें', 'See recommendation')} →</button>
       </div>
     </section>
   )

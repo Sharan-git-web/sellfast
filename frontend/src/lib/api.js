@@ -15,6 +15,7 @@ async function call(path, opts) {
 export const startSession = (language = 'te-IN') => call('/api/session/start', { method: 'POST', body: JSON.stringify({ language }) })
 export const getMarkets = () => call('/api/markets')
 export const resolveLocation = (query) => call('/api/location/resolve', { method: 'POST', body: JSON.stringify({ query }) })
+export const reverseLocation = (latitude, longitude, language) => call('/api/location/reverse', { method: 'POST', body: JSON.stringify({ latitude, longitude, language }) })
 export const saveDetails = (sid, d) => call(`/api/session/${sid}/details`, {
   method: 'PUT',
   body: JSON.stringify({ crop: d.crop, quantity: d.quantity, unit: d.unit, quality: d.quality, village: d.village,
@@ -37,4 +38,14 @@ export const aiUnderstand = async (payload) => {
     if (body && typeof body === 'object') return res.ok ? body : { ok: false, error: body.error || { code: 'unavailable' } }
     return { ok: false, error: { code: 'unavailable' } }
   } catch { return { ok: false, error: { code: 'unavailable' } } }
+}
+
+// Official (never simulated) tomato records for display. Never throws.
+export const livePrices = async () => {
+  try {
+    const res = await fetch(BASE + '/api/markets/prices?commodity=Tomato')
+    const body = res.ok ? await res.json() : null
+    const records = body?.mode === 'official' ? (body.records || []).filter((r) => r.is_simulated === false) : []
+    return { status: 'done', records }
+  } catch { return { status: 'done', records: [] } }
 }

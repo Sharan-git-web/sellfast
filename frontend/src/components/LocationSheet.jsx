@@ -94,7 +94,7 @@ export default function LocationSheet({ copy, currentLocation, onSelect, onClear
           </button>
         </div>
         <p className="sheet-hint">{copy.locationHint}</p>
-        {!currentLocation?.isCustom && <p className="sheet-note">{copy.demoLabelNote}</p>}
+        {!currentLocation && <p className="sheet-note">{copy.demoLabelNote}</p>}
 
         <form className="sheet-search" onSubmit={search}>
           <input

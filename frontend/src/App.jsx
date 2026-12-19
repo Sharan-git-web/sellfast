@@ -46,6 +46,9 @@ export default function App() {
   const [locOpen, setLocOpen] = useState(false)
   const [customLocation, setCustomLocation] = useState(loadSavedLocation)
 
+  const [gpsPos, setGpsPos] = useState(null)     // device coordinates, not persisted
+  const [gpsPlace, setGpsPlace] = useState(null) // reverse-geocoded name in the current language
+
   const sid = useRef(null)
   const speech = useSpeech(lang)
   const L = useCallback(makeL(lang), [lang])
@@ -63,6 +66,31 @@ export default function App() {
     document.documentElement.lang = lang
     document.title = copy.brand
   }, [lang, copy.brand])
+
+  useEffect(() => {
+    navigator.geolocation?.getCurrentPosition(
+      (p) => setGpsPos({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => {},   // denied or unavailable: the pill asks the farmer to set a location
+      { timeout: 10000 },
+    )
+  }, [])
+
+  useEffect(() => {
+    if (!gpsPos) return
+    let alive = true
+    api.reverseLocation(gpsPos.lat, gpsPos.lng, lang)
+      .then((res) => { if (alive) setGpsPlace(res.status === 'ok' ? res : null) })
+      .catch(() => { if (alive) setGpsPlace(null) })
+    return () => { alive = false }
+  }, [gpsPos, lang])
+
+  // A location the farmer picked wins; otherwise the device's current location.
+  const location = customLocation || (gpsPos && {
+    ...gpsPos,
+    village: gpsPlace?.name || copy.currentLocation,
+    label: gpsPlace?.label || copy.currentLocation,
+    full: gpsPlace?.display_name || `GPS ${gpsPos.lat.toFixed(4)}, ${gpsPos.lng.toFixed(4)}`,
+  })
 
   const selectLang = (nextLang) => {
     if (nextLang === lang) return
@@ -186,7 +214,7 @@ export default function App() {
 
   const begin = async (first, opts = {}) => {
     voiceMode.current = !!opts.voice
-    const r = start({ location: customLocation })
+    const r = start({ location })
     setConv(r.state); setMessages([]); setResult(null); setScreen('chat'); sid.current = null
     if (typeof first === 'string' && first.trim()) {
       const s2 = await interpret(r.state, first, [])
@@ -265,7 +293,7 @@ export default function App() {
     setErr(null)
   }
 
-  const locLabel = customLocation?.label || customLocation?.village || copy.defaultLocation
+  const locLabel = location?.label || location?.village || copy.setLocation
 
   return (
     <div className="viewport-bg">
@@ -349,7 +377,7 @@ export default function App() {
         {locOpen && (
           <LocationSheet
             copy={copy}
-            currentLocation={customLocation}
+            currentLocation={location}
             onSelect={pickSavedLocation}
             onClear={clearSavedLocation}
             onClose={() => setLocOpen(false)}
