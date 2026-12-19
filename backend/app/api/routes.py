@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from ..db import db, all_markets
 from ..services.speech.tts import get_provider, TTSError
+from ..services.speech.stt import get_stt_provider, STTError
 from ..ratelimit import rate_limit
 from .. import config
 from ..services.geocoding.nominatim import resolve
@@ -57,7 +58,13 @@ class RecommendIn(BaseModel):
 
 class TTSIn(BaseModel):
     text: str = Field(min_length=1, max_length=2500)
-    language: Literal["te-IN"] = "te-IN"
+    language: Literal["te-IN", "hi-IN", "en-IN"] = "te-IN"
+
+
+class STTIn(BaseModel):
+    audio_base64: str = Field(min_length=16, max_length=12_000_000)
+    mime: str = Field(default="audio/webm", max_length=100)
+    language: Literal["te-IN", "hi-IN", "en-IN"] = "te-IN"
 
 
 @router.api_route("/health", methods=["GET", "HEAD"])
@@ -120,6 +127,32 @@ def markets():
 def tts_status():
     p = get_provider()
     return {"available": p.available(), "provider": p.name if p.available() else None}
+
+
+@router.get("/api/stt/status")
+def stt_status():
+    p = get_stt_provider()
+    return {"available": p.available(), "provider": p.name if p.available() else None}
+
+
+@router.post("/api/stt", dependencies=[rl_tts])
+def stt(body: STTIn):
+    p = get_stt_provider()
+    if not p.available():
+        raise HTTPException(501, "no server-side STT provider configured")
+    try:
+        raw = base64.b64decode(body.audio_base64, validate=True)
+    except Exception:
+        raise HTTPException(400, "invalid audio encoding")
+    if len(raw) < 100:
+        raise HTTPException(400, "audio too short")
+    if len(raw) > 8_000_000:
+        raise HTTPException(413, "audio too large")
+    try:
+        transcript = p.transcribe(raw, body.mime, body.language)
+    except STTError as e:
+        raise HTTPException(502, f"STT provider failed: {e}")
+    return {"provider": p.name, "transcript": transcript}
 
 
 @router.post("/api/tts", dependencies=[rl_tts])

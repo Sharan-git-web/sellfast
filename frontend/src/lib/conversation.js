@@ -11,31 +11,75 @@ export const PROGRESS = [['ASK_CROP', 'CONFIRM_CROP'], ['ASK_QUANTITY', 'CONFIRM
   ['ASK_LOCATION', 'CONFIRM_LOCATION'], ['ASK_WAITING_DAYS'], ['REVIEW_DETAILS']]
 
 export const UNIT_TE = { kg: 'కిలోలు', quintal: 'క్వింటాళ్లు' }
+export const UNIT_HI = { kg: 'किलो', quintal: 'क्विंटल' }
 export const UNIT_EN = { kg: 'kg', quintal: 'quintals' }
 export const QUALITY = {
-  good: { te: 'మంచి నాణ్యత', en: 'Good' }, average: { te: 'సాధారణ నాణ్యత', en: 'Average' }, poor: { te: 'తక్కువ నాణ్యత', en: 'Poor' },
+  good: { te: 'మంచి నాణ్యత', hi: 'अच्छी गुणवत्ता', en: 'Good' },
+  average: { te: 'సాధారణ నాణ్యత', hi: 'सामान्य गुणवत्ता', en: 'Average' },
+  poor: { te: 'తక్కువ నాణ్యత', hi: 'कम गुणवत्ता', en: 'Poor' },
 }
 
-const M = (te, en, extra = {}) => ({ te, en, ...extra })
-const UNCLEAR = M('క్షమించండి, అర్థం కాలేదు. మళ్లీ చెప్పండి లేదా టైప్ చేయండి.', 'Sorry, I did not understand. Please say it again or type it.')
-const EMPTY = M('మీరు ఏమీ చెప్పలేదు. దయచేసి మళ్లీ చెప్పండి లేదా టైప్ చేయండి.', 'I did not hear an answer. Please say or type it.')
+const M = (te, hi, en, extra = {}) => ({ te, hi, en, ...extra })
+const UNCLEAR = M(
+  'క్షమించండి, అర్థం కాలేదు. మళ్లీ చెప్పండి లేదా టైప్ చేయండి.',
+  'माफ़ कीजिए, समझ नहीं आया। कृपया दोबारा बोलें या टाइप करें।',
+  'Sorry, I did not understand. Please say it again or type it.',
+)
+const EMPTY = M(
+  'మీరు ఏమీ చెప్పలేదు. దయచేసి మళ్లీ చెప్పండి లేదా టైప్ చేయండి.',
+  'कुछ सुनाई नहीं दिया। कृपया दोबारा बोलें या टाइप करें।',
+  'I did not hear an answer. Please say or type it.',
+)
 
 const ASK = {
-  ASK_CROP: M('మీ దగ్గర ఏ పంట ఉంది?', 'Which crop do you have?'),
-  ASK_QUANTITY: M('ఎంత పంట అమ్మాలి? కిలోలు లేదా క్వింటాళ్లలో చెప్పండి. ఉదాహరణ: 1000 కిలోలు.', 'How much do you want to sell? Say kg or quintals, e.g. 1000 kg.'),
-  ASK_QUALITY: M('మీ పంట నాణ్యత ఎలా ఉంది? మంచిదా, సాధారణమా, లేదా తక్కువా?', 'How is the crop quality? Good, average or poor?', { quick: 'quality' }),
-  ASK_LOCATION: M('మీ గ్రామం లేదా మండలం పేరు చెప్పండి.', 'Tell me your village or mandal name.', { quick: 'location' }),
-  ASK_WAITING_DAYS: M('అమ్మే ముందు ఈ పంటను ఎన్ని రోజులు ఆపగలరు? ఈరోజే అమ్మాలంటే 0 అని చెప్పండి.', 'How many days can the crop wait before selling? Say 0 to sell today.', { quick: 'days' }),
+  ASK_CROP: M(
+    'మీ దగ్గర ఏ పంట ఉంది?',
+    'आपके पास कौन-सी फसल है?',
+    'Which crop do you have?',
+  ),
+  ASK_QUANTITY: M(
+    'ఎంత పంట అమ్మాలి? కిలోలు లేదా క్వింటాళ్లలో చెప్పండి. ఉదాహరణ: 1000 కిలోలు.',
+    'कितनी फसल बेचनी है? किलो या क्विंटल में बताएं। उदाहरण: 1000 किलो।',
+    'How much do you want to sell? Say kg or quintals, e.g. 1000 kg.',
+  ),
+  ASK_QUALITY: M(
+    'మీ పంట నాణ్యత ఎలా ఉంది? మంచిదా, సాధారణమా, లేదా తక్కువా?',
+    'आपकी फसल की गुणवत्ता कैसी है? अच्छी, सामान्य या कम?',
+    'How is the crop quality? Good, average or poor?',
+    { quick: 'quality' },
+  ),
+  ASK_LOCATION: M(
+    'మీ గ్రామం లేదా మండలం పేరు చెప్పండి.',
+    'अपने गाँव या शहर का नाम बताएं।',
+    'Tell me your village or mandal name.',
+    { quick: 'location' },
+  ),
+  ASK_WAITING_DAYS: M(
+    'అమ్మే ముందు ఈ పంటను ఎన్ని రోజులు ఆపగలరు? ఈరోజే అమ్మాలంటే 0 అని చెప్పండి.',
+    'बेचने से पहले फसल कितने दिन रोक सकते हैं? आज ही बेचनी हो तो 0 कहें।',
+    'How many days can the crop wait before selling? Say 0 to sell today.',
+    { quick: 'days' },
+  ),
 }
 
 export const initialData = { crop: null, quantity: null, unit: null, quality: null, village: null, lat: null, lng: null, waitingDays: null }
 
-export function start() {
+export function start(opts = {}) {
+  const loc = opts?.location
+  const data = {
+    ...initialData,
+    ...(loc && loc.lat != null && loc.lng != null
+      ? { village: loc.village, villageFull: loc.full || loc.village, lat: loc.lat, lng: loc.lng }
+      : {}),
+  }
   return {
-    state: { step: 'ASK_CROP', data: { ...initialData }, pending: {}, candidates: [], returnToReview: false },
+    state: { step: 'ASK_CROP', data, pending: {}, candidates: [], returnToReview: false },
     say: [
-      M('నమస్కారం రైతు గారు! Sell Smart AI కి స్వాగతం. మీ పంటకు ఏ మార్కెట్‌లో ఎక్కువ డబ్బు మిగులుతుందో చూద్దాం.',
-        'Hello farmer! Welcome to Sell Smart AI. Let us find where you can keep the most money.'),
+      M(
+        'నమస్కారం రైతు గారు! SellMarket కి స్వాగతం. మీ పంటకు సరైన మార్కెట్‌ను కనుగొందాం.',
+        'नमस्ते किसान भाई! SellMarket में आपका स्वागत है। आइए आपकी फसल के लिए सही मंडी खोजें।',
+        'Hello farmer! Welcome to SellMarket. Let us find the right market for your crop.',
+      ),
       ASK.ASK_CROP,
     ],
   }
@@ -45,20 +89,27 @@ export function reviewMessage(d) {
   const q = QUALITY[d.quality]
   return M(
     `మీ వివరాలు: పంట టమాటా, ${d.quantity} ${UNIT_TE[d.unit]}, ${q.te}, గ్రామం ${d.village}, ${d.waitingDays} రోజులు ఆగగలరు. ఇవి సరైనవేనా?`,
+    `आपका विवरण: फसल टमाटर, ${d.quantity} ${UNIT_HI[d.unit]}, ${q.hi}, स्थान ${d.village}, ${d.waitingDays} दिन रुक सकते हैं। क्या यह सही है?`,
     `Your details: tomato, ${d.quantity} ${UNIT_EN[d.unit]}, ${q.en} quality, village ${d.village}, can wait ${d.waitingDays} day(s). Correct?`,
-    { review: true })
+    { review: true },
+  )
 }
 
 const toReviewOr = (s, next) => (s.returnToReview ? { ...s, step: 'REVIEW_DETAILS', returnToReview: false } : { ...s, step: next })
 const afterField = (s, next) => {
-  const ns = toReviewOr(s, next)
-  return { state: ns, say: [ns.step === 'REVIEW_DETAILS' ? reviewMessage(ns.data) : ASK[next]] }
+  // Skip asking location only if a valid geocoded/GPS location was already pre-selected from the header pill.
+  let target = next
+  if (target === 'ASK_LOCATION' && !s.returnToReview && s.data.lat != null && s.data.lng != null) {
+    target = 'ASK_WAITING_DAYS'
+  }
+  const ns = toReviewOr(s, target)
+  return { state: ns, say: [ns.step === 'REVIEW_DETAILS' ? reviewMessage(ns.data) : ASK[ns.step]] }
 }
 
 export function edit(state, field) {
   const map = { crop: 'ASK_CROP', quantity: 'ASK_QUANTITY', quality: 'ASK_QUALITY', location: 'ASK_LOCATION', days: 'ASK_WAITING_DAYS' }
-  const step = map[field]
-  return { state: { ...state, step, returnToReview: true, pending: {}, candidates: [] }, say: [ASK[step]] }
+  const stepName = map[field]
+  return { state: { ...state, step: stepName, returnToReview: true, pending: {}, candidates: [] }, say: [ASK[stepName]] }
 }
 
 export function step(state, raw) {
@@ -69,13 +120,63 @@ export function step(state, raw) {
 
   switch (s.step) {
     case 'ASK_CROP': {
-      if (parseCrop(text)) return { state: { ...s, step: 'CONFIRM_CROP' }, say: [M('టమాటా — సరైనదేనా?', 'Tomato — is that right?', { quick: 'yesno' })] }
-      return same(M('ప్రస్తుతం ఈ పైలట్ టమాటాకు మాత్రమే పని చేస్తుంది. దయచేసి "టమాటా" అని చెప్పండి.', 'This pilot currently supports tomatoes only. Please say "tomato".'))
+      if (parseCrop(text)) {
+        const n = parseNumber(text)
+        const unit = parseUnit(text)
+        if (n !== null && n > 0 && n <= 100000 && unit) {
+          return {
+            state: { ...s, step: 'CONFIRM_CROP', pending: { prefillQty: n, prefillUnit: unit } },
+            say: [M(
+              `టమాటా, ${n} ${UNIT_TE[unit]} — సరైనదేనా?`,
+              `टमाटर, ${n} ${UNIT_HI[unit]} — क्या यह सही है?`,
+              `Tomato, ${n} ${UNIT_EN[unit]} — is that right?`,
+              { quick: 'yesno' },
+            )],
+          }
+        }
+        if (n !== null && n > 0 && n <= 100000) {
+          return {
+            state: { ...s, step: 'CONFIRM_CROP', pending: { prefillQty: n } },
+            say: [M('టమాటా — సరైనదేనా?', 'टमाटर — क्या यह सही है?', 'Tomato — is that right?', { quick: 'yesno' })],
+          }
+        }
+        return {
+          state: { ...s, step: 'CONFIRM_CROP', pending: {} },
+          say: [M('టమాటా — సరైనదేనా?', 'टमाटर — क्या यह सही है?', 'Tomato — is that right?', { quick: 'yesno' })],
+        }
+      }
+      return same(M(
+        'ప్రస్తుతం ఈ పైలట్ టమాటాకు మాత్రమే పని చేస్తుంది. దయచేసి "టమాటా" అని చెప్పండి.',
+        'यह पायलट अभी केवल टमाटर के लिए उपलब्ध है। कृपया "टमाटर" बोलें।',
+        'This pilot currently supports tomatoes only. Please say "tomato".',
+      ))
     }
     case 'CONFIRM_CROP': {
       const yn = parseYesNo(text)
-      if (yn === 'yes') { s.data.crop = 'tomato'; return afterField(s, 'ASK_QUANTITY') }
-      if (yn === 'no') return { state: { ...s, step: 'ASK_CROP' }, say: [ASK.ASK_CROP] }
+      if (yn === 'yes') {
+        s.data.crop = 'tomato'
+        const { prefillQty, prefillUnit } = s.pending || {}
+        s.pending = {}
+        if (prefillQty && prefillUnit) {
+          s.data.quantity = prefillQty
+          s.data.unit = prefillUnit
+          return afterField(s, 'ASK_QUALITY')
+        }
+        if (prefillQty) {
+          s.pending = { quantity: prefillQty }
+          return {
+            state: { ...s, step: 'ASK_QUANTITY' },
+            say: [M(
+              `${prefillQty} — కిలోలా లేదా క్వింటాళ్లా?`,
+              `${prefillQty} — किलो या क्विंटल?`,
+              `${prefillQty} — kilograms or quintals?`,
+              { quick: 'unit' },
+            )],
+          }
+        }
+        return afterField(s, 'ASK_QUANTITY')
+      }
+      if (yn === 'no') return { state: { ...s, step: 'ASK_CROP', pending: {} }, say: [ASK.ASK_CROP] }
       return same(UNCLEAR)
     }
     case 'ASK_QUANTITY': {
@@ -83,11 +184,27 @@ export function step(state, raw) {
       const unit = parseUnit(text) || s.pending.unit
       if (n === null || n <= 0) return same(UNCLEAR)
       if (!unit) {
-        return { state: { ...s, pending: { quantity: n } }, say: [M(`${n} — కిలోలా లేదా క్వింటాళ్లా?`, `${n} — kilograms or quintals?`, { quick: 'unit' })] }
+        return {
+          state: { ...s, pending: { quantity: n } },
+          say: [M(`${n} — కిలోలా లేదా క్వింటాళ్లా?`, `${n} — किलो या क्विंटल?`, `${n} — kilograms or quintals?`, { quick: 'unit' })],
+        }
       }
-      if (n > 100000) return same(M('ఈ సంఖ్య చాలా పెద్దది. మళ్లీ చెప్పండి.', 'That number looks too large. Please repeat.'))
-      return { state: { ...s, step: 'CONFIRM_QUANTITY', pending: { quantity: n, unit } },
-        say: [M(`${n} ${UNIT_TE[unit]} — సరైనదేనా?`, `${n} ${UNIT_EN[unit]} — is that right?`, { quick: 'yesno' })] }
+      if (n > 100000) {
+        return same(M(
+          'ఈ సంఖ్య చాలా పెద్దది. మళ్లీ చెప్పండి.',
+          'यह संख्या बहुत बड़ी लग रही है। कृपया दोबारा बताएं।',
+          'That number looks too large. Please repeat.',
+        ))
+      }
+      return {
+        state: { ...s, step: 'CONFIRM_QUANTITY', pending: { quantity: n, unit } },
+        say: [M(
+          `${n} ${UNIT_TE[unit]} — సరైనదేనా?`,
+          `${n} ${UNIT_HI[unit]} — क्या यह सही है?`,
+          `${n} ${UNIT_EN[unit]} — is that right?`,
+          { quick: 'yesno' },
+        )],
+      }
     }
     case 'CONFIRM_QUANTITY': {
       const yn = parseYesNo(text)
@@ -103,7 +220,11 @@ export function step(state, raw) {
     }
     case 'ASK_LOCATION': {
       if (text.length < 2) return same(UNCLEAR)
-      return { state: { ...s, pending: { query: text } }, say: [M('వెతుకుతున్నాను…', 'Searching…')], effect: { type: 'geocode', query: text } }
+      return {
+        state: { ...s, pending: { query: text } },
+        say: [M('వెతుకుతున్నాను…', 'खोज रहे हैं…', 'Searching…')],
+        effect: { type: 'geocode', query: text },
+      }
     }
     case 'CONFIRM_LOCATION': {
       const yn = parseYesNo(text)
@@ -111,7 +232,17 @@ export function step(state, raw) {
         const c = s.candidates[0]
         return pickLocation(s, c, s.pending.query)
       }
-      if (yn === 'no') return { state: { ...s, step: 'ASK_LOCATION', candidates: [] }, say: [M('సరే. గ్రామం పేరు మళ్లీ చెప్పండి (మండలం పేరు కూడా చెప్పవచ్చు).', 'OK. Say the village name again (you can add the mandal).', { quick: 'location' })] }
+      if (yn === 'no') {
+        return {
+          state: { ...s, step: 'ASK_LOCATION', candidates: [] },
+          say: [M(
+            'సరే. గ్రామం పేరు మళ్లీ చెప్పండి (మండలం పేరు కూడా చెప్పవచ్చు).',
+            'ठीक है। गाँव का नाम दोबारा बताएं (आप तहसील/ज़िला जोड़ सकते हैं)।',
+            'OK. Say the village name again (you can add the mandal).',
+            { quick: 'location' },
+          )],
+        }
+      }
       return same(UNCLEAR)
     }
     case 'ASK_WAITING_DAYS': {
@@ -122,18 +253,27 @@ export function step(state, raw) {
     }
     case 'REVIEW_DETAILS': {
       const yn = parseYesNo(text)
-      if (yn === 'yes' && !/మార్చ|change/.test(text)) {
-        return { state: { ...s, step: 'FETCH_MARKETS' }, say: [M('మార్కెట్ ధరలు చూస్తున్నాను…', 'Fetching market prices…')], effect: { type: 'fetch' } }
+      if (yn === 'yes' && !/మార్చ|बदल|change/.test(text)) {
+        return {
+          state: { ...s, step: 'FETCH_MARKETS' },
+          say: [M('మార్కెట్ ధరలు చూస్తున్నాను…', 'मंडी की कीमतें देख रहे हैं…', 'Fetching market prices…')],
+          effect: { type: 'fetch' },
+        }
       }
       const f = parseField(text)
       if (f) return edit(s, f)
-      if (yn === 'no' || /మార్చ|change/.test(text)) {
-        return same(M('ఏది మార్చాలి? పరిమాణం, నాణ్యత, గ్రామం, లేదా రోజులు — కింద బటన్ నొక్కండి.', 'What should change? Quantity, quality, village or days — tap a button below.', { review: true }))
+      if (yn === 'no' || /మార్చ|बदल|change/.test(text)) {
+        return same(M(
+          'ఏది మార్చాలి? పరిమాణం, నాణ్యత, గ్రామం, లేదా రోజులు — కింద బటన్ నొక్కండి.',
+          'क्या बदलना है? मात्रा, गुणवत्ता, गाँव या दिन — नीचे बटन दबाएं।',
+          'What should change? Quantity, quality, village or days — tap a button below.',
+          { review: true },
+        ))
       }
       return same(UNCLEAR)
     }
     default:
-      return same(M('ఫలితం కింద చూపిస్తున్నాను.', 'Results are shown below.'))
+      return same(M('ఫలితం కింద చూపిస్తున్నాను.', 'परिणाम नीचे दिखाए जा रहे हैं।', 'Results are shown below.'))
   }
 }
 
@@ -146,15 +286,36 @@ function pickLocation(s, c, query) {
 
 export function geocodeDone(state, result) {
   if (result.status === 'unavailable') {
-    return { state: { ...state, step: 'ASK_LOCATION' }, say: [M('ప్రదేశం వెతకడం ఇప్పుడు కుదరలేదు. మళ్లీ ప్రయత్నించండి, లేదా "నా లొకేషన్ వాడండి" నొక్కండి.', 'Place search is unavailable right now. Try again or use "Use my location".', { quick: 'location' })] }
+    return {
+      state: { ...state, step: 'ASK_LOCATION' },
+      say: [M(
+        'ప్రదేశం వెతకడం ఇప్పుడు కుదరలేదు. మళ్లీ ప్రయత్నించండి, లేదా "నా లొకేషన్ వాడండి" నొక్కండి.',
+        'स्थान खोजना अभी उपलब्ध नहीं है। दोबारा प्रयास करें या "मेरा स्थान उपयोग करें" दबाएं।',
+        'Place search is unavailable right now. Try again or use "Use my location".',
+        { quick: 'location' },
+      )],
+    }
   }
   if (result.status === 'not_found' || !result.candidates.length) {
-    return { state: { ...state, step: 'ASK_LOCATION' }, say: [M('ఆ ప్రదేశం దొరకలేదు. మండలం పేరు కూడా కలిపి మళ్లీ చెప్పండి.', 'I could not find that place. Try again with the mandal name.', { quick: 'location' })] }
+    return {
+      state: { ...state, step: 'ASK_LOCATION' },
+      say: [M(
+        'ఆ ప్రదేశం దొరకలేదు. మండలం పేరు కూడా కలిపి మళ్లీ చెప్పండి.',
+        'यह स्थान नहीं मिला। तहसील/ज़िले का नाम जोड़कर दोबारा बताएं।',
+        'I could not find that place. Try again with the mandal name.',
+        { quick: 'location' },
+      )],
+    }
   }
   const c = result.candidates[0]
   return {
     state: { ...state, step: 'CONFIRM_LOCATION', candidates: result.candidates },
-    say: [M(`మీరు "${c.display_name}" అనేనా? (అవును / కాదు)`, `Do you mean "${c.display_name}"?`, { quick: 'yesno' })],
+    say: [M(
+      `మీరు "${c.display_name}" అనేనా? (అవును / కాదు)`,
+      `क्या आपका मतलब "${c.display_name}" है? (हाँ / नहीं)`,
+      `Do you mean "${c.display_name}"?`,
+      { quick: 'yesno' },
+    )],
   }
 }
 
@@ -162,10 +323,10 @@ export function chooseCandidate(state, idx) {
   return pickLocation(state, state.candidates[idx], state.pending.query || '')
 }
 
-export function gpsDone(state, lat, lng) {
-  const c = { display_name: `GPS ${lat.toFixed(3)}, ${lng.toFixed(3)}`, latitude: lat, longitude: lng }
+export function gpsDone(state, lat, lng, label) {
+  const c = { display_name: label || `GPS ${lat.toFixed(3)}, ${lng.toFixed(3)}`, latitude: lat, longitude: lng }
   const r = pickLocation({ ...state, step: 'ASK_LOCATION' }, c, 'GPS')
-  r.state.data.village = 'మీ ప్రస్తుత స్థానం'
+  r.state.data.village = label || 'మీ ప్రస్తుత స్థానం'
   if (r.state.step === 'REVIEW_DETAILS') r.say = [reviewMessage(r.state.data)]
   return r
 }

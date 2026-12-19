@@ -39,9 +39,49 @@ def explain_te(best, runner, rk, mode_simulated) -> str:
     return " ".join(parts)
 
 
+def explain_hi(best, runner, rk, mode_simulated) -> str:
+    """Template-based Hindi explanation. Numbers come straight from the engine; nothing is invented."""
+    parts = []
+    if mode_simulated:
+        parts.append("यह केवल डेमो (नकली) कीमतों पर आधारित उदाहरण है, वास्तविक कीमतें नहीं।")
+    nm = best["market_name"]
+    parts.append(f"आपके विवरण के अनुसार, {nm} में बेचने पर खर्च घटाने के बाद लगभग {_inr(best['net']['net_proceeds'])} बचने की संभावना है।")
+    if best["route"]["distance_km"] is not None:
+        parts.append(f"यह मंडी लगभग {best['route']['distance_km']} किलोमीटर दूर है, यात्रा में लगभग {round(best['route']['duration_minutes'])} मिनट लगेंगे।")
+    parts.append(f"कीमत {best['price']['reported_date']} की जानकारी पर आधारित है।")
+    if runner:
+        if rk["is_close"]:
+            parts.append(f"दूसरा विकल्प {runner['market_name']} (लगभग {_inr(runner['net']['net_proceeds'])}) है। दोनों के बीच अंतर बहुत कम ({_inr(rk['difference'])}) है, इसलिए कीमत की पुष्टि कर निर्णय लें।")
+        else:
+            parts.append(f"दूसरा विकल्प {runner['market_name']} (लगभग {_inr(runner['net']['net_proceeds'])}) है। अंतर लगभग {_inr(rk['difference'])} है।")
+    parts.append("मंडी की कीमतें केवल सांकेतिक हैं, गारंटी नहीं। जाने से पहले मंडी में कीमत की पुष्टि करें।")
+    return " ".join(parts)
+
+
+def explain_en(best, runner, rk, mode_simulated) -> str:
+    """Template-based English explanation. Numbers come straight from the engine; nothing is invented."""
+    parts = []
+    if mode_simulated:
+        parts.append("This is an example using DEMO (simulated) prices, not real prices.")
+    nm = best["market_name"]
+    parts.append(f"Based on your details, selling at {nm} is estimated to leave about {_inr(best['net']['net_proceeds'])} after costs.")
+    if best["route"]["distance_km"] is not None:
+        parts.append(f"This market is about {best['route']['distance_km']} km away, around {round(best['route']['duration_minutes'])} minutes by road.")
+    parts.append(f"Price reported on {best['price']['reported_date']}.")
+    if runner:
+        if rk["is_close"]:
+            parts.append(f"Runner-up is {runner['market_name']} (about {_inr(runner['net']['net_proceeds'])}). The gap is small ({_inr(rk['difference'])}), so treat as close and confirm prices.")
+        else:
+            parts.append(f"Runner-up is {runner['market_name']} (about {_inr(runner['net']['net_proceeds'])}). Difference is about {_inr(rk['difference'])}.")
+    parts.append("Market prices are indicative, not guaranteed. Confirm prices at the market before travelling.")
+    return " ".join(parts)
+
+
 NO_MARKET_TE = "సమీపంలో తగిన మార్కెట్ దొరకలేదు."
+NO_MARKET_HI = "पास में कोई उपयुक्त मंडी नहीं मिली।"
 NO_MARKET_EN = "No suitable nearby market found."
 DATA_DOWN_TE = "మేము పరిశీలించే మార్కెట్లకు అధికారిక ధరలు ఇప్పుడు అందుబాటులో లేవు. డెమో ధరలు చూపించడం లేదు."
+DATA_DOWN_HI = "हमारी ट्रैक की गई मंडियों की आधिकारिक कीमतें अभी उपलब्ध नहीं हैं। डेमो कीमतें नहीं दिखाई जा रही हैं।"
 DATA_DOWN_EN = "Official prices for the markets we track are not available right now. Demo prices are NOT being shown instead."
 ARRIVALS_NOTE = ("Arrival quantity is only what was reported arriving at the market. It is NOT buying capacity or "
                  "demand and is never used in ranking.")
@@ -62,9 +102,25 @@ REASONS = {
 }
 
 
+REASONS_HI = {
+    "no_price_record": "इस मंडी में इस फसल की कीमत का रिकॉर्ड नहीं है",
+    "missing_essential_data": "आवश्यक कीमत जानकारी उपलब्ध नहीं है",
+    "not_equivalent": "अन्य मंडियों से तुलना योग्य नहीं (किस्म/ग्रेड/इकाई/फसल अलग)",
+    "date_mismatch": "कीमत की तारीख अन्य मंडियों से बहुत अलग है",
+    "stale_price": "कीमत पुरानी है (अनुमत समय से अधिक)",
+    "mixed_sources": "डेमो और आधिकारिक डेटा को मिलाया नहीं जाता",
+    "missing_location": "मंडी यार्ड का सटीक स्थान ज्ञात नहीं है",
+    "unverified_market": "मंडी अभी सत्यापित नहीं है",
+    "too_far": "बहुत दूर — अनुशंसा नहीं की जाती",
+    "route_unavailable": "रूट उपलब्ध नहीं — रैंक नहीं किया जा सकता",
+    "no_positive_proceeds": "खर्च आय से अधिक है — अनुशंसा नहीं की जाती",
+}
+
+
 def _excl(m, code):
     te, en = REASONS[code]
-    return {"market_id": m["market_id"], "market_name": m["market_name"], "reason_code": code, "reason_te": te, "reason_en": en}
+    return {"market_id": m["market_id"], "market_name": m["market_name"], "reason_code": code,
+            "reason_te": te, "reason_hi": REASONS_HI.get(code, en), "reason_en": en}
 
 
 def effective_limit(req_limit):
@@ -175,7 +231,9 @@ def compute(req: dict) -> dict:
                              "location_source": m["location_source"], "agmarknet_market_code": m["agmarknet_market_code"]},
             "price": price, "freshness": freshness(r["reported_date"]),
             "route": rt, "net": net, "eligible": reason is None, "ineligible_reason": reason,
-            "ineligible_te": REASONS[reason][0] if reason else None, "ineligible_en": REASONS[reason][1] if reason else None,
+            "ineligible_te": REASONS[reason][0] if reason else None,
+            "ineligible_hi": REASONS_HI.get(reason, REASONS[reason][1]) if reason else None,
+            "ineligible_en": REASONS[reason][1] if reason else None,
             "directions_url": directions_url(o_lat, o_lng, m["latitude"], m["longitude"]),
         })
     rk = rank([{"market_id": x["market_id"], "net_proceeds": x["net"]["net_proceeds"] if x["eligible"] else None} for x in rows])
@@ -190,7 +248,9 @@ def compute(req: dict) -> dict:
     return {
         "data_mode": mode, "data_notice": prices["notice"], "data_notice_text": prices.get("notice_text"),
         "data_unavailable": data_down,
-        "data_unavailable_te": DATA_DOWN_TE if data_down else None, "data_unavailable_en": DATA_DOWN_EN if data_down else None,
+        "data_unavailable_te": DATA_DOWN_TE if data_down else None,
+        "data_unavailable_hi": DATA_DOWN_HI if data_down else None,
+        "data_unavailable_en": DATA_DOWN_EN if data_down else None,
         "markets": rows, "excluded": excluded, "max_distance_km": limit_km,
         "policy": {"verified_markets_required": need_verified, "max_distance_km": limit_km,
                    "max_price_age_hours": config.PRICE_MAX_AGE_HOURS, "max_report_date_gap_days": MAX_DATE_GAP_DAYS},
@@ -200,11 +260,16 @@ def compute(req: dict) -> dict:
         "needs_transport_rate": c.transport_rate_per_km is None and any_eligible,
         "no_suitable_market": (not any_eligible) and not data_down,
         "no_suitable_market_te": NO_MARKET_TE if (not any_eligible and not data_down) else None,
+        "no_suitable_market_hi": NO_MARKET_HI if (not any_eligible and not data_down) else None,
         "no_suitable_market_en": NO_MARKET_EN if (not any_eligible and not data_down) else None,
         "quality_note": f"Price is for variety '{ref[1]}', grade '{ref[2]}'; your stated quality is not priced separately." if ref else None,
         "verification_warning": bool(best and not best["verified"]),
         "explanation_te": explain_te(best, runner, rk, mode == "simulated") if best else None,
+        "explanation_hi": explain_hi(best, runner, rk, mode == "simulated") if best else None,
+        "explanation_en": explain_en(best, runner, rk, mode == "simulated") if best else None,
         "disclaimer_te": "మార్కెట్ ధరలు సూచనా ధరలు మాత్రమే, హామీ కాదు. వెళ్లే ముందు ధరను నిర్ధారించుకోండి.",
+        "disclaimer_hi": "मंडी की कीमतें केवल सांकेतिक हैं, गारंटी नहीं। जाने से पहले कीमत की पुष्टि करें।",
+        "disclaimer_en": "Market prices are indicative, not guaranteed. Confirm prices at the market before travelling.",
         "assumptions": {"transport_rate_per_km": c.transport_rate_per_km, "round_trip": c.round_trip,
                         "handling_cost_per_quintal": c.handling_cost_per_quintal,
                         "storage_cost_per_quintal_day": c.storage_cost_per_quintal_day,

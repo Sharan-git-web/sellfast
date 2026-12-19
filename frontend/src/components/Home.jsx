@@ -1,21 +1,84 @@
 import { useState } from 'react'
-export default function Home({ L, onStart, onMic, speech }) {
+import { HOME_COPY } from '../lib/i18n'
+import { CloseIcon, KeyboardIcon, MicIcon, SendIcon } from './Icons'
+
+export default function Home({ lang, onStart, onMic, speech }) {
+  const c = HOME_COPY[lang] || HOME_COPY.te
+  const [typing, setTyping] = useState(false)
   const [txt, setTxt] = useState('')
+
+  const submitTyped = (e) => {
+    e.preventDefault()
+    const value = txt.trim()
+    if (!value) return
+    setTxt('')
+    onStart(value)
+  }
+
   return (
-    <section className="home">
-      <div className="logo">🍅</div>
-      <h1>Sell Smart AI</h1>
-      <p className="hello">{L('నమస్కారం! మీ పంటకు ఏ మార్కెట్‌లో ఎక్కువ డబ్బు మిగులుతుందో కలిసి చూద్దాం.', 'Hello! Let us find which market leaves you the most money.')}</p>
-      <button className="mic big" onClick={onMic} aria-label="Speak in Telugu">
-        <span>🎤</span>{L('మాట్లాడండి', 'Tap and speak')}
+    <section className="stage-home">
+      <div className="stage-hero">
+        <h1 className="stage-title">
+          {c.heroLine1}
+          <br />
+          {c.heroLine2}
+        </h1>
+        <p className="stage-sub">
+          {c.subLine1}
+          <br />
+          {c.subLine2}
+        </p>
+      </div>
+
+      <div className="stage-mic-wrap">
+        <button
+          type="button"
+          className={`stage-mic ${speech.listening ? 'active' : ''}`}
+          onClick={onMic}
+          aria-label={speech.listening ? c.stopAria : c.speakAria}
+        >
+          <span className="stage-mic-icon"><MicIcon size={40} color="#ffffff" /></span>
+          <span className="stage-mic-label">{speech.listening ? c.listening : c.speak}</span>
+        </button>
+        {!speech.supported && <p className="stage-inline-note">{c.voiceUnsupported}</p>}
+      </div>
+
+      <button
+        type="button"
+        className="stage-example"
+        onClick={() => onStart(c.exampleUtterance)}
+      >
+        <span className="stage-example-label">{c.exampleLabel}</span>
+        <span className="stage-example-quote">
+          {c.exampleLine1}
+          <br />
+          {c.exampleLine2}
+        </span>
       </button>
-      {!speech.supported && <p className="note">{L('ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ లేదు — కింద టైప్ చేయండి.', 'Voice input is not supported in this browser — please type below.')}</p>}
-      <button className="primary wide" onClick={onStart}>{L('ప్రారంభించండి', 'Start')}</button>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); onStart(txt); }}>
-        <input value={txt} onChange={(e) => setTxt(e.target.value)} placeholder={L('లేదా ఇక్కడ టైప్ చేయండి (ఉదా: టమాటా)', 'Or type here (e.g. tomato)')} />
-        <button className="secondary" type="submit">{L('పంపండి', 'Send')}</button>
-      </form>
-      <p className="foot">{L('ధరలు సూచనా ధరలు మాత్రమే, హామీ కాదు.', 'Prices are indicative, not guaranteed.')}</p>
+
+      <div className="stage-bottom">
+        {!typing ? (
+          <button type="button" className="stage-type-trigger" onClick={() => setTyping(true)}>
+            <KeyboardIcon size={19} color="#1a5a38" />
+            <span>{c.orType}</span>
+          </button>
+        ) : (
+          <form className="stage-type-form" onSubmit={submitTyped}>
+            <input
+              value={txt}
+              onChange={(e) => setTxt(e.target.value)}
+              placeholder={c.typePlaceholder}
+              autoFocus
+            />
+            <button type="submit" className="stage-send-btn" aria-label={c.send} disabled={!txt.trim()}>
+              <SendIcon size={17} color="#ffffff" />
+            </button>
+            <button type="button" className="stage-cancel-btn" aria-label={c.close} onClick={() => { setTyping(false); setTxt('') }}>
+              <CloseIcon size={17} color="#4f6156" />
+            </button>
+          </form>
+        )}
+      </div>
     </section>
   )
 }

@@ -41,11 +41,13 @@ AGMARKNET_RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 # Max one-way road distance (km) a market may be from the farmer to be recommended. Override per deployment.
 MAX_TRAVEL_KM = float(os.getenv("MAX_TRAVEL_KM", "100"))
 MAX_TRAVEL_KM_CEILING = 500.0  # a request may lower/raise the limit but never beyond this
-# Optional server-side Telugu TTS (Sarvam). Empty key => provider reported as unavailable.
+# Optional server-side Telugu/Hindi/English TTS & STT (Sarvam). Empty key => provider reported as unavailable.
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "").strip()
 SARVAM_TTS_URL = os.getenv("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech")
 SARVAM_TTS_MODEL = os.getenv("SARVAM_TTS_MODEL", "bulbul:v3")
 SARVAM_TTS_SPEAKER = os.getenv("SARVAM_TTS_SPEAKER", "").strip()  # leave empty to use the API default
+SARVAM_STT_URL = os.getenv("SARVAM_STT_URL", "https://api.sarvam.ai/speech-to-text")
+SARVAM_STT_MODEL = os.getenv("SARVAM_STT_MODEL", "saaras:v4").strip()
 
 # --- Phase 3 ---
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()  # "production" enables strict startup checks
