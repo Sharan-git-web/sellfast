@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field
 
 from ..db import db
 from ..services.multicrop_engine import (
+    _get_or_create_dynamic_price,
+    ensure_markets_near_origin,
     estimate_road_route,
     find_nearest_rythu_bazar,
     get_crop_record,
@@ -194,8 +196,8 @@ def markets_nearby_dynamic(body: NearbyReq):
     o_lat, o_lng = origin["latitude"], origin["longitude"]
     crop = get_crop_record(body.crop_id) if body.crop_id else None
 
+    mkts = ensure_markets_near_origin(origin, max_distance_km=body.max_distance_km, min_markets=5)
     with db() as c:
-        mkts = [dict(r) for r in c.execute("SELECT * FROM sim_markets")]
         prices = {}
         if crop:
             prices = {
@@ -213,11 +215,15 @@ def markets_nearby_dynamic(body: NearbyReq):
         rt = estimate_road_route(o_lat, o_lng, m["latitude"], m["longitude"])
         if rt["distance_km"] > body.max_distance_km:
             continue
+        lp = None
+        if crop:
+            lp = _get_or_create_dynamic_price(m, crop) if m.get("_table") == "dynamic_markets" else prices.get(m["market_id"])
+        clean_m = {k: v for k, v in m.items() if not k.startswith("_")}
         out.append({
-            **m,
+            **clean_m,
             "is_rythu_bazar": bool(m["is_rythu_bazar"]),
             "route": rt,
-            "latest_price": prices.get(m["market_id"]) if crop else None,
+            "latest_price": lp,
         })
     out.sort(key=lambda x: x["route"]["distance_km"])
     return {
@@ -244,6 +250,9 @@ def nearest_rythu_bazar_endpoint(body: NearestRBZReq):
         quantity=body.quantity,
         unit=body.unit,
         vehicle_id=body.vehicle_id,
+        origin_name=origin.get("name"),
+        state=origin.get("state"),
+        district=origin.get("district"),
     )
     res["origin"] = origin
     return res
