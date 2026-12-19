@@ -7,7 +7,7 @@ def resolve(query: str, limit: int = 3) -> dict:
     try:
         r = httpx.get("https://nominatim.openstreetmap.org/search",
                       params={"q": query, "format": "jsonv2", "limit": limit, "countrycodes": "in",
-                              "accept-language": "en,te"},
+                              "accept-language": "en,te,hi"},
                       headers={"User-Agent": config.GEO_USER_AGENT}, timeout=10)
         r.raise_for_status()
         cands = [{"display_name": x["display_name"], "latitude": float(x["lat"]), "longitude": float(x["lon"])}

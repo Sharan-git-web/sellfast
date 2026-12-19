@@ -1,25 +1,40 @@
-// Voice output providers. Order (set in useSpeech): server-side Sarvam Telugu TTS first, then browser speech ONLY if a genuine Telugu voice exists.
-// Provider contract: { id, isAvailable(): boolean, speak(text): Promise<void> (rejects on failure), cancel(): void }
+// Voice output providers. Order (set in useSpeech): server-side Sarvam TTS first, then browser speech ONLY if a genuine voice for that language exists.
+// Provider contract: { id, isAvailable(): boolean, speak(text, locale?): Promise<void> (rejects on failure), cancel(): void }
 // Nothing here ever reports success unless the provider's promise actually resolved.
-// VITE_API_BASE="" means same-origin (used with the Vite dev proxy for phone/tunnel testing); unset => local default.
+// VITE_API_BASE="" means same-origin (Vite dev proxy, used for phone/tunnel testing); unset => local default.
 const BASE = import.meta.env?.VITE_API_BASE ?? 'http://localhost:8000'
 
-export function findTeluguVoice() {
+export function findVoice(langCode = 'te') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
-  return window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().replace('_', '-').startsWith('te')) || null
+  const prefix = langCode.toLowerCase().split('-')[0]
+  const voices = window.speechSynthesis.getVoices()
+  if (prefix === 'en') {
+    return (
+      voices.find((v) => v.lang.toLowerCase().replace('_', '-') === 'en-in') ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('en')) ||
+      null
+    )
+  }
+  return voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(prefix)) || null
 }
 
-export function createBrowserProvider() {
+// Backwards-compatible alias used by older callers/tests.
+export const findTeluguVoice = () => findVoice('te')
+
+export function createBrowserProvider(getLang = () => 'te') {
   return {
     id: 'browser',
-    isAvailable: () => !!findTeluguVoice(), // never substitute a non-Telugu voice
-    speak(text) {
+    isAvailable: () => !!findVoice(getLang()), // never substitute a mismatched voice
+    speak(text, locale) {
       return new Promise((resolve, reject) => {
-        const voice = findTeluguVoice()
-        if (!voice) return reject(new Error('no Telugu voice installed'))
+        const langCode = locale || getLang()
+        const voice = findVoice(langCode)
+        if (!voice) return reject(new Error(`no ${langCode} voice installed`))
         window.speechSynthesis.cancel()
         const u = new SpeechSynthesisUtterance(text)
-        u.lang = 'te-IN'; u.voice = voice; u.rate = 0.9
+        u.lang = voice.lang || langCode
+        u.voice = voice
+        u.rate = 0.92
         u.onend = () => resolve()
         u.onerror = (e) => reject(new Error(e.error || 'speech synthesis error'))
         window.speechSynthesis.speak(u)
@@ -67,12 +82,12 @@ export function createServerProvider(fetchImpl = fetch, base = BASE, env = {}) {
       if (!AudioCtor) return false
       try { const a = getAudio(); a.src = SILENT_WAV; await a.play(); a.pause(); return true } catch { return false }
     },
-    async speak(text) {
+    async speak(text, language = 'te-IN') {
       p.cancel()
       onState('loading')
       let r
       try {
-        r = await fetchImpl(`${base}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, language: 'te-IN' }) })
+        r = await fetchImpl(`${base}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, language }) })
       } catch (e) { throw new VoiceError('network', `network error: ${e.message}`) }
       if (!r.ok) {
         let d = ''
@@ -108,11 +123,11 @@ export function createServerProvider(fetchImpl = fetch, base = BASE, env = {}) {
 }
 
 /** Try providers in order. Returns { ok, provider, errors[] }. ok is true ONLY if a provider finished speaking. */
-export async function speakWithFallback(providers, text) {
+export async function speakWithFallback(providers, text, language = 'te-IN') {
   const errors = []
   for (const p of providers) {
     if (!p.isAvailable()) { errors.push(`${p.id}: unavailable`); continue }
-    try { await p.speak(text); return { ok: true, provider: p.id, errors } } catch (e) { errors.push(`${p.id}: ${e.message}`) }
+    try { await p.speak(text, language); return { ok: true, provider: p.id, errors } } catch (e) { errors.push(`${p.id}: ${e.message}`) }
   }
   return { ok: false, provider: null, errors }
 }

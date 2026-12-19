@@ -74,4 +74,43 @@ describe('state machine', () => {
     expect(s.step).toBe('REVIEW_DETAILS')
     expect(s.data.quantity).toBe(20)
   })
+  it('supports Hindi utterances and digits', () => {
+    expect(parseNumber('१०० किलो')).toBe(100)
+    expect(parseUnit('१०० किलो')).toBe('kg')
+    expect(parseUnit('5 क्विंटल')).toBe('quintal')
+    expect(parseCrop('मेरे पास 100 किलो टमाटर हैं।')).toBe('tomato')
+    expect(parseYesNo('हाँ')).toBe('yes')
+    expect(parseYesNo('नहीं')).toBe('no')
+    expect(parseQuality('अच्छी गुणवत्ता')).toBe('good')
+    expect(parseDays('आज')).toBe(0)
+  })
+  it('extracts crop + quantity + unit from the Image 2 example utterance in all 3 languages', () => {
+    for (const [utter, yes, qual] of [
+      ['నా దగ్గర 100 కిలోల టమాటాలు ఉన్నాయి.', 'అవును', 'మంచి'],
+      ['मेरे पास 100 किलो टमाटर हैं।', 'हाँ', 'अच्छा'],
+      ['I have 100 kg of tomatoes.', 'yes', 'good'],
+    ]) {
+      let s = start().state
+      s = step(s, utter).state
+      expect(s.step).toBe('CONFIRM_CROP')
+      expect(s.pending.prefillQty).toBe(100)
+      expect(s.pending.prefillUnit).toBe('kg')
+      s = step(s, yes).state
+      expect(s.data.crop).toBe('tomato')
+      expect(s.data.quantity).toBe(100)
+      expect(s.data.unit).toBe('kg')
+      expect(s.step).toBe('ASK_VARIETY')            // Phase 6: variety question follows quantity
+      s = step(s, 'Deshi').state
+      expect(s.step).toBe('ASK_QUALITY')
+      s = step(s, qual).state
+      expect(s.step).toBe('ASK_LOCATION')
+    }
+  })
+  it('uses preselected header location and skips ASK_LOCATION', () => {
+    let s = start({ location: { village: 'Ghatkesar', full: 'Ghatkesar, Telangana', lat: 17.45, lng: 78.68 } }).state
+    s = run(s, 'I have 100 kg of tomatoes.', 'yes', 'Deshi', 'good')
+    expect(s.step).toBe('ASK_WAITING_DAYS')
+    expect(s.data.village).toBe('Ghatkesar')
+    expect(s.data.lat).toBe(17.45)
+  })
 })

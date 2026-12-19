@@ -12,7 +12,8 @@ async function call(path, opts) {
   return res.json()
 }
 
-export const startSession = () => call('/api/session/start', { method: 'POST', body: '{}' })
+export const startSession = (language = 'te-IN') => call('/api/session/start', { method: 'POST', body: JSON.stringify({ language }) })
+export const getMarkets = () => call('/api/markets')
 export const resolveLocation = (query) => call('/api/location/resolve', { method: 'POST', body: JSON.stringify({ query }) })
 export const saveDetails = (sid, d) => call(`/api/session/${sid}/details`, {
   method: 'PUT',

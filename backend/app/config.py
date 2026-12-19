@@ -41,18 +41,28 @@ AGMARKNET_RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 # Max one-way road distance (km) a market may be from the farmer to be recommended. Override per deployment.
 MAX_TRAVEL_KM = float(os.getenv("MAX_TRAVEL_KM", "100"))
 MAX_TRAVEL_KM_CEILING = 500.0  # a request may lower/raise the limit but never beyond this
-# Optional server-side Telugu TTS (Sarvam). Empty key => provider reported as unavailable.
+# Optional server-side Telugu/Hindi/English TTS & STT (Sarvam). Empty key => provider reported as unavailable.
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "").strip()
 SARVAM_TTS_URL = os.getenv("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech")
 SARVAM_TTS_MODEL = os.getenv("SARVAM_TTS_MODEL", "bulbul:v4-flash")  # docs: bulbul:v4-flash | bulbul:v3
 # Speaker names are model-specific (a mismatch gives HTTP 400). Telugu persona documented for bulbul:v4-flash:
 # kavitha_te_conversation (also kavitha_te_narration, pooja_te_conversation, tarun_te_narration). For bulbul:v3 use e.g. "kavitha".
-SARVAM_TTS_SPEAKER = os.getenv("SARVAM_TTS_SPEAKER", "tarun_te_narration").strip()
+SARVAM_TTS_SPEAKER = os.getenv("SARVAM_TTS_SPEAKER", "tarun_te_narration").strip()   # Telugu (te-IN)
+# Other languages need their own speaker (a Telugu persona cannot speak Hindi/English). Names from Sarvam's docs, bulbul:v4-flash.
+SARVAM_TTS_SPEAKER_HI = os.getenv("SARVAM_TTS_SPEAKER_HI", "kabir_hi_conversational").strip()
+SARVAM_TTS_SPEAKER_EN = os.getenv("SARVAM_TTS_SPEAKER_EN", "shubh_en_narration").strip()
+
+
+def tts_speaker_for(language: str) -> str:
+    return {"hi-IN": SARVAM_TTS_SPEAKER_HI, "en-IN": SARVAM_TTS_SPEAKER_EN}.get(language, SARVAM_TTS_SPEAKER)
+
 # Output codec: "mp3" (default, broadest Android Chrome support) or "wav". Anything else falls back to mp3.
 SARVAM_TTS_CODEC = os.getenv("SARVAM_TTS_CODEC", "mp3").strip().lower()
 if SARVAM_TTS_CODEC not in ("mp3", "wav"):
     SARVAM_TTS_CODEC = "mp3"
 SARVAM_TTS_PACE = float(os.getenv("SARVAM_TTS_PACE", "1.15"))
+SARVAM_STT_URL = os.getenv("SARVAM_STT_URL", "https://api.sarvam.ai/speech-to-text")
+SARVAM_STT_MODEL = os.getenv("SARVAM_STT_MODEL", "saaras:v4").strip()
 
 # --- Phase 3 ---
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()  # "production" enables strict startup checks

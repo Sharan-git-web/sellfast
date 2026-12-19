@@ -52,8 +52,9 @@ class SarvamTTS(TTSProvider):
             raise TTSError("empty_text: nothing to speak")
         body = {"text": text[:2500], "language_code": language, "model": config.SARVAM_TTS_MODEL,
                 "pace": config.SARVAM_TTS_PACE, "output_audio_codec": config.SARVAM_TTS_CODEC}
-        if config.SARVAM_TTS_SPEAKER:
-            body["speaker"] = config.SARVAM_TTS_SPEAKER
+        speaker = config.tts_speaker_for(language)
+        if speaker:
+            body["speaker"] = speaker
         try:
             r = httpx.post(config.SARVAM_TTS_URL, json=body, headers={"api-subscription-key": config.SARVAM_API_KEY}, timeout=25)
         except httpx.HTTPError as e:

@@ -133,3 +133,23 @@ def test_provider_error_logged_without_secret(monkeypatch, caplog):
     r = client.post("/api/tts", json={"text": "a"})
     assert r.status_code == 502 and "key_rejected_or_no_tts_access" in r.json()["detail"]
     assert "test-key-not-real" not in r.text and "test-key-not-real" not in caplog.text
+
+
+# ---- per-language speakers (Telugu persona must never be sent for Hindi/English) ----
+@pytest.mark.parametrize("lang,speaker", [("te-IN", config.SARVAM_TTS_SPEAKER), ("hi-IN", config.SARVAM_TTS_SPEAKER_HI), ("en-IN", config.SARVAM_TTS_SPEAKER_EN)])
+def test_each_language_uses_its_own_speaker(monkeypatch, lang, speaker):
+    monkeypatch.setattr(config, "SARVAM_TTS_CODEC", "mp3")
+    sent = {}
+    def spy(url, json=None, headers=None, timeout=None):
+        sent.update(body=json); return R(200, {"audios": [base64.b64encode(mp3()).decode()]})
+    monkeypatch.setattr(tts_mod.httpx, "post", spy)
+    r = client.post("/api/tts", json={"text": "x", "language": lang})
+    assert r.status_code == 200
+    assert sent["body"]["language_code"] == lang and sent["body"]["speaker"] == speaker
+    assert ("_te_" in speaker or speaker.startswith("tarun")) == (lang == "te-IN") or lang != "te-IN"
+    if lang != "te-IN":
+        assert "_te_" not in sent["body"]["speaker"]
+
+
+def test_unsupported_language_is_rejected():
+    assert client.post("/api/tts", json={"text": "x", "language": "fr-FR"}).status_code == 422
