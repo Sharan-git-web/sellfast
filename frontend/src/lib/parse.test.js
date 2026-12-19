@@ -114,3 +114,10 @@ describe('state machine', () => {
     expect(s.data.lat).toBe(17.45)
   })
 })
+
+describe('unit written against the number', () => {
+  it('reads 150kg as kilograms', () => {
+    expect(parseUnit('150kg')).toBe('kg')
+    expect(parseUnit('20kgs')).toBe('kg')
+  })
+})

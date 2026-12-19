@@ -245,3 +245,25 @@ def test_history_requires_and_is_scoped_to_session():
 
 def test_conversation_listing_is_disabled():
     assert client.get("/api/conversations").status_code == 403
+
+
+def test_unavailable_primary_model_falls_back_once_but_quota_does_not(monkeypatch):
+    tried = []
+
+    def call(model, system, user):
+        tried.append(model)
+        if len(tried) == 1:
+            raise gemini.AIError("unavailable")
+        return raw(crop="tomato")
+    monkeypatch.setattr(gemini, "_call_model", call)
+    monkeypatch.setattr(config, "GEMINI_API_KEY", SECRET)
+    assert post(text="tomato").status_code == 200
+    assert tried == [config.GEMINI_MODEL, config.GEMINI_FALLBACK_MODEL]
+
+    tried.clear()
+
+    def quota(model, system, user):
+        tried.append(model)
+        raise gemini.AIError("quota")
+    monkeypatch.setattr(gemini, "_call_model", quota)
+    assert post(text="tomato").status_code == 429 and len(tried) == 1

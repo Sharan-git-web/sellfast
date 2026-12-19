@@ -133,4 +133,5 @@ RATE_LIMIT_TTS_PER_MIN = int(os.getenv("RATE_LIMIT_TTS_PER_MIN", "20"))
 # ---- Google Gemini (conversation understanding ONLY; never prices, distances, markets or profit) ----
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()          # backend-only secret; never sent to the frontend
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()  # verified live for this key; gemini-2.5-flash is retired for new keys
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite").strip()
 GEMINI_TIMEOUT_S = float(os.getenv("GEMINI_TIMEOUT_S", "12"))

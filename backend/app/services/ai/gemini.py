@@ -122,7 +122,7 @@ def _classify(exc: Exception) -> str:
     return "unavailable"
 
 
-def _generate(system: str, user: str) -> str:
+def _call_model(model: str, system: str, user: str) -> str:
     """One Gemini call -> raw JSON text. Tests replace this function; nothing else touches the SDK."""
     if not config.GEMINI_API_KEY:
         raise AIError("not_configured")
@@ -132,7 +132,7 @@ def _generate(system: str, user: str) -> str:
         client = genai.Client(api_key=config.GEMINI_API_KEY,
                               http_options=types.HttpOptions(timeout=int(config.GEMINI_TIMEOUT_S * 1000)))
         resp = client.models.generate_content(
-            model=config.GEMINI_MODEL, contents=user,
+            model=model, contents=user,
             config=types.GenerateContentConfig(
                 system_instruction=system, temperature=0.1, max_output_tokens=700,
                 response_mime_type="application/json", response_json_schema=RESPONSE_SCHEMA))
@@ -143,6 +143,18 @@ def _generate(system: str, user: str) -> str:
         code = _classify(exc)
         log.warning("gemini call failed: %s", code)
         raise AIError(code) from None
+
+
+def _generate(system: str, user: str) -> str:
+    """Primary model; if Google reports it unavailable/overloaded (a fast failure), try the fallback model once.
+    Timeouts, quota and key errors are not retried, so the farmer is not kept waiting."""
+    try:
+        return _call_model(config.GEMINI_MODEL, system, user)
+    except AIError as e:
+        fallback = config.GEMINI_FALLBACK_MODEL
+        if e.code != "unavailable" or not fallback or fallback == config.GEMINI_MODEL:
+            raise
+        return _call_model(fallback, system, user)
 
 
 # ----------------------------------------------------------------------------------------- validation

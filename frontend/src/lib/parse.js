@@ -26,7 +26,7 @@ export function parseNumber(text) {
 export function parseUnit(text) {
   const t = text.toLowerCase()
   if (/క్వింటా|क्विंटल|quintal|qtl/.test(t)) return 'quintal'
-  if (/కిలో|కేజీ|కె\.జి|किलो|किग्रा|\bkgs?\b|kilo/.test(t)) return 'kg'
+  if (/కిలో|కేజీ|కె\.జి|किलो|किग्रा|(\b|\d)kgs?\b|kilo/.test(t)) return 'kg'
   return null
 }
 
