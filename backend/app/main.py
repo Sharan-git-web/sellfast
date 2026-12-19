@@ -7,6 +7,7 @@ from .api.routes import router
 from .api.platform_routes import router as platform_router
 from .api.telangana_routes import router as telangana_router
 from .api.conversation_routes import router as conversation_router
+from .api.ai_routes import router as ai_router
 
 class _RedactKeys(logging.Filter):
     """Defence in depth: scrub api-key / subscription-key values from any log record that reaches a handler."""
@@ -40,3 +41,4 @@ app.include_router(router)
 app.include_router(platform_router)
 app.include_router(telangana_router)
 app.include_router(conversation_router)
+app.include_router(ai_router)

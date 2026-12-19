@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { start, step, geocodeDone, edit } from './conversation'
+import { start, step, geocodeDone, edit, applyExtracted, nextOpen } from './conversation'
 import { ERR, INSECURE } from './speechErrors'
 import { isUnknown, parseField } from './parse'
 
@@ -63,5 +63,65 @@ describe('microphone error messages', () => {
   })
   it('insecure context explains HTTPS and is not retryable', () => {
     expect(INSECURE.en).toMatch(/HTTPS or localhost/); expect(INSECURE.retryable).toBe(false)
+  })
+})
+
+describe('Gemini extraction applied to the conversation (backend-validated result)', () => {
+  const res = (extracted, extra = {}) => ({ ok: true, extracted, unknown_fields: [], intent: 'answer', reply: 'సరే.', ...extra })
+
+  it('one message with many facts fills them all and asks only for what is missing', () => {
+    const r = applyExtracted(start().state, res({ crop: 'tomato', quantity: 5, unit: 'quintal', waiting_days: 2, village: 'Ghatkesar' }))
+    expect(r.effect).toEqual({ type: 'geocode', query: 'Ghatkesar' })          // village still needs the existing geocode + confirm flow
+    expect(r.state.data).toMatchObject({ crop: 'tomato', quantity: 5, unit: 'quintal', waitingDays: 2 })
+    // after the location is confirmed we continue with the first OPEN question: variety (days already known)
+    const g = geocodeDone(r.state, { status: 'ok', candidates: [{ display_name: 'Ghatkesar, Medchal', latitude: 17.45, longitude: 78.68 }] })
+    const c = step(g.state, 'అవును')
+    expect(c.state.step).toBe('ASK_VARIETY')
+    expect(c.say[0].en).toContain('variety')                                   // the QUESTION asked matches the step
+  })
+
+  it('does not ask again for known fields: quantity+variety known -> next is quality', () => {
+    const r = applyExtracted(start().state, res({ crop: 'tomato', quantity: 100, unit: 'kg', variety: 'hybrid' }))
+    expect(r.state.step).toBe('ASK_QUALITY')
+    expect(r.say.map((x) => x.en).join(' ')).toContain('quality')
+  })
+
+  it('a quantity without a unit asks only for the unit', () => {
+    const r = applyExtracted(start().state, res({ quantity: 50 }))
+    expect(r.state.step).toBe('ASK_QUANTITY')
+    expect(r.state.pending.quantity).toBe(50)
+    expect(r.say[r.say.length - 1].quick).toBe('unit')
+  })
+
+  it('"I do not know" variety/transport are remembered and not asked again', () => {
+    let r = applyExtracted(start().state, res({}, { unknown_fields: ['variety', 'transport'] }))
+    expect(r.state.skipped).toEqual(expect.arrayContaining(['variety', 'transport']))
+    expect(nextOpen({ data: { ...r.state.data, crop: 'tomato', quantity: 1, unit: 'kg', quality: 'good', lat: 1, lng: 1, waitingDays: 0 }, skipped: r.state.skipped }, 'ASK_CROP')).toBe('REVIEW_DETAILS')
+  })
+
+  it('all fields known -> goes straight to review', () => {
+    let s = start().state
+    s = applyExtracted(s, res({ crop: 'tomato', quantity: 10, unit: 'quintal', variety: 'Local', quality: 'good', waiting_days: 1, transport_rate_per_km: 20 })).state
+    s = { ...s, data: { ...s.data, village: 'Ghatkesar', lat: 17.4, lng: 78.6 } }
+    const r = applyExtracted(s, res({ waiting_days: 1 }))
+    expect(r.state.step).toBe('REVIEW_DETAILS')
+    expect(r.say[r.say.length - 1].review).toBe(true)
+  })
+
+  it('unsupported crop is refused with the tomato-only message', () => {
+    const r = applyExtracted(start().state, res({}, { unsupported_crop: 'Banana' }))
+    expect(r.state.step).toBe('ASK_CROP')
+    expect(r.say[r.say.length - 1].en).toContain('tomatoes only')
+  })
+
+  it('returns null when nothing was extracted so the deterministic parser can answer', () => {
+    expect(applyExtracted(start().state, res({}, { intent: 'question' }))).toBeNull()
+  })
+
+  it('deterministic flow is unchanged when no AI is involved (no regression in question order)', () => {
+    const order = []
+    let r = start(), s = r.state
+    for (const a of ['టమాటా', 'అవును', '20 క్వింటాళ్లు', 'అవును', 'దేశీ', 'మంచి']) { r = step(s, a); s = r.state; order.push(s.step) }
+    expect(order).toEqual(['CONFIRM_CROP', 'ASK_QUANTITY', 'CONFIRM_QUANTITY', 'ASK_VARIETY', 'ASK_QUALITY', 'ASK_LOCATION'])
   })
 })

@@ -131,6 +131,8 @@ def create_conversation(body: ConversationCreateIn):
 
 @router.get("")
 def list_conversations(limit: int = Query(20, ge=1, le=100)):
+    # PRIVACY: listing every farmer's conversations is disabled. A conversation is reachable only by its random id.
+    raise HTTPException(403, "Listing conversations is disabled; open a conversation by its id.")
     with db() as c:
         rows = c.execute(
             "SELECT * FROM conversations ORDER BY IFNULL(last_message_at, updated_at) DESC LIMIT ?",

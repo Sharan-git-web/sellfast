@@ -83,7 +83,7 @@ export function start(opts = {}) {
       : {}),
   }
   return {
-    state: { step: 'ASK_CROP', data, pending: {}, candidates: [], returnToReview: false },
+    state: { step: 'ASK_CROP', data, pending: {}, candidates: [], returnToReview: false, skipped: [] },
     say: [
       M(
         'నమస్కారం రైతు గారు! SellMarket కి స్వాగతం. మీ పంటకు సరైన మార్కెట్‌ను కనుగొందాం.',
@@ -105,13 +105,32 @@ export function reviewMessage(d) {
   )
 }
 
+// ---- which questions are still open (so nothing the farmer already told us is asked again) ----
+const FIELD_OF = { ASK_CROP: 'crop', ASK_QUANTITY: 'quantity', ASK_VARIETY: 'variety', ASK_QUALITY: 'quality', ASK_LOCATION: 'location',
+  ASK_WAITING_DAYS: 'waiting_days', ASK_TRANSPORT: 'transport' }
+const ORDER = Object.keys(FIELD_OF)
+export const STEP_FIELD = FIELD_OF
+const FILLED = {
+  ASK_CROP: (d) => !!d.crop,
+  ASK_QUANTITY: (d) => d.quantity != null && !!d.unit,
+  ASK_VARIETY: (d, sk) => !!d.variety || sk.includes('variety'),
+  ASK_QUALITY: (d) => !!d.quality,
+  ASK_LOCATION: (d) => d.lat != null && d.lng != null,
+  ASK_WAITING_DAYS: (d) => d.waitingDays != null,
+  ASK_TRANSPORT: (d, sk) => !!d.transportRate || sk.includes('transport'),
+}
+export function nextOpen(s, from) {
+  for (let i = Math.max(0, ORDER.indexOf(from)); i < ORDER.length; i++) {
+    if (!FILLED[ORDER[i]](s.data, s.skipped || [])) return ORDER[i]
+  }
+  return 'REVIEW_DETAILS'
+}
+const addSkipped = (s, f) => { s.skipped = [...new Set([...(s.skipped || []), f])] }
+
 const toReviewOr = (s, next) => (s.returnToReview ? { ...s, step: 'REVIEW_DETAILS', returnToReview: false } : { ...s, step: next })
 const afterField = (s, next) => {
   // Skip asking location only if a valid geocoded/GPS location was already pre-selected from the header pill.
-  let target = next
-  if (target === 'ASK_LOCATION' && !s.returnToReview && s.data.lat != null && s.data.lng != null) {
-    target = 'ASK_WAITING_DAYS'
-  }
+  const target = nextOpen(s, 'ASK_CROP')   // first genuinely open question (also covers answers the AI filled out of order)
   const ns = toReviewOr(s, target)
   return { state: ns, say: [ns.step === 'REVIEW_DETAILS' ? reviewMessage(ns.data) : ASK[ns.step]] }
 }
@@ -224,7 +243,7 @@ export function step(state, raw) {
     }
     case 'ASK_VARIETY': {
       // Free text. Never invented: "don't know" is stored as null and shown as unknown.
-      if (isUnknown(text)) s.data.variety = null
+      if (isUnknown(text)) { s.data.variety = null; addSkipped(s, 'variety') }
       else if (text.length < 2 || text.replace(/[\d\s.,]/g, '') === '') return same(UNCLEAR)
       else s.data.variety = text
       return afterField(s, 'ASK_QUALITY')
@@ -269,7 +288,7 @@ export function step(state, raw) {
       return afterField(s, 'ASK_TRANSPORT')
     }
     case 'ASK_TRANSPORT': {
-      if (isUnknown(text)) { s.data.transportRate = null; return afterField(s, 'REVIEW_DETAILS') }
+      if (isUnknown(text)) { s.data.transportRate = null; addSkipped(s, 'transport'); return afterField(s, 'REVIEW_DETAILS') }
       const n = parseNumber(text)
       if (n === null || n <= 0 || n > 1000) return same(UNCLEAR)
       s.data.transportRate = n
@@ -304,8 +323,9 @@ export function step(state, raw) {
 function pickLocation(s, c, query) {
   const village = (c.display_name || query).split(',')[0].trim() || query
   const data = { ...s.data, village, lat: c.latitude, lng: c.longitude, villageFull: c.display_name }
-  const ns = toReviewOr({ ...s, data, pending: {}, candidates: [] }, 'ASK_WAITING_DAYS')
-  return { state: ns, say: [ns.step === 'REVIEW_DETAILS' ? reviewMessage(data) : ASK.ASK_WAITING_DAYS] }
+  const s2 = { ...s, data, pending: {}, candidates: [] }
+  const ns = toReviewOr(s2, nextOpen(s2, 'ASK_CROP'))
+  return { state: ns, say: [ns.step === 'REVIEW_DETAILS' ? reviewMessage(data) : ASK[ns.step]] }
 }
 
 export function geocodeDone(state, result) {
@@ -354,3 +374,56 @@ export function gpsDone(state, lat, lng, label) {
   if (r.state.step === 'REVIEW_DETAILS') r.say = [reviewMessage(r.state.data)]
   return r
 }
+
+// ---- Gemini (backend /api/ai/understand) result -> conversation state --------------------------------------------------
+// `res` is the backend's VALIDATED extraction. Returns null when nothing usable was extracted, so the caller falls back to the
+// deterministic parser (step). Gemini only fills farmer-stated fields; prices/markets/distances never pass through here.
+const SEARCHING = M('వెతుకుతున్నాను…', 'खोज रहे हैं…', 'Searching…')
+const UNSUPPORTED_CROP = M(
+  'ప్రస్తుతం ఈ పైలట్ టమాటాకు మాత్రమే పని చేస్తుంది. దయచేసి "టమాటా" అని చెప్పండి.',
+  'यह पायलट अभी केवल टमाटर के लिए उपलब्ध है। कृपया "टमाटर" बोलें।',
+  'This pilot currently supports tomatoes only. Please say "tomato".',
+)
+
+export function aiLead(res) {
+  return res && res.reply ? [{ te: res.reply, hi: res.reply, en: res.reply, ai: true }] : []
+}
+
+export function applyExtracted(state, res) {
+  const ex = res.extracted || {}
+  const lead = aiLead(res)
+  if (res.unsupported_crop) return { state: { ...state, step: 'ASK_CROP', pending: {} }, say: [...lead, UNSUPPORTED_CROP] }
+  const s = { ...state, data: { ...state.data }, pending: {}, candidates: [], skipped: [...(state.skipped || [])] }
+  let got = false
+  for (const f of res.unknown_fields || []) { if (!s.skipped.includes(f)) { s.skipped.push(f); got = true } }
+  if (ex.crop) { s.data.crop = 'tomato'; got = true }
+  let askUnit = null
+  if (ex.quantity != null) {
+    got = true
+    if (ex.unit) { s.data.quantity = ex.quantity; s.data.unit = ex.unit } else askUnit = ex.quantity
+  } else if (ex.unit && s.data.quantity != null) { s.data.unit = ex.unit; got = true }
+  if (ex.variety) { s.data.variety = ex.variety; s.skipped = s.skipped.filter((x) => x !== 'variety'); got = true }
+  if (ex.quality) { s.data.quality = ex.quality; got = true }
+  if (ex.waiting_days != null) { s.data.waitingDays = ex.waiting_days; got = true }
+  if (ex.transport_rate_per_km) { s.data.transportRate = ex.transport_rate_per_km; s.skipped = s.skipped.filter((x) => x !== 'transport'); got = true }
+  let query = null
+  if (ex.village) {
+    got = true
+    const same = s.data.lat != null && (s.data.village || '').toLowerCase() === ex.village.toLowerCase()
+    if (!same) query = ex.village
+  }
+  if (!got) return null
+  if (askUnit != null) {
+    const n = askUnit
+    return { state: { ...s, step: 'ASK_QUANTITY', pending: { quantity: n } },
+      say: [...lead, M(`${n} — కిలోలా లేదా క్వింటాళ్లా?`, `${n} — किलो या क्विंटल?`, `${n} — kilograms or quintals?`, { quick: 'unit' })] }
+  }
+  if (query) {
+    return { state: { ...s, step: 'ASK_LOCATION', pending: { query } }, say: [...lead, SEARCHING], effect: { type: 'geocode', query } }
+  }
+  const target = s.returnToReview ? 'REVIEW_DETAILS' : nextOpen(s, 'ASK_CROP')
+  const ns = { ...s, step: target, returnToReview: false }
+  return { state: ns, say: [...lead, target === 'REVIEW_DETAILS' ? reviewMessage(ns.data) : ASK[target]] }
+}
+
+export const reaskCurrent = (state) => (ASK[state.step] ? [ASK[state.step]] : [])

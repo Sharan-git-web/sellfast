@@ -24,6 +24,8 @@ services:
         value: "100"
       - key: SARVAM_API_KEY
         sync: false              # optional server-side Telugu voice
+      - key: GEMINI_API_KEY
+        sync: false              # SET IN DASHBOARD (never in git). Optional: without it the app uses the basic non-AI questions
       # PORT is injected by Render; the container binds to it.
     # --- Paid option (needs your approval): persistent disk so SQLite survives restarts. Single instance only. ---
     # plan: starter

@@ -25,3 +25,16 @@ export const recommend = (sid, d, costs) => call('/api/recommendations', {
   body: JSON.stringify({ session_id: sid, quantity: d.quantity, unit: d.unit, quality: d.quality, origin_lat: d.lat,
     origin_lng: d.lng, waiting_days: d.waitingDays, ...costs }),
 })
+
+// Gemini conversation interpreter (backend only; the key never reaches the browser). Never throws: failures return { ok:false }.
+export const aiStatus = async () => {
+  try { const r = await fetch(BASE + '/api/ai/status'); return r.ok ? (await r.json()).available === true : false } catch { return false }
+}
+export const aiUnderstand = async (payload) => {
+  try {
+    const res = await fetch(BASE + '/api/ai/understand', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+    const body = await res.json().catch(() => null)
+    if (body && typeof body === 'object') return res.ok ? body : { ok: false, error: body.error || { code: 'unavailable' } }
+    return { ok: false, error: { code: 'unavailable' } }
+  } catch { return { ok: false, error: { code: 'unavailable' } } }
+}

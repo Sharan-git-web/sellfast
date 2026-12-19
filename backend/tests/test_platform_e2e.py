@@ -171,6 +171,7 @@ def test_e2e_ghatkesar_500kg_tomato_flow():
             "/api/assistant/chat",
             json={
                 "message": "I have 500 kg of tomatoes. I am from Ghatkesar. Which market should I sell them in?",
+                "session_id": "e2e-session-0001",
                 "use_sample_assumptions": True,
             },
         )
@@ -192,14 +193,14 @@ def test_e2e_ghatkesar_500kg_tomato_flow():
         assert {by_id[m] for m in priced} <= {"unverified_market", "not_equivalent", "stale_price"}
 
         # 2. Verify saved in recommendation history
-        hist = client.get("/api/recommendations/history?limit=5")
+        hist = client.get("/api/recommendations/history?limit=5&session_id=e2e-session-0001")
         assert hist.status_code == 200
         assert hist.json()["count"] >= 1
         latest = hist.json()["items"][0]
         assert latest["id"] == rec["history_id"]
         assert latest["village"] == "Ghatkesar"
 
-        detail = client.get(f"/api/recommendations/history/{latest['id']}")
+        detail = client.get(f"/api/recommendations/history/{latest['id']}?session_id=e2e-session-0001")
         assert detail.status_code == 200
         assert detail.json()["payload"]["best_market_id"] == rec["best_market_id"]
 

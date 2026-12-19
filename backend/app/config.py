@@ -129,3 +129,8 @@ DEMO_ALLOW_UNVERIFIED = _bool("DEMO_ALLOW_UNVERIFIED", True)
 # In-memory per-IP rate limits (requests/minute). Behind a proxy the client IP is the proxy's unless configured.
 RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "60"))
 RATE_LIMIT_TTS_PER_MIN = int(os.getenv("RATE_LIMIT_TTS_PER_MIN", "20"))
+
+# ---- Google Gemini (conversation understanding ONLY; never prices, distances, markets or profit) ----
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()          # backend-only secret; never sent to the frontend
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()  # verified live for this key; gemini-2.5-flash is retired for new keys
+GEMINI_TIMEOUT_S = float(os.getenv("GEMINI_TIMEOUT_S", "12"))

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSpeech } from './hooks/useSpeech'
-import { start, step, geocodeDone, chooseCandidate, gpsDone, edit } from './lib/conversation'
+import { start, step, geocodeDone, chooseCandidate, gpsDone, edit, applyExtracted, aiLead, reaskCurrent, STEP_FIELD } from './lib/conversation'
 import { HOME_COPY, LANGS, LOCALE, makeL } from './lib/i18n'
 import * as api from './lib/api'
 import { LeafIcon, PinIcon } from './components/Icons'
@@ -51,9 +51,13 @@ export default function App() {
   const L = useCallback(makeL(lang), [lang])
   const lastSaid = useRef('')
   const voiceMode = useRef(false)   // true after the farmer taps the mic on Home: assistant speaks, then listens, repeatedly
+  const aiOn = useRef(false)        // Gemini interpreter available (backend key configured); false => deterministic parser only
+  const aiNoticed = useRef(false)
   const screenRef = useRef('home')
   screenRef.current = screen
   const copy = HOME_COPY[lang] || HOME_COPY.te
+
+  useEffect(() => { api.aiStatus().then((ok) => { aiOn.current = ok }) }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -138,27 +142,61 @@ export default function App() {
     } finally { setBusy(false) }
   }
 
-  const submit = (text) => {
+  // Free-text steps are interpreted by Gemini (validated by the backend); yes/no, review and pickers stay deterministic.
+  // Any AI failure => the existing deterministic parser handles the answer, so the farmer is never blocked.
+  const interpret = async (state, text, history) => {
+    const field = STEP_FIELD[state.step]
+    if (!aiOn.current || !field || !text) return step(state, text)
+    const d = state.data
+    const known = { crop: d.crop || undefined, quantity: d.quantity ?? undefined, unit: d.unit || undefined, variety: d.variety || undefined,
+      quality: d.quality || undefined, village: d.lat != null ? d.village || undefined : undefined,
+      waiting_days: d.waitingDays ?? undefined, transport_rate_per_km: d.transportRate || undefined }
+    setBusy(true)
+    try {
+      const res = await api.aiUnderstand({ language: LOCALE[lang], step: field, text: text.slice(0, 500), data: known,
+        skipped: (state.skipped || []).filter((x) => x === 'variety' || x === 'transport'), history })
+      if (res.ok) {
+        const applied = applyExtracted(state, res)
+        if (applied) return applied
+        // nothing extractable: let the deterministic parser judge; keep Gemini's friendly reply for questions
+        const fb = step(state, text)
+        return res.intent === 'question' ? { ...fb, say: [...aiLead(res), ...reaskCurrent(state)] } : fb
+      }
+      const code = res.error?.code
+      if (code !== 'timeout' && code !== 'unavailable') aiOn.current = false   // key/quota/config problem: stop retrying this session
+      if (!aiNoticed.current && res.error?.message_en) {
+        aiNoticed.current = true
+        const e = res.error
+        say([{ te: e.message_te || e.message_en, hi: e.message_hi || e.message_en, en: e.message_en }])
+      }
+    } catch { /* fall through to the deterministic parser */ } finally { setBusy(false) }
+    return step(state, text)
+  }
+  const chatHistory = (msgs) => msgs.slice(-6).map((m) => ({ role: m.from === 'ai' ? 'assistant' : 'farmer', text: String(textForLang(m) || '').slice(0, 300) }))
+
+  const submit = async (text) => {
     if (!conv) return
+    const history = chatHistory(messages)
     if (text) setMessages((m) => [...m, { from: 'farmer', te: text, hi: text, en: text }])
-    const r = step(conv, text)
+    const r = await interpret(conv, text, history)
     setConv(r.state)
     if (r.say.length) say(r.say)
     runEffect(r.state, r.effect)
   }
 
-  const begin = (first, opts = {}) => {
+  const begin = async (first, opts = {}) => {
     voiceMode.current = !!opts.voice
     const r = start({ location: customLocation })
     setConv(r.state); setMessages([]); setResult(null); setScreen('chat'); sid.current = null
     if (typeof first === 'string' && first.trim()) {
-      const s2 = step(r.state, first)
+      const s2 = await interpret(r.state, first, [])
       setMessages([
         ...r.say.map((x) => ({ from: 'ai', ...x })),
         { from: 'farmer', te: first, hi: first, en: first },
         ...s2.say.map((x) => ({ from: 'ai', ...x })),
       ])
       setConv(s2.state)
+      runEffect(s2.state, s2.effect)
       const spoken = s2.say.map((x) => textForLang(x)).join(' ')
       lastSaid.current = spoken
       if (!opts.skipSpeak) speakThenListen(spoken)

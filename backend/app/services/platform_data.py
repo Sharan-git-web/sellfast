@@ -379,15 +379,17 @@ def save_recommendation_record(
         return int(cur.lastrowid)
 
 
-def list_recommendation_history(limit: int = 30) -> list[dict]:
+def list_recommendation_history(session_id: str, limit: int = 30) -> list[dict]:
+    """Only the records of ONE session (the caller must know the unguessable session id). Never a global list."""
     with db() as c:
         rows = c.execute(
             """SELECT r.id, r.session_id, r.payload, r.created_at,
                       d.crop, d.quantity, d.unit, d.village, d.quality
                FROM recommendations r
                LEFT JOIN farmer_crop_details d ON d.session_id = r.session_id
+               WHERE r.session_id = ?
                ORDER BY r.id DESC LIMIT ?""",
-            (max(1, min(limit, 100)),),
+            (session_id, max(1, min(limit, 100))),
         ).fetchall()
     out = []
     for r in rows:

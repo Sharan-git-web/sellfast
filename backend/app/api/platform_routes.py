@@ -330,23 +330,24 @@ def profit_calculate(body: ProfitCalcIn):
 
 
 @router.get("/api/recommendations/history")
-def recommendations_history(limit: int = Query(30, ge=1, le=100)):
-    items = list_recommendation_history(limit=limit)
+def recommendations_history(session_id: str = Query(..., min_length=8, max_length=64), limit: int = Query(30, ge=1, le=100)):
+    # PRIVACY: history is scoped to ONE session id (a random, unguessable token). There is no "list everyone's records".
+    items = list_recommendation_history(session_id=session_id, limit=limit)
     return {"count": len(items), "items": items}
 
 
 @router.get("/api/recommendations/history/{rec_id}")
-def recommendations_history_detail(rec_id: int):
+def recommendations_history_detail(rec_id: int, session_id: str = Query(..., min_length=8, max_length=64)):
     with db() as c:
         row = c.execute(
             """SELECT r.id, r.session_id, r.payload, r.created_at,
                       d.crop, d.quantity, d.unit, d.village, d.quality
                FROM recommendations r
                LEFT JOIN farmer_crop_details d ON d.session_id = r.session_id
-               WHERE r.id=?""",
-            (rec_id,),
+               WHERE r.id=? AND r.session_id=?""",
+            (rec_id, session_id),
         ).fetchone()
-    if not row:
+    if not row:  # also returned when the record belongs to another session: do not reveal that it exists
         raise HTTPException(404, "Recommendation record not found")
     return {
         "id": row["id"],
