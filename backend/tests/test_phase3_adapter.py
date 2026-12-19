@@ -202,9 +202,12 @@ def test_fallback_when_explicitly_allowed_is_flagged_not_mixed(live, monkeypatch
 
 def test_key_configured_disables_fallback_by_default(monkeypatch):
     import importlib
+    from pathlib import Path
+    orig_read = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **kw: "" if self.name == ".env" else orig_read(self, *a, **kw))
     monkeypatch.setenv("DATA_GOV_IN_API_KEY", "k"); monkeypatch.delenv("ALLOW_SIMULATED_FALLBACK", raising=False)
     assert importlib.reload(config).ALLOW_SIMULATED_FALLBACK is False
-    monkeypatch.setenv("DATA_GOV_IN_API_KEY", ""); 
+    monkeypatch.setenv("DATA_GOV_IN_API_KEY", ""); monkeypatch.delenv("ALLOW_SIMULATED_FALLBACK", raising=False)
     assert importlib.reload(config).ALLOW_SIMULATED_FALLBACK is True
     monkeypatch.setenv("DATA_GOV_IN_API_KEY", "k"); monkeypatch.setenv("ALLOW_SIMULATED_FALLBACK", "true")
     assert importlib.reload(config).ALLOW_SIMULATED_FALLBACK is True

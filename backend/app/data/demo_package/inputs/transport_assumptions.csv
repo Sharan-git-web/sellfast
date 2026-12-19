@@ -1,0 +1,26 @@
+assumption_id,vehicle_id,parameter,value,unit,is_estimate,source,valid_from,valid_until,record_status,notes
+TA_VC01_rate_per_km,VC01,rate_per_km,,INR/km,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC01_fixed_trip_charge,VC01,fixed_trip_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC01_min_charge,VC01,min_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC01_return_trip_charged,VC01,return_trip_charged,true,boolean,True,design default,,,ESTIMATED,design default (conservative); set per quote
+TA_VC02_rate_per_km,VC02,rate_per_km,,INR/km,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC02_fixed_trip_charge,VC02,fixed_trip_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC02_min_charge,VC02,min_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC02_return_trip_charged,VC02,return_trip_charged,true,boolean,True,design default,,,ESTIMATED,design default (conservative); set per quote
+TA_VC03_rate_per_km,VC03,rate_per_km,,INR/km,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC03_fixed_trip_charge,VC03,fixed_trip_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC03_min_charge,VC03,min_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC03_return_trip_charged,VC03,return_trip_charged,true,boolean,True,design default,,,ESTIMATED,design default (conservative); set per quote
+TA_VC04_rate_per_km,VC04,rate_per_km,,INR/km,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC04_fixed_trip_charge,VC04,fixed_trip_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC04_min_charge,VC04,min_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC04_return_trip_charged,VC04,return_trip_charged,true,boolean,True,design default,,,ESTIMATED,design default (conservative); set per quote
+TA_VC05_rate_per_km,VC05,rate_per_km,,INR/km,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC05_fixed_trip_charge,VC05,fixed_trip_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC05_min_charge,VC05,min_charge,,INR/trip,False,none obtained,,,UNAVAILABLE,needs local transporter quote
+TA_VC05_return_trip_charged,VC05,return_trip_charged,true,boolean,True,design default,,,ESTIMATED,design default (conservative); set per quote
+TA_GLOBAL_loading_charge,,loading_charge,,INR/trip or INR/quintal,False,none obtained,,,UNAVAILABLE,no verified local source; engine returns INCOMPLETE when absent
+TA_GLOBAL_unloading_charge,,unloading_charge,,INR/trip or INR/quintal,False,none obtained,,,UNAVAILABLE,no verified local source; engine returns INCOMPLETE when absent
+TA_GLOBAL_market_fee_commission,,market_fee_commission,,percent or INR/quintal,False,none obtained,,,UNAVAILABLE,no verified local source; engine returns INCOMPLETE when absent
+TA_GLOBAL_storage_cost,,storage_cost,,INR/day,False,none obtained,,,UNAVAILABLE,no verified local source; engine returns INCOMPLETE when absent
+TA_GLOBAL_spoilage_rate_tomato_transit,,spoilage_rate_tomato_transit,,fraction,False,none obtained,,,UNAVAILABLE,no verified local source; engine returns INCOMPLETE when absent

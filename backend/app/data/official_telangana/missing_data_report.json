@@ -1,0 +1,1158 @@
+{
+  "orphan_mandals": [],
+  "orphan_villages": [
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Erladinne"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Amarchintha"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Kankanvanipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Nandimalla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Pamireddipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Singampeta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Baswapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Bhairapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Maramunagala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Pragatoor"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Seripalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Thakkasila"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Mastipur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Chinna Kistapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Ramachandrapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Rayavaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Venkatapur (PT)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Yellaiguda"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Errapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Konaipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Kuknurpalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Lakudaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Madinipur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Mangole"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Mathapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Muddapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Singaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Siddipet",
+      "mandal": "Kuknoorpally",
+      "village": "Thipparam"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "A.Burdipad"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Bonkur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Itkyalpadu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Kalgotla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Kanchupadu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Mennipadu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Pullur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Undavelli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Chandraghad"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Chinthareddipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Kistampalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Mittanandimalla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Nagalkadumur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Ayyavaripalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Dasarlapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Kamsanipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Koratikal"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Lathifpur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Laxmapur (Pattigodal)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Marripalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Molgara"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Peddapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Penmilla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Peratwanipalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Raichedu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Tadoor"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Thippapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Thirumalapur (Pattigodal)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Upparapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Uppununthala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Veltur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Zapthisadgode"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Mamillapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Budamarsu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Jilledudinne"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Julekal"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Koildinne"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Konkala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Paipad"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Ramapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Tanagala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Waddepalle",
+      "village": "Waddepally"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Pinjaramadugu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Ponnekal"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Bhuthkur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Chennur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Mallapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Munnial"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Bhuttapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Dastuarabad"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Gondserial"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nirmal",
+      "mandal": "Dastuarabad",
+      "village": "Revojipet(New)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Rangapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Shalipur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Khanapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Rajanagar (UI)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Nagarkurnool",
+      "mandal": "Uppununthala",
+      "village": "Vighneshwarpur (UI)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Narayanrao peta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Rangapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Arikayalapadu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Burda Raghavapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Chandralagudem"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Dantelaboru"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Enkuru"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Gangadeviguppa"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Garidepalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Govindrala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Jannaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Jastepalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Kamepalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Kesupalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Komminepalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Kondaigudem"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Laxmidevipally"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Lingala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Maddulapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Medepalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Mucharla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Madikonda"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Kakkiralapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Nacharam"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Nagaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Nemilipuri"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Nukalampadu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Pandurangapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "PayakariYanambilu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Raimadharam"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Repallevada"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Sarekallu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Sangam"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Somulagudem"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Suraram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Timmaraopeta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Thoggudem"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Enkuru",
+      "village": "Thuthaka Lingampeta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Khammam",
+      "mandal": "Kamepalli",
+      "village": "Vootukur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Ulvanoor"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Yanambilu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Karegattu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Ammavaripet"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Battupalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Garmillapalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Venkatapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Inavole"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Kondaparthy"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Kothapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Nandanam"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Panthini"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Singaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Dharmaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Punnelu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Rampur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Inavole",
+      "village": "Vanamalakanaparthy"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Kadipikonda"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Tharalapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Bandapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Ananthapalli(PK)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Chandurthi"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Jogapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Lingampeta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Mallial"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Marrigadda"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Sanugula"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Thimmapuram(PN)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Yangal"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Chandurthi",
+      "village": "Moodepalle"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Rajannapet"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Palvancha"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Kazipet"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Ailapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Chinna Metpalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Gumlapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Joganpalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Kallur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Madhapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Mohanrao Peta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Nagulpeta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Paidimadugu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Sangem"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Venkatapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Yakeenpur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Yusufnagar"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Singaram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Thimmapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Akkapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Almaspur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Bandalingampalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Dumala"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Gollapalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Gundaram (PR)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Korutlapet"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Padira"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Pothareddipalli"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Venkatapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Boppapuram"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jagtial",
+      "mandal": "Koratla",
+      "village": "Koratla"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Bhadradri Kothagudem",
+      "mandal": "Palawancha",
+      "village": "Koyagutta"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Shaympet"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Hanumakonda",
+      "mandal": "Khazipet",
+      "village": "Somidi"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Sarvaipally (UIH)"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Narayanapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Jogulamba Gadwal",
+      "mandal": "Undavelli",
+      "village": "Chinnaamudyala Padu"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Wanaparthy",
+      "mandal": "Amarachinta",
+      "village": "Dharmapur"
+    },
+    {
+      "reason": "missing_parent_mandal",
+      "district": "Rajanna Sircilla",
+      "mandal": "Yellareddypeta",
+      "village": "Yellareddypeta"
+    }
+  ],
+  "orphan_villages_total": 192
+}

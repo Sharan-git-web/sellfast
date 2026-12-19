@@ -4,6 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import config
 from .db import init_db
 from .api.routes import router
+from .api.platform_routes import router as platform_router
+from .api.telangana_routes import router as telangana_router
+from .api.conversation_routes import router as conversation_router
 
 class _RedactKeys(logging.Filter):
     """Defence in depth: scrub api-key / subscription-key values from any log record that reaches a handler."""
@@ -29,8 +32,11 @@ app = FastAPI(title="Sell Smart AI API", docs_url=None if config.APP_ENV == "pro
               redoc_url=None, openapi_url=None if config.APP_ENV == "production" else "/openapi.json")
 # No cookies/credentials are used, so credentials stay disabled; methods/headers are the minimum the app needs.
 app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_origin_regex=config.CORS_ORIGIN_REGEX,
-                   allow_credentials=False, allow_methods=["GET", "POST", "PUT", "OPTIONS"], allow_headers=["content-type"])
+                   allow_credentials=False, allow_methods=["GET", "POST", "PUT", "PATCH", "OPTIONS"], allow_headers=["content-type"])
 init_db()
 if config.APP_ENV == "production" and not config.SQLITE_PATH.startswith(("/data/", "/var/data/")):
     log.warning("SQLITE_PATH=%s is probably NOT on a persistent volume; sessions/caches reset on redeploy (see docs/DEPLOYMENT.md)", config.SQLITE_PATH)
 app.include_router(router)
+app.include_router(platform_router)
+app.include_router(telangana_router)
+app.include_router(conversation_router)
