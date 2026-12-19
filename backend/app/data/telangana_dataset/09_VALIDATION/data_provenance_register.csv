@@ -1,0 +1,8 @@
+dataset,coverage,status,source,limitation
+Telangana district names,33 district names included,Reference names,Government planning page / state statistical abstract,Verify current administrative spelling before production
+Mandal directory,Sample and synthetic demo rows only,Synthetic demo,Generated for interface demonstration,Not full official 589 mandals
+Village directory,Synthetic demo names except pilot reference,Synthetic demo,Generated for interface demonstration,Not official village directory
+Coordinates,Approximate demo points,Synthetic demo,Generated around approximate district reference points,Not suitable for routing/geocoding
+Markets and prices,Synthetic sample markets and prices,Synthetic demo,Generated,Not actual mandis or AGMARKNET data
+Field data,Synthetic farm observations,Synthetic demo,Generated,Not farmer survey data
+Routes and transport,"Synthetic distances, times and rates",Synthetic demo,Generated,Not routed or quoted

@@ -1,0 +1,6 @@
+vehicle_id,vehicle_category,nominal_capacity_kg,capacity_status,capacity_basis,retrieved_at,record_status
+VC01,Three-wheeler cargo (auto),500,ESTIMATED,nominal class payload; configurable; NOT a quotation; confirm with transporter,2026-12-19,ESTIMATED
+VC02,Mini truck (small pickup),750,ESTIMATED,nominal class payload; configurable; NOT a quotation; confirm with transporter,2026-12-19,ESTIMATED
+VC03,Pickup truck (medium),1500,ESTIMATED,nominal class payload; configurable; NOT a quotation; confirm with transporter,2026-12-19,ESTIMATED
+VC04,Light commercial truck,2500,ESTIMATED,nominal class payload; configurable; NOT a quotation; confirm with transporter,2026-12-19,ESTIMATED
+VC05,Medium truck,5000,ESTIMATED,nominal class payload; configurable; NOT a quotation; confirm with transporter,2026-12-19,ESTIMATED

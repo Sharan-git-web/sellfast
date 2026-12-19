@@ -1,0 +1,35 @@
+PASS  file exists: demo_markets.csv
+PASS  file exists: demo_prices.csv
+PASS  file exists: demo_routes.csv
+PASS  file exists: demo_transport_assumptions.csv
+PASS  file exists: demo_rankings.json
+PASS  file exists: demo.db
+PASS  file exists: demo_schema.sql
+PASS  file exists: DEMO_ASSUMPTIONS_SAMPLE.csv
+PASS  file exists: .env.example
+PASS  demo_markets: every row has a valid status label
+PASS  demo_prices: every row has a valid status label
+PASS  demo_routes: every row has a valid status label
+PASS  demo_transport_assumptions: every row has a valid status label
+PASS  prices: min<=modal<=max
+PASS  prices: per-kg == per-quintal/100
+PASS  prices: no duplicate (market,variety,grade,date)
+PASS  prices: every row has source + retrieval timestamp
+PASS  routes: CALCULATED rows have road distance != straight line
+PASS  routes: UNAVAILABLE rows have empty road distance
+PASS  markets: VERIFIED only with a source URL
+PASS  markets: VERIFIED coordinates cite >=2 sources
+PASS  rankings: ranked rows are COMPLETE with a net return
+PASS  rankings: incomplete rows have no net_return
+PASS  rankings: sample scenarios labelled
+PASS  rankings: 3 scenarios present
+PASS  sample file: every row says SAMPLE - NOT REAL DATA
+PASS  transport: unknown costs are UNAVAILABLE, none silently zero
+PASS  db row count matches demo_markets.csv
+PASS  db row count matches demo_prices.csv
+PASS  db row count matches demo_routes.csv
+PASS  db row count matches demo_transport_assumptions.csv
+PASS  no API key in any file
+PASS  .env.example has empty key
+
+33/33 checks passed

@@ -3,6 +3,9 @@ import os, tempfile
 os.environ["SQLITE_PATH"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ["DATA_GOV_IN_API_KEY"] = ""
 os.environ["SARVAM_API_KEY"] = ""
+os.environ["ALLOW_SIMULATED_FALLBACK"] = "true"
+os.environ["DEMO_ALLOW_UNVERIFIED"] = "true"
+os.environ["CORS_ORIGINS"] = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174"
 
 
 import pytest
